@@ -49,39 +49,290 @@
 
 <body class="bg-creamSurface text-emeraldNav font-sans antialiased overflow-x-clip">
 
-    <!-- ==================== LUXURY WELCOME INTRO (LAMPUNG GALLERY) ==================== -->
-    <div id="lgLuxuryIntro" role="dialog" aria-label="Sambutan Lampung Gallery">
-        <canvas id="lgGoldDustCanvas"></canvas>
-        <div class="lg-intro-frame"></div>
 
-        <div class="lg-intro-content">
-            <div class="lg-intro-siger-wrap">
-                <div class="lg-intro-siger-glow"></div>
-                <img src="images/logosiger.png" alt="Mahkota Siger Lampung" class="lg-intro-siger" />
-            </div>
+    <!-- ==================== WELCOME POP-UP (BGWELCOME1.JPG + PORTRAIT BESAR) ==================== -->
+    <!-- ==================== WELCOME POP-UP (BGWELCOME1.JPG + PERCIKAN API + MODEL BESAR) ==================== -->
+    <style>
+        #lgWelcomePopup {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            overflow: hidden;
+            background-color: #042420;
+            opacity: 1;
+            transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s ease;
+        }
 
-            <p class="lg-intro-kicker">Tabik Pun • Sai Bumi Ruwa Jurai</p>
+        #lgWelcomePopup.is-leaving {
+            opacity: 0;
+            transform: scale(1.03);
+            visibility: hidden;
+            pointer-events: none;
+        }
 
-            <h1 class="lg-intro-title">Lampung Gallery</h1>
+        /* Background gambar asli agar tidak gagal dimuat lewat CSS shorthand */
+        .lgw-bg-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
+        }
 
-            <div class="lg-intro-divider">
-                <span class="lg-intro-divider-line"></span>
-                <span class="lg-intro-divider-diamond"></span>
-                <span class="lg-intro-divider-line"></span>
-            </div>
+        /* Vignette tipis agar motif mandala emas & tengah tetap tajam terlihat */
+        .lgw-bg-vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 38%, rgba(4, 28, 25, 0.08) 0%, rgba(2, 18, 16, 0.44) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
 
-            <p class="lg-intro-subtitle">
-                Etalase Kurasi Wastra, Karya Kreatif UMKM, Destinasi Wisata & Warisan Budaya Lampung
-            </p>
+        /* Layer percikan api emas jatuh ke bawah */
+        #lgWelcomeSparksCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
 
-            <div class="lg-intro-loader-bar">
-                <div class="lg-intro-loader-fill"></div>
-            </div>
+        @keyframes lgwFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes lgwSigerFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        @keyframes lgwBtnSheen {
+            0% {
+                transform: translateX(-130%) skewX(-22deg);
+            }
+
+            35%,
+            100% {
+                transform: translateX(260%) skewX(-22deg);
+            }
+        }
+
+        /* 1. Ubah posisi akhir animasi dari 13% menjadi 0 */
+        @keyframes lgwWomanRise {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes lgwWomanGlow {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.52));
+            }
+
+            50% {
+                filter: drop-shadow(0 14px 36px rgba(242, 178, 76, 0.30));
+            }
+        }
+
+        /* Blok atas (Siger + Kicker + Judul + Tombol) */
+        .lgw-content {
+            position: relative;
+            z-index: 10;
+            flex: 0 0 auto;
+            width: 100%;
+            max-width: 780px;
+            padding: clamp(16px, 2.8vh, 34px) 20px 0;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .lgw-siger {
+            height: clamp(44px, 6.8vh, 62px);
+            width: auto;
+            object-fit: contain;
+            margin-bottom: 5px;
+            filter: drop-shadow(0 4px 16px rgba(242, 215, 160, 0.52));
+            animation: lgwFadeUp 0.7s ease both, lgwSigerFloat 4.2s 0.9s ease-in-out infinite;
+        }
+
+        .lgw-kicker {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(10.5px, 1.2vw, 14px);
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: #E8CA82;
+            margin-bottom: 4px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+            animation: lgwFadeUp 0.75s 0.08s ease both;
+        }
+
+        .lgw-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.9rem, 4.1vw, 3.25rem);
+            font-weight: 700;
+            line-height: 1.12;
+            padding-bottom: 4px;
+            margin-bottom: clamp(10px, 1.8vh, 18px);
+            background: linear-gradient(180deg, #FFF5DC 0%, #F2D7A0 55%, #C99D42 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 5px 18px rgba(0, 0, 0, 0.55));
+            animation: lgwFadeUp 0.8s 0.14s ease both;
+        }
+
+        .lgw-cta {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 32px;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 244, 210, 0.72);
+            background: linear-gradient(90deg, #F3D899 0%, #E9C985 55%, #D6AE5C 100%);
+            color: #08332F;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(13.5px, 1.2vw, 15.5px);
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 12px 28px -6px rgba(233, 201, 133, 0.50);
+            transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+            animation: lgwFadeUp 0.9s 0.22s ease both;
+        }
+
+        .lgw-cta::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 45%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            animation: lgwBtnSheen 3.6s 1.2s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .lgw-cta:hover {
+            filter: brightness(1.07);
+            transform: translateY(-2px);
+            box-shadow: 0 16px 34px -6px rgba(233, 201, 133, 0.65);
+        }
+
+        /* Wrapper flex agar model otomatis mengisi penuh sisa layar di bawah tombol */
+        .lgw-woman-wrap {
+            position: relative;
+            z-index: 8;
+            flex: 1 1 0%;
+            min-height: 0;
+            width: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: -18px;
+            pointer-events: none;
+        }
+
+        /* Model diperbesar (~114% dari ruang sisa, bagian paling bawah rok terpotong halus di tepi layar) */
+        .lgw-woman {
+            height: 100%;
+            max-height: 760px;
+            width: auto;
+            max-width: 98vw;
+            object-fit: contain;
+            object-position: bottom center;
+            display: block;
+            pointer-events: none;
+            user-select: none;
+            transform: translateY(0);
+            animation: lgwWomanRise 0.95s 0.18s ease both, lgwWomanGlow 4.6s 1.2s ease-in-out infinite;
+        }
+
+        @media (max-width: 640px) {
+            .lgw-content {
+                padding-top: 28px;
+            }
+
+            .lgw-siger {
+                height: 48px;
+            }
+
+            .lgw-woman-wrap {
+                margin-top: 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .lgw-siger,
+            .lgw-kicker,
+            .lgw-title,
+            .lgw-cta,
+            .lgw-cta::after {
+                animation: none !important;
+            }
+
+            .lgw-woman {
+                animation: none !important;
+                transform: translateY(13%);
+            }
+        }
+    </style>
+
+    <div id="lgWelcomePopup" role="dialog" aria-modal="true" aria-label="Sambutan Lampung Gallery">
+        <img id="lgwBgImg" src="images/bgwelcome1.png" alt="" aria-hidden="true" class="lgw-bg-img" />
+        <div class="lgw-bg-vignette" aria-hidden="true"></div>
+        <canvas id="lgWelcomeSparksCanvas" aria-hidden="true"></canvas>
+        <audio id="lgWelcomeAudio" src="audio/audiowelcome.mp3" loop preload="auto"></audio>
+
+
+        <div class="lgw-content">
+            <img src="images/logosiger.png" alt="Mahkota Siger Lampung" class="lgw-siger" />
+            <p class="lgw-kicker">Tabik Pun • Sai Bumi Ruwa Jurai</p>
+            <h1 class="lgw-title">Selamat Datang di<br />Lampung Gallery</h1>
+            <button type="button" onclick="dismissLgLuxuryIntro()" class="lgw-cta">
+                Masuk ke Beranda →
+            </button>
         </div>
 
-        <button type="button" onclick="dismissLgLuxuryIntro()" class="lg-intro-enter-btn">
-            Masuk ke Beranda →
-        </button>
+        <div class="lgw-woman-wrap">
+            <img src="images/welcome.png" alt="Salam Selamat Datang Lampung Gallery" class="lgw-woman" />
+        </div>
     </div>
 
     <!-- ==================== NAVBAR ==================== -->
@@ -2167,83 +2418,199 @@
 
     <script>
         (function initLuxuryWelcomeIntro() {
-            const STORAGE_KEY = "lg_luxury_intro_seen";
-            const introEl = document.getElementById("lgLuxuryIntro");
-            const canvas = document.getElementById("lgGoldDustCanvas");
+            const STORAGE_KEY = "lg_welcome_popup_v4_seen";
+            const popupEl = document.getElementById("lgWelcomePopup");
+            const bgImg = document.getElementById("lgwBgImg");
+            const canvas = document.getElementById("lgWelcomeSparksCanvas");
+            const welcomeAudio = document.getElementById("lgWelcomeAudio");
+            if (!popupEl) return;
 
-            if (!introEl) return;
-
-            // Hanya tampil di awal saat pertama kali membuka website dalam satu sesi tab
             if (sessionStorage.getItem(STORAGE_KEY) === "1") {
-                introEl.remove();
+                popupEl.remove();
                 return;
+            }
+
+            if (bgImg) {
+                const bgCandidates = [
+                    "images/bgwelcome1.png",
+                    "images/bgwelcome1.jpg",
+                    "images/bgwelcome1.jpeg",
+                    "images/bgwelcome1.jfif",
+                    "bgwelcome1.png"
+                ];
+                let bgIdx = 0;
+                bgImg.addEventListener("error", () => {
+                    bgIdx += 1;
+                    if (bgIdx < bgCandidates.length) {
+                        bgImg.src = bgCandidates[bgIdx];
+                    }
+                });
             }
 
             document.documentElement.style.overflow = "hidden";
             let animFrameId = null;
             let closed = false;
+            let audioPlaying = false;
+
+            const audioCandidates = [
+                "audio/audiowelcome.mp3",
+                "audiowelcome.mp3",
+                "audio/audiowelcome.mp3.mp3"
+            ];
+            let audioIdx = 0;
+
+            function tryPlayWelcomeAudio() {
+                if (!welcomeAudio || closed) return;
+                welcomeAudio.loop = true;
+                welcomeAudio.muted = false;
+                welcomeAudio.volume = 0.75;
+
+                const p = welcomeAudio.play();
+                if (p && typeof p.then === "function") {
+                    p.then(() => {
+                        audioPlaying = true;
+                    }).catch((err) => {
+                        console.warn("[Welcome Audio] Autoplay ditahan browser:", err && err.message ? err.message : err);
+                    });
+                }
+            }
+
+            function handleFirstGesture(e) {
+                if (closed || audioPlaying) return;
+                if (e && e.target && e.target.closest(".lgw-cta")) return;
+                tryPlayWelcomeAudio();
+            }
+
+            document.addEventListener("pointerdown", handleFirstGesture, { passive: true });
+            document.addEventListener("keydown", handleFirstGesture, { passive: true });
+
+            if (welcomeAudio) {
+                welcomeAudio.addEventListener("error", () => {
+                    audioIdx += 1;
+                    if (audioIdx < audioCandidates.length) {
+                        welcomeAudio.src = audioCandidates[audioIdx];
+                        welcomeAudio.load();
+                    } else {
+                        console.error("[Welcome Audio] File tidak ditemukan. Cek D:\\lampung-gallery\\audio\\audiowelcome.mp3");
+                    }
+                });
+                welcomeAudio.addEventListener("canplay", () => {
+                    if (!closed && !audioPlaying) tryPlayWelcomeAudio();
+                }, { once: true });
+            }
+
+            tryPlayWelcomeAudio();
 
             window.dismissLgLuxuryIntro = function () {
                 if (closed) return;
                 closed = true;
                 sessionStorage.setItem(STORAGE_KEY, "1");
-                introEl.classList.add("is-leaving");
+                document.removeEventListener("pointerdown", handleFirstGesture);
+                document.removeEventListener("keydown", handleFirstGesture);
+                if (welcomeAudio) {
+                    welcomeAudio.pause();
+                    welcomeAudio.currentTime = 0;
+                }
+                popupEl.classList.add("is-leaving");
                 document.documentElement.style.overflow = "";
                 setTimeout(() => {
                     if (animFrameId) cancelAnimationFrame(animFrameId);
-                    introEl.remove();
-                }, 920);
+                    popupEl.remove();
+                }, 700);
             };
 
-            // Partikel Debu Emas Melayang Halus
-            if (canvas) {
+            const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (canvas && !reduceMotion) {
                 const ctx = canvas.getContext("2d");
                 let w = (canvas.width = window.innerWidth);
                 let h = (canvas.height = window.innerHeight);
 
                 window.addEventListener("resize", () => {
-                    if (!document.getElementById("lgGoldDustCanvas")) return;
+                    if (!document.getElementById("lgWelcomeSparksCanvas")) return;
                     w = canvas.width = window.innerWidth;
                     h = canvas.height = window.innerHeight;
                 });
 
-                const count = Math.min(48, Math.floor((w * h) / 24000));
-                const particles = Array.from({ length: count }, () => ({
-                    x: Math.random() * w,
-                    y: Math.random() * h,
-                    r: Math.random() * 2.1 + 0.7,
-                    vx: (Math.random() - 0.5) * 0.35,
-                    vy: -Math.random() * 0.45 - 0.12,
-                    alpha: Math.random() * 0.65 + 0.25
-                }));
+                const SPARK_COLORS = [
+                    { head: "#FFF7DC", mid: "rgba(255, 206, 98, 0.85)", tail: "rgba(232, 120, 32, 0)" },
+                    { head: "#FFE9B0", mid: "rgba(247, 174, 58, 0.85)", tail: "rgba(208, 76, 20, 0)" },
+                    { head: "#FFD37A", mid: "rgba(238, 132, 42, 0.82)", tail: "rgba(182, 54, 16, 0)" }
+                ];
 
-                function renderGoldDust() {
-                    ctx.clearRect(0, 0, w, h);
-                    for (const p of particles) {
-                        p.x += p.vx;
-                        p.y += p.vy;
-                        if (p.y < -10) {
-                            p.y = h + 10;
-                            p.x = Math.random() * w;
-                        }
-                        if (p.x < -10) p.x = w + 10;
-                        if (p.x > w + 10) p.x = -10;
-
-                        ctx.beginPath();
-                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                        ctx.fillStyle = `rgba(233, 201, 133, ${p.alpha})`;
-                        ctx.fill();
-                    }
-                    animFrameId = requestAnimationFrame(renderGoldDust);
+                function createSpark(randomY) {
+                    const isLong = Math.random() > 0.38;
+                    const palette = SPARK_COLORS[Math.floor(Math.random() * SPARK_COLORS.length)];
+                    return {
+                        x: Math.random() * w,
+                        y: randomY ? Math.random() * h : -Math.random() * 80 - 20,
+                        vx: (Math.random() - 0.52) * 0.9,
+                        vy: isLong ? (Math.random() * 2.2 + 1.5) : (Math.random() * 1.1 + 0.55),
+                        size: isLong ? (Math.random() * 1.5 + 1.0) : (Math.random() * 1.2 + 0.6),
+                        trail: isLong ? (Math.random() * 28 + 16) : (Math.random() * 9 + 4),
+                        swayAmp: Math.random() * 0.55 + 0.15,
+                        swaySpeed: Math.random() * 0.045 + 0.02,
+                        phase: Math.random() * Math.PI * 2,
+                        baseAlpha: isLong ? (Math.random() * 0.35 + 0.60) : (Math.random() * 0.35 + 0.30),
+                        palette
+                    };
                 }
 
-                renderGoldDust();
-            }
+                const count = Math.min(72, Math.max(36, Math.floor((w * h) / 14500)));
+                const sparks = Array.from({ length: count }, () => createSpark(true));
 
-            // Otomatis masuk mulus ke website setelah 3.9 detik
-            setTimeout(() => {
-                window.dismissLgLuxuryIntro();
-            }, 3900);
+                let tick = 0;
+                function renderSparks() {
+                    tick += 1;
+                    ctx.clearRect(0, 0, w, h);
+
+                    ctx.save();
+                    ctx.globalCompositeOperation = "lighter";
+
+                    for (let i = 0; i < sparks.length; i++) {
+                        const p = sparks[i];
+                        const driftX = p.vx + Math.sin(tick * p.swaySpeed + p.phase) * p.swayAmp;
+                        p.x += driftX;
+                        p.y += p.vy;
+
+                        if (p.y - p.trail > h + 20 || p.x < -40 || p.x > w + 40) {
+                            sparks[i] = createSpark(false);
+                            continue;
+                        }
+
+                        const flicker = 0.72 + 0.28 * Math.sin(tick * 0.18 + p.phase);
+                        const alpha = p.baseAlpha * flicker;
+                        const tailX = p.x - driftX * (p.trail / Math.max(p.vy, 0.8));
+                        const tailY = p.y - p.trail;
+
+                        const grad = ctx.createLinearGradient(p.x, p.y, tailX, tailY);
+                        grad.addColorStop(0, p.palette.head);
+                        grad.addColorStop(0.32, p.palette.mid);
+                        grad.addColorStop(1, p.palette.tail);
+
+                        ctx.globalAlpha = alpha;
+                        ctx.strokeStyle = grad;
+                        ctx.lineWidth = p.size * 1.15;
+                        ctx.lineCap = "round";
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(tailX, tailY);
+                        ctx.stroke();
+
+                        ctx.shadowColor = "rgba(255, 168, 56, 0.9)";
+                        ctx.shadowBlur = p.size * 5;
+                        ctx.fillStyle = p.palette.head;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size * 0.95, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.shadowBlur = 0;
+                    }
+
+                    ctx.restore();
+                    animFrameId = requestAnimationFrame(renderSparks);
+                }
+
+                renderSparks();
+            }
         })();
     </script>
 
