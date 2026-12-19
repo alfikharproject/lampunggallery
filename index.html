@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lampung Gallery — Platform Ekosistem Digital Terpadu Provinsi Lampung</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- StPageFlip (3D Flipbook E-Book) -->
+    <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldNav: '#08332F',
+                        emeraldHero: '#0B3E39',
+                        goldTitle: '#F2D7A0',
+                        goldBtn: '#E9C985',
+                        goldBtnHover: '#DDB668',
+                        creamSurface: '#F8F1E3',
+                        creamCard: '#FDFBF7',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS Terpisah -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-creamSurface text-emeraldNav font-sans antialiased overflow-x-clip">
+
+    <!-- ==================== LUXURY WELCOME INTRO (LAMPUNG GALLERY) ==================== -->
+    <div id="lgLuxuryIntro" role="dialog" aria-label="Sambutan Lampung Gallery">
+        <canvas id="lgGoldDustCanvas"></canvas>
+        <div class="lg-intro-frame"></div>
+
+        <div class="lg-intro-content">
+            <div class="lg-intro-siger-wrap">
+                <div class="lg-intro-siger-glow"></div>
+                <img src="images/logosiger.png" alt="Mahkota Siger Lampung" class="lg-intro-siger" />
+            </div>
+
+            <p class="lg-intro-kicker">Tabik Pun • Sai Bumi Ruwa Jurai</p>
+
+            <h1 class="lg-intro-title">Lampung Gallery</h1>
+
+            <div class="lg-intro-divider">
+                <span class="lg-intro-divider-line"></span>
+                <span class="lg-intro-divider-diamond"></span>
+                <span class="lg-intro-divider-line"></span>
+            </div>
+
+            <p class="lg-intro-subtitle">
+                Etalase Kurasi Wastra, Karya Kreatif UMKM, Destinasi Wisata & Warisan Budaya Lampung
+            </p>
+
+            <div class="lg-intro-loader-bar">
+                <div class="lg-intro-loader-fill"></div>
+            </div>
+        </div>
+
+        <button type="button" onclick="dismissLgLuxuryIntro()" class="lg-intro-enter-btn">
+            Masuk ke Beranda →
+        </button>
+    </div>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="sticky top-0 z-50 bg-emeraldNav/95 backdrop-blur-md border-b border-goldTitle/20 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+
+                <!-- Kiri: Logo Siger + Lampung Gallery -->
+                <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+                    <img src="images/logosiger.png" alt="Logo Siger Lampung Gallery"
+                        class="h-9 sm:h-11 w-auto object-contain drop-shadow-[0_2px_6px_rgba(242,215,160,0.35)] group-hover:scale-105 transition" />
+                    <div class="leading-[1.05]">
+                        <span
+                            class="block font-serif text-lg sm:text-[1.35rem] font-bold text-[#F5E6C8] tracking-wide">Lampung</span>
+                        <span
+                            class="block font-serif text-base sm:text-[1.2rem] font-semibold text-[#E8D5B0] tracking-wide">Gallery</span>
+                    </div>
+                </a>
+
+                <!-- Tengah: Menu Utama Desktop -->
+                <nav id="lgMainNav" class="hidden md:flex lg-nav-shell text-sm lg:text-[15px]">
+                    <span id="lgNavActivePill" class="lg-nav-pill"></span>
+                    <a href="index.html" data-nav-key="index.html" class="lg-nav-link">
+                        <span class="lg-nav-dot"></span><span>Beranda</span>
+                    </a>
+                    <a href="product.html" data-nav-key="product.html" class="lg-nav-link">
+                        <span class="lg-nav-dot"></span><span>Product</span>
+                    </a>
+                    <a href="event.html" data-nav-key="event.html,event-detail.html" class="lg-nav-link">
+                        <span class="lg-nav-dot"></span><span>Event</span>
+                    </a>
+                    <a href="tourism.html" data-nav-key="tourism.html" class="lg-nav-link">
+                        <span class="lg-nav-dot"></span><span>Tourism</span>
+                    </a>
+                    <a href="academy.html" data-nav-key="academy.html" class="lg-nav-link">
+                        <span class="lg-nav-dot"></span><span>Akademi</span>
+                    </a>
+                    <a href="index.html#history" data-nav-key="#history" class="lg-nav-link">
+                        <span class="lg-nav-dot"></span><span>History</span>
+                    </a>
+                </nav>
+
+                <!-- Kanan: Search, Kerjasama (Desktop) & Hamburger (Mobile) -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="openSearchBtn" aria-label="Pencarian Terpadu"
+                        class="p-2 sm:p-2.5 rounded-full text-[#F5EFE2] hover:bg-white/10 hover:text-goldTitle transition">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+
+                    <a href="gabung-mitra.html"
+                        class="hidden md:inline-block px-5 py-2 rounded-full bg-[#FAF3E0] hover:bg-goldBtn text-emeraldNav text-sm font-bold shadow-sm transition">
+                        Kerjasama
+                    </a>
+
+                    <!-- Tombol Hamburger khusus Mobile (Rapi seperti BumiTani) -->
+                    <button id="mobileMenuBtn" type="button" aria-label="Buka Menu Navigasi"
+                        class="md:hidden w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 border border-goldTitle/35 text-goldTitle flex items-center justify-center transition">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Drawer Menu Mobile (Muncul saat tombol garis tiga diklik) -->
+        <div id="mobileMenu"
+            class="hidden md:hidden border-t border-goldTitle/20 bg-emeraldDeep/98 backdrop-blur-md px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
+            <div id="lgMobileNav" class="flex flex-col space-y-1">
+                <a href="index.html" data-nav-key="index.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Beranda</a>
+                <a href="product.html" data-nav-key="product.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Product</a>
+                <a href="event.html" data-nav-key="event.html,event-detail.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Event</a>
+                <a href="tourism.html" data-nav-key="tourism.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Tourism</a>
+                <a href="academy.html" data-nav-key="academy.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Akademi</a>
+                <a href="index.html#history" data-nav-key="#history"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">History</a>
+            </div>
+            <div class="pt-2 mt-2 border-t border-white/10">
+                <a href="gabung-mitra.html"
+                    class="block w-full py-3 rounded-xl bg-goldBtn text-emeraldNav text-center text-xs font-extrabold uppercase tracking-wider shadow">
+                    Kerjasama / Gabung Mitra
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <!-- ==================== HERO SECTION (LUXURY MOBILE & DESKTOP) ==================== -->
+    <section
+        class="relative bg-emeraldHero min-h-[calc(100svh-4rem)] md:min-h-[600px] flex items-center overflow-hidden">
+
+        <!-- LAYER 1: SLIDESHOW 3 GAMBAR LATAR LANDING PAGE -->
+        <div class="lg-hero-bg-stage" aria-hidden="true">
+            <img src="images/bglanding1.jfif" alt="Pemandangan Gunung & Rumah Adat Lampung"
+                class="lg-hero-slide is-active" />
+            <img src="images/bglanding2.jpeg" alt="Suasana Alam & Rumah Adat Lampung" class="lg-hero-slide" />
+            <img src="images/bglanding3.jpeg" alt="Panorama Senja & Budaya Lampung" class="lg-hero-slide" />
+        </div>
+
+        <!-- LAYER 2: GRADASI SINEMATIK (Vignette Mewah di HP & Blend Kiri di Desktop) -->
+        <div class="hero-blend-overlay absolute inset-0 pointer-events-none z-10"></div>
+        <div class="md:hidden absolute inset-0 pointer-events-none z-10"
+            style="background: radial-gradient(circle at 50% 62%, rgba(233, 201, 133, 0.22) 0%, rgba(8, 51, 47, 0.72) 55%, rgba(4, 29, 26, 0.94) 100%);">
+        </div>
+
+        <!-- LAYER 2B: Ornamen Wayang Simetris Kiri & Kanan (Proporsional di Mobile/Tablet, Klasik di Desktop) -->
+        <!-- Ornamen Kiri -->
+        <img src="images/wayanglanding_2.png" alt="Ornamen Ukiran Tradisional Lampung"
+            class="pointer-events-none select-none absolute left-0 top-6 sm:top-10 lg:-top-20 z-[15] lg:z-[40] h-[250px] sm:h-[320px] lg:h-[calc(100%+48px)] w-auto object-contain object-left-top opacity-70 sm:opacity-80 lg:opacity-95 drop-shadow-[0_6px_18px_rgba(0,0,0,0.5)]" />
+
+        <!-- Ornamen Kanan (Cermin Simetris — tampil di Mobile & Tablet agar seimbang kiri-kanan) -->
+        <img src="images/wayanglanding_2.png" alt="" aria-hidden="true"
+            class="lg:hidden pointer-events-none select-none absolute right-0 top-6 sm:top-10 z-[15] h-[250px] sm:h-[320px] w-auto object-contain object-right-top -scale-x-100 opacity-70 sm:opacity-80 drop-shadow-[0_6px_18px_rgba(0,0,0,0.5)]" />
+        <!-- LAYER 3: Pasangan Pengantin Adat Desktop -->
+        <div
+            class="pointer-events-none select-none hidden md:flex items-end absolute inset-x-0 bottom-[76px] lg:bottom-[84px] left-[31%] lg:left-[34%] xl:left-[36%] z-20">
+            <img src="images/pengantin.png" alt="Pasangan Busana Adat Lampung"
+                class="animate-hero-couple h-[440px] lg:h-[520px] xl:h-[550px] w-auto object-contain object-bottom drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)]" />
+        </div>
+
+        <!-- LAYER 4: Konten Utama Hero -->
+        <div class="relative z-30 max-w-7xl mx-auto w-full px-5 sm:px-6 lg:px-8 pt-7 sm:pt-12 pb-16 md:pb-72 lg:pb-32">
+            <div class="max-w-md lg:max-w-[460px] mx-auto md:mx-0 md:pl-24 lg:pl-32 text-center md:text-left">
+
+                <!-- Kicker Pill Budaya -->
+                <div
+                    class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-goldBtn/15 border border-goldTitle/40 backdrop-blur-md text-goldTitle text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] mb-3.5 shadow-[0_4px_20px_rgba(233,201,133,0.18)]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-goldBtn animate-pulse"></span>
+                    <span>Sai Bumi Ruwa Jurai</span>
+                </div>
+
+                <!-- Judul Utama -->
+                <!-- Judul Utama -->
+                <h1
+                    class="font-serif text-[2.65rem] sm:text-6xl lg:text-[4.5rem] font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-[#FFF5DC] via-[#F2D7A0] to-[#CFA349] leading-[1.2] pb-2 tracking-tight drop-shadow-[0_6px_22px_rgba(0,0,0,0.5)]">
+                    Lampung<br />Gallery
+                </h1>
+
+                <!-- Garis Pemisah Berlian Emas khusus Mobile -->
+                <div class="md:hidden flex items-center justify-center gap-2.5 my-3">
+                    <span class="h-px w-12 bg-gradient-to-r from-transparent to-goldTitle/70"></span>
+                    <span class="w-1.5 h-1.5 rotate-45 bg-goldBtn"></span>
+                    <span class="h-px w-12 bg-gradient-to-l from-transparent to-goldTitle/70"></span>
+                </div>
+
+                <!-- Sub-judul Dinamis -->
+                <p id="heroSubtitleText"
+                    class="mt-2 sm:mt-5 text-[#F4EFE4]/95 text-[13.5px] sm:text-lg leading-relaxed font-normal max-w-[320px] sm:max-w-none mx-auto md:mx-0 drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)] transition-all duration-500 ease-out">
+                    Lestarikan Budaya, Dukung UMKM,<br />
+                    Jelajahi Wisata, Event & Sejarah Lampung
+                </p>
+
+                <!-- Tombol Aksi Ganda di Mobile (Jelajahi & Destinasi), Single di Desktop -->
+                <div
+                    class="mt-5 sm:mt-7 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-2.5 sm:gap-4">
+                    <a href="#sorotan-pilihan"
+                        class="w-full max-w-[320px] sm:max-w-none sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#F3D899] via-[#E9C985] to-[#D6AE5C] hover:brightness-105 text-emeraldNav font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-[0_12px_28px_-6px_rgba(233,201,133,0.45)] transition transform hover:-translate-y-0.5">
+                        Jelajahi Lampung
+                        <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2.5]"></i>
+                    </a>
+
+                    <a href="product.html"
+                        class="md:hidden w-full max-w-[320px] inline-flex items-center justify-center gap-2 bg-white/[0.08] hover:bg-white/[0.15] backdrop-blur-md border border-goldTitle/40 text-[#FAF3E0] font-semibold text-xs py-3 px-6 rounded-full transition">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-goldTitle"></i>
+                        Lihat Katalog UMKM & Wastra
+                    </a>
+                </div>
+
+                <!-- Showcase Pasangan Adat Lampung dalam Royal Arch Glass Frame (Khusus Mobile) -->
+                <div class="mt-7 md:hidden relative mx-auto max-w-[300px]">
+                    <!-- Aura Cahaya Emas di Belakang Siger -->
+                    <div
+                        class="pointer-events-none absolute -inset-3 rounded-t-[9rem] rounded-b-3xl bg-gradient-to-t from-goldBtn/25 via-goldTitle/15 to-transparent blur-xl">
+                    </div>
+
+                    <!-- Bingkai Kaca Melengkung Mewah -->
+                    <div
+                        class="relative rounded-t-[8.5rem] rounded-b-3xl pt-5 px-3 pb-0 bg-gradient-to-b from-white/[0.10] via-emeraldNav/45 to-[#041D1A]/90 border border-goldTitle/40 backdrop-blur-xs shadow-[0_20px_45px_rgba(0,0,0,0.55)] overflow-hidden">
+                        <!-- Garis Lengkungan Emas Dalam -->
+                        <div
+                            class="pointer-events-none absolute inset-1.5 rounded-t-[8rem] rounded-b-2xl border border-goldTitle/20">
+                        </div>
+
+                        <img src="images/pengantin.png" alt="Pasangan Busana Adat Lampung"
+                            class="animate-hero-couple relative z-10 h-60 w-auto mx-auto object-contain object-bottom drop-shadow-[0_12px_24px_rgba(0,0,0,0.65)]" />
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+    <!-- ==================== AREA KREM MELENGKUNG + FLOATING BAR + KATEGORI UNGGULAN ==================== -->
+    <!-- ==================== AREA KREM MELENGKUNG + FLOATING BAR + KATEGORI UNGGULAN ==================== -->
+    <section class="relative z-30 bg-creamSurface rounded-t-[2.25rem] sm:rounded-t-[3rem] -mt-12 pt-1 pb-24">
+
+        <!-- BACKGROUND GAMBAR MANDALA (Mode Tile/Berulang agar Tajam & Tidak Pecah) -->
+        <div class="absolute inset-0 overflow-hidden rounded-t-[2.25rem] sm:rounded-t-[3rem] pointer-events-none z-0 opacity-20 mix-blend-multiply"
+            style="
+                background-image: url('images/bg-mandala.jfif');
+                background-repeat: repeat;
+                background-size: 480px auto;
+                filter: brightness(52%) contrast(1200%) sepia(60%);
+            ">
+        </div>
+
+        <!-- Floating Highlight Bar (Dark Emerald & Gold Mewah — Presisi 3 Kolom di HP & Desktop) -->
+        <div class="max-w-5xl mx-auto px-3.5 sm:px-6 -mt-12 sm:-mt-14 relative z-40">
+            <div style="background: linear-gradient(135deg, rgba(24, 52, 46, 0.96) 0%, rgba(15, 36, 32, 0.98) 50%, rgba(30, 48, 40, 0.96) 100%); border: 1px solid rgba(212, 175, 102, 0.6); box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(245, 220, 160, 0.35);"
+                class="rounded-[20px] px-2.5 py-4 sm:px-10 sm:py-6 grid grid-cols-3 md:flex md:flex-row items-start md:items-center justify-between gap-1.5 sm:gap-4 md:gap-0 backdrop-blur-md">
+
+                <!-- Kolom 1: Produk Original -->
+                <div
+                    class="flex flex-col md:flex-row items-center text-center md:text-left gap-1.5 md:gap-4 md:flex-1 md:justify-center min-w-0 px-0.5">
+                    <div class="shrink-0" style="filter: drop-shadow(0 0 10px rgba(233, 201, 133, 0.45));">
+                        <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12" viewBox="0 0 64 64" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="goldStar" x1="8" y1="8" x2="56" y2="56"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FFF2C2" />
+                                    <stop offset="45%" stop-color="#E5B95C" />
+                                    <stop offset="100%" stop-color="#9E6E23" />
+                                </linearGradient>
+                            </defs>
+                            <path
+                                d="M32 4L40.5 17.5L56 18L48.5 32L56 46L40.5 46.5L32 60L23.5 46.5L8 46L15.5 32L8 18L23.5 17.5L32 4Z"
+                                fill="url(#goldStar)" stroke="#FFF3C8" stroke-width="1.5" stroke-linejoin="round" />
+                            <circle cx="32" cy="32" r="12" fill="#18342E" stroke="#F6D98E" stroke-width="2" />
+                            <path d="M32 24L34.2 29.5L40 32L34.2 34.5L32 40L29.8 34.5L24 32L29.8 29.5L32 24Z"
+                                fill="url(#goldStar)" />
+                            <circle cx="32" cy="32" r="2.2" fill="#18342E" />
+                        </svg>
+                    </div>
+                    <div class="leading-tight min-w-0">
+                        <h3 class="font-bold text-[#FAF3E0] text-[11px] sm:text-sm md:text-[17px] tracking-wide">Produk
+                            Original</h3>
+                        <p class="text-[9.5px] sm:text-xs md:text-sm text-[#D6CBB4] mt-0.5">Dari UMKM Lokal</p>
+                    </div>
+                </div>
+
+                <!-- Garis Pemisah Vertikal 1 -->
+                <div class="hidden md:block w-px h-12"
+                    style="background: linear-gradient(180deg, transparent 0%, rgba(212, 175, 102, 0.5) 50%, transparent 100%);">
+                </div>
+
+                <!-- Kolom 2: Transaksi Aman -->
+                <div
+                    class="flex flex-col md:flex-row items-center text-center md:text-left gap-1.5 md:gap-4 md:flex-1 md:justify-center min-w-0 px-0.5 border-x border-goldTitle/20 md:border-none">
+                    <div class="shrink-0" style="filter: drop-shadow(0 0 10px rgba(233, 201, 133, 0.45));">
+                        <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12" viewBox="0 0 64 64" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="goldShield" x1="12" y1="6" x2="52" y2="58"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FFF2C2" />
+                                    <stop offset="50%" stop-color="#DFB256" />
+                                    <stop offset="100%" stop-color="#8C5E1A" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M32 6L12 14.5V30.5C12 43.8 20.5 55.2 32 59C43.5 55.2 52 43.8 52 30.5V14.5L32 6Z"
+                                fill="url(#goldShield)" stroke="#FFF2C2" stroke-width="1.5" stroke-linejoin="round" />
+                            <path
+                                d="M32 11.5L17 17.8V30.5C17 40.8 23.5 49.8 32 53C40.5 49.8 47 40.8 47 30.5V17.8L32 11.5Z"
+                                fill="#163830" />
+                            <path d="M27 29V25.5C27 22.7 29.2 20.5 32 20.5C34.8 20.5 37 22.7 37 25.5V29"
+                                stroke="url(#goldShield)" stroke-width="3" stroke-linecap="round" />
+                            <rect x="24" y="28.5" width="16" height="13" rx="3" fill="url(#goldShield)" />
+                            <circle cx="32" cy="34" r="1.8" fill="#163830" />
+                            <path d="M32 35.5V38" stroke="#163830" stroke-width="1.8" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="leading-tight min-w-0">
+                        <h3 class="font-bold text-[#FAF3E0] text-[11px] sm:text-sm md:text-[17px] tracking-wide">
+                            Transaksi Aman</h3>
+                        <p class="text-[9.5px] sm:text-xs md:text-sm text-[#D6CBB4] mt-0.5">& Mudah</p>
+                    </div>
+                </div>
+
+                <!-- Garis Pemisah Vertikal 2 -->
+                <div class="hidden md:block w-px h-12"
+                    style="background: linear-gradient(180deg, transparent 0%, rgba(212, 175, 102, 0.5) 50%, transparent 100%);">
+                </div>
+
+                <!-- Kolom 3: Pengiriman -->
+                <div
+                    class="flex flex-col md:flex-row items-center text-center md:text-left gap-1.5 md:gap-4 md:flex-1 md:justify-center min-w-0 px-0.5">
+                    <div class="shrink-0" style="filter: drop-shadow(0 0 10px rgba(233, 201, 133, 0.45));">
+                        <svg class="w-9 h-8 sm:w-11 sm:h-10 md:w-14 md:h-12" viewBox="0 0 72 64" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="goldTruck" x1="10" y1="14" x2="64" y2="50"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FFF2C2" />
+                                    <stop offset="50%" stop-color="#E2B65A" />
+                                    <stop offset="100%" stop-color="#96661E" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M6 23H18M2 30H16M8 37H18" stroke="url(#goldTruck)" stroke-width="2.6"
+                                stroke-linecap="round" />
+                            <rect x="20" y="17" width="26" height="24" rx="3" fill="url(#goldTruck)" stroke="#FFF2C2"
+                                stroke-width="1.2" />
+                            <path d="M46 24H56.5L63 32V41H46V24Z" fill="url(#goldTruck)" stroke="#FFF2C2"
+                                stroke-width="1.2" stroke-linejoin="round" />
+                            <path d="M49 27H55.2L59.5 32.5H49V27Z" fill="#163830" />
+                            <circle cx="30" cy="43" r="5.5" fill="#163830" stroke="url(#goldTruck)"
+                                stroke-width="2.5" />
+                            <circle cx="30" cy="43" r="1.8" fill="#FFF2C2" />
+                            <circle cx="54" cy="43" r="5.5" fill="#163830" stroke="url(#goldTruck)"
+                                stroke-width="2.5" />
+                            <circle cx="54" cy="43" r="1.8" fill="#FFF2C2" />
+                        </svg>
+                    </div>
+                    <div class="leading-tight min-w-0">
+                        <h3 class="font-bold text-[#FAF3E0] text-[11px] sm:text-sm md:text-[17px] tracking-wide">
+                            Pengiriman</h3>
+                        <p class="text-[9.5px] sm:text-xs md:text-sm text-[#D6CBB4] mt-0.5">Seluruh Indonesia</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ==================== KATEGORI UNGGULAN (BENTO GRID PERSIS REFERENSI) ==================== -->
+        <!-- ==================== SOROTAN PILIHAN (FEATURED HIGHLIGHTS / TEASER) ==================== -->
+        <!-- ==================== SOROTAN PILIHAN (FEATURED HIGHLIGHTS) ==================== -->
+        <div id="sorotan-pilihan" class="scroll-mt-24 relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
+
+            <!-- Header Seksi -->
+            <div class="text-center mb-10">
+                <p
+                    class="inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-[#B69354] mb-1.5">
+                    <span>★</span>
+                    <span>Pilihan Terbaik Lampung</span>
+                    <span>★</span>
+                </p>
+
+                <div class="flex items-center justify-center gap-4">
+                    <div class="hidden sm:flex items-center">
+                        <span class="block h-[1.5px] w-28 bg-gradient-to-r from-transparent to-[#B69354]"></span>
+                        <span class="block w-1.5 h-1.5 bg-[#B69354] rotate-45"></span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-[2.35rem] font-bold text-emeraldNav">
+                        Sorotan Pilihan
+                    </h2>
+                    <div class="hidden sm:flex items-center">
+                        <span class="block w-1.5 h-1.5 bg-[#B69354] rotate-45"></span>
+                        <span class="block h-[1.5px] w-28 bg-gradient-to-l from-transparent to-[#B69354]"></span>
+                    </div>
+                </div>
+
+                <p class="text-sm sm:text-base text-emeraldNav/75 mt-2.5 max-w-xl mx-auto">
+                    Cuplikan karya UMKM, kuliner legendaris, destinasi unggulan, hingga warisan sejarah Bumi Ruwa Jurai
+                </p>
+            </div>
+
+            <!-- Wrapper Grid + Ornamen Daun & Emas di Balik Kartu -->
+            <div class="relative">
+
+                <!-- Ornamen Daun Hijau (Atas Tengah) -->
+                <svg class="pointer-events-none select-none hidden lg:block absolute -top-10 left-[29%] w-24 h-24 text-[#1E4A36]/85 z-0"
+                    viewBox="0 0 100 100" fill="currentColor">
+                    <path
+                        d="M50 95 C45 65, 25 45, 5 30 C25 38, 40 50, 48 65 C42 40, 35 20, 28 5 C42 22, 49 42, 52 60 C56 38, 65 18, 78 6 C70 25, 62 45, 56 68 C68 50, 82 38, 96 32 C80 48, 65 68, 54 95 Z" />
+                </svg>
+
+                <!-- Ornamen Daun Emas (Kiri Bawah) -->
+                <svg class="pointer-events-none select-none hidden lg:block absolute -bottom-6 -left-10 w-28 h-28 text-[#C9A050]/75 -rotate-45 z-0"
+                    viewBox="0 0 100 100" fill="currentColor">
+                    <path
+                        d="M50 95 C45 65, 25 45, 5 30 C25 38, 40 50, 48 65 C42 40, 35 20, 28 5 C42 22, 49 42, 52 60 C56 38, 65 18, 78 6 C70 25, 62 45, 56 68 C68 50, 82 38, 96 32 C80 48, 65 68, 54 95 Z" />
+                </svg>
+
+                <!-- Ornamen Daun Emas (Kanan Tengah) -->
+                <svg class="pointer-events-none select-none hidden lg:block absolute top-[42%] -right-9 w-28 h-28 text-[#C9A050]/70 rotate-45 z-0"
+                    viewBox="0 0 100 100" fill="currentColor">
+                    <path
+                        d="M50 95 C45 65, 25 45, 5 30 C25 38, 40 50, 48 65 C42 40, 35 20, 28 5 C42 22, 49 42, 52 60 C56 38, 65 18, 78 6 C70 25, 62 45, 56 68 C68 50, 82 38, 96 32 C80 48, 65 68, 54 95 Z" />
+                </svg>
+
+                <!-- Ornamen Daun Hijau (Kanan Bawah) -->
+                <svg class="pointer-events-none select-none hidden lg:block absolute -bottom-6 -right-8 w-24 h-24 text-[#1E4A36]/80 rotate-[110deg] z-0"
+                    viewBox="0 0 100 100" fill="currentColor">
+                    <path
+                        d="M50 95 C45 65, 25 45, 5 30 C25 38, 40 50, 48 65 C42 40, 35 20, 28 5 C42 22, 49 42, 52 60 C56 38, 65 18, 78 6 C70 25, 62 45, 56 68 C68 50, 82 38, 96 32 C80 48, 65 68, 54 95 Z" />
+                </svg>
+
+                <!-- Bento Grid (Mobile: 1 Banner Utama + 2x2 Kanan-Kiri | Desktop: 3 Kolom Bento) -->
+                <div class="relative z-10 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
+
+                    <!-- 1. Highlight Utama: Kain & Kuliner Unggulan (Lebar penuh di atas pada HP, 2 baris di kiri pada Desktop) -->
+                    <a href="product.html"
+                        class="pillar-card group relative col-span-2 lg:col-span-1 lg:row-span-2 rounded-2xl overflow-hidden h-[230px] sm:h-[320px] lg:h-[450px] shadow-xl border border-[#D8C5A0]/80">
+                        <img src="images/fashion.jfif" alt="Kain Tapis Inuh Lampung"
+                            class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#061D1B] via-[#061D1B]/45 to-black/15">
+                        </div>
+
+                        <!-- Badge Emas Kiri Atas -->
+                        <span
+                            class="absolute top-3 left-3 sm:top-4 sm:left-4 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-goldBtn text-emeraldNav text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider shadow-md">
+                            Terpopuler
+                        </span>
+
+                        <!-- Konten Bawah -->
+                        <div
+                            class="absolute inset-x-0 bottom-0 p-4 sm:p-6 flex items-end justify-between gap-3 sm:gap-4">
+                            <div>
+                                <p
+                                    class="text-[11px] sm:text-xs font-semibold text-goldTitle tracking-wide mb-0.5 sm:mb-1">
+                                    Product • Wastra, Wisata & UMKM
+                                </p>
+                                <h3
+                                    class="font-serif text-xl sm:text-3xl lg:text-[2.1rem] font-bold text-white leading-tight">
+                                    Kain & Kuliner Unggulan
+                                </h3>
+                                <p class="text-xs sm:text-sm text-[#E5DCCB] mt-1 sm:mt-2 leading-relaxed line-clamp-2">
+                                    Kurasi terbaik wastra tenun, kuliner khas, hingga produk UMKM pilihan dari penjuru
+                                    Lampung.
+                                </p>
+                            </div>
+                            <span
+                                class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-goldBtn group-hover:bg-goldBtnHover text-emeraldNav flex items-center justify-center shadow-lg transition shrink-0">
+                                <i data-lucide="arrow-right" class="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]"></i>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- 2. Event & Festival (Kiri Baris 1 di HP) -->
+                    <a href="event.html"
+                        class="pillar-card group relative rounded-2xl overflow-hidden h-[170px] sm:h-[215px] shadow-lg border border-[#D8C5A0]/80">
+                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=80"
+                            alt="Event Musik dan Pameran Seni Lampung"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10"></div>
+
+                        <span
+                            class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-goldTitle">
+                            Event & Festival
+                        </span>
+
+                        <div class="absolute inset-x-0 bottom-0 p-3 sm:p-5 flex items-end justify-between gap-2">
+                            <h3 class="font-serif text-sm sm:text-xl lg:text-2xl font-bold text-white leading-snug">
+                                Pameran Seni & Musik
+                            </h3>
+                            <span
+                                class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-black/45 backdrop-blur-md border border-white/30 flex items-center justify-center text-white group-hover:bg-goldBtn group-hover:text-emeraldNav group-hover:border-goldBtn transition shrink-0">
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- 3. Destinasi Unggulan (Kanan Baris 1 di HP) -->
+                    <a href="tourism.html"
+                        class="pillar-card group relative rounded-2xl overflow-hidden h-[170px] sm:h-[215px] shadow-lg border border-[#D8C5A0]/80">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80"
+                            alt="Pulau Pahawang Lampung"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10"></div>
+
+                        <span
+                            class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-goldTitle">
+                            Destinasi
+                        </span>
+
+                        <div class="absolute inset-x-0 bottom-0 p-3 sm:p-5 flex items-end justify-between gap-2">
+                            <h3 class="font-serif text-sm sm:text-xl lg:text-2xl font-bold text-white leading-snug">
+                                Jelajahi Wisata
+                            </h3>
+                            <span
+                                class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-black/45 backdrop-blur-md border border-white/30 flex items-center justify-center text-white group-hover:bg-goldBtn group-hover:text-emeraldNav group-hover:border-goldBtn transition shrink-0">
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- 4. Modul Interaktif: Academy (Kiri Baris 2 di HP) -->
+                    <a href="academy.html"
+                        class="pillar-card group relative rounded-2xl overflow-hidden h-[170px] sm:h-[215px] shadow-lg border border-[#D8C5A0]/80">
+                        <img src="images/aksara.jfif" alt="Lampung Academy"
+                            class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10"></div>
+
+                        <span
+                            class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-goldTitle">
+                            Edukasi
+                        </span>
+
+                        <div class="absolute inset-x-0 bottom-0 p-3 sm:p-5 flex items-end justify-between gap-2">
+                            <h3 class="font-serif text-sm sm:text-xl lg:text-2xl font-bold text-white leading-snug">
+                                Akademi
+                            </h3>
+                            <span
+                                class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-black/45 backdrop-blur-md border border-white/30 flex items-center justify-center text-white group-hover:bg-goldBtn group-hover:text-emeraldNav group-hover:border-goldBtn transition shrink-0">
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- 5. Warisan Sejarah: History (Kanan Baris 2 di HP) -->
+                    <a href="#history"
+                        class="pillar-card group relative rounded-2xl overflow-hidden h-[170px] sm:h-[215px] shadow-lg border border-[#D8C5A0]/80">
+                        <img src="images/history.jfif" alt="Warisan Sejarah Lampung"
+                            class="w-full h-full object-cover object-[center_45%] group-hover:scale-105 transition duration-500" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10"></div>
+
+                        <span
+                            class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-goldTitle">
+                            Warisan
+                        </span>
+
+                        <div class="absolute inset-x-0 bottom-0 p-3 sm:p-5 flex items-end justify-between gap-2">
+                            <h3 class="font-serif text-sm sm:text-xl lg:text-2xl font-bold text-white leading-snug">
+                                Sejarah
+                            </h3>
+                            <span
+                                class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-black/45 backdrop-blur-md border border-white/30 flex items-center justify-center text-white group-hover:bg-goldBtn group-hover:text-emeraldNav group-hover:border-goldBtn transition shrink-0">
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                            </span>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ==================== SEJARAH PROVINSI LAMPUNG (SCROLL-DRIVEN TIMELINE) ==================== -->
+    <!-- ==================== SEJARAH PROVINSI LAMPUNG (WHEEL-LOCK TIMELINE) ==================== -->
+    <section id="history"
+        class="scroll-mt-20 relative bg-emeraldNav text-[#FAF3E0] min-h-[calc(100vh-5rem)] flex flex-col justify-center overflow-hidden py-10 sm:py-14">
+
+        <!-- Wrapper Konten -->
+        <div class="relative w-full">
+            <!-- Aksen Cahaya Emas Halus -->
+            <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-goldBtn/10 blur-3xl">
+            </div>
+            <div
+                class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-goldBtn/10 blur-3xl">
+            </div>
+
+            <div class="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+
+                <!-- Header Seksi -->
+                <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-goldTitle mb-1.5">
+                        History • Jejak Peradaban
+                    </p>
+                    <div class="flex items-center justify-center gap-4">
+                        <div class="hidden sm:flex items-center">
+                            <span class="block h-[1.5px] w-20 bg-gradient-to-r from-transparent to-goldBtn/70"></span>
+                            <span class="block w-1.5 h-1.5 bg-goldBtn rotate-45"></span>
+                        </div>
+                        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-[#FAF3E0]">
+                            Sejarah Provinsi Lampung
+                        </h2>
+                        <div class="hidden sm:flex items-center">
+                            <span class="block w-1.5 h-1.5 bg-goldBtn rotate-45"></span>
+                            <span class="block h-[1.5px] w-20 bg-gradient-to-l from-transparent to-goldBtn/70"></span>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-[#D6CBB4] mt-2">
+                        Menelusuri perjalanan panjang Bumi Ruwa Jurai dari masa kerajaan kuno hingga berkembang menjadi
+                        provinsi modern.
+                    </p>
+                </div>
+
+                <!-- Linimasa Horizontal (6 Penanda Era + Garis Progres Scroll) -->
+                <div class="relative mb-6 sm:mb-8 max-w-5xl mx-auto">
+                    <!-- Garis Putus-Putus Dasar -->
+                    <div
+                        class="hidden md:block absolute top-[11px] left-10 right-10 border-t border-dashed border-goldTitle/30 z-0">
+                    </div>
+                    <!-- Garis Progres Emas Mengikuti Scroll -->
+                    <div class="hidden md:block absolute top-[10px] left-10 right-10 h-[2px] z-0">
+                        <div id="timelineProgressBar"
+                            class="h-full bg-gradient-to-r from-goldBtn/60 to-goldTitle transition-all duration-150"
+                            style="width: 0%;"></div>
+                    </div>
+
+                    <div id="timelineNav" class="relative z-10 grid grid-cols-3 md:grid-cols-6 gap-2 sm:gap-3">
+                        <button type="button" data-era="0"
+                            class="era-tab group flex flex-col items-center text-center cursor-pointer">
+                            <span
+                                class="era-dot w-5 h-5 rounded-full border-2 transition-all duration-300 mb-2 bg-goldBtn border-goldTitle shadow-[0_0_12px_rgba(233,201,133,0.8)] scale-110"></span>
+                            <span class="era-year text-xs font-bold text-goldTitle">Abad ke-7</span>
+                            <span class="text-[10px] text-[#D6CBB4] mt-0.5 line-clamp-1">Lampung Kuno</span>
+                        </button>
+
+                        <button type="button" data-era="1"
+                            class="era-tab group flex flex-col items-center text-center cursor-pointer">
+                            <span
+                                class="era-dot w-5 h-5 rounded-full border-2 transition-all duration-300 mb-2 bg-[#08332F] border-goldTitle/45 group-hover:border-goldTitle"></span>
+                            <span class="era-year text-xs font-medium text-[#D6CBB4] group-hover:text-goldTitle">Abad
+                                ke-17</span>
+                            <span class="text-[10px] text-[#D6CBB4]/75 mt-0.5 line-clamp-1">Pengaruh Banten</span>
+                        </button>
+
+                        <button type="button" data-era="2"
+                            class="era-tab group flex flex-col items-center text-center cursor-pointer">
+                            <span
+                                class="era-dot w-5 h-5 rounded-full border-2 transition-all duration-300 mb-2 bg-[#08332F] border-goldTitle/45 group-hover:border-goldTitle"></span>
+                            <span
+                                class="era-year text-xs font-medium text-[#D6CBB4] group-hover:text-goldTitle">1850–1856</span>
+                            <span class="text-[10px] text-[#D6CBB4]/75 mt-0.5 line-clamp-1">Radin Inten II</span>
+                        </button>
+
+                        <button type="button" data-era="3"
+                            class="era-tab group flex flex-col items-center text-center cursor-pointer">
+                            <span
+                                class="era-dot w-5 h-5 rounded-full border-2 transition-all duration-300 mb-2 bg-[#08332F] border-goldTitle/45 group-hover:border-goldTitle"></span>
+                            <span class="era-year text-xs font-medium text-[#D6CBB4] group-hover:text-goldTitle">Awal
+                                Abad 20</span>
+                            <span class="text-[10px] text-[#D6CBB4]/75 mt-0.5 line-clamp-1">Masa Kolonial</span>
+                        </button>
+
+                        <button type="button" data-era="4"
+                            class="era-tab group flex flex-col items-center text-center cursor-pointer">
+                            <span
+                                class="era-dot w-5 h-5 rounded-full border-2 transition-all duration-300 mb-2 bg-[#08332F] border-goldTitle/45 group-hover:border-goldTitle"></span>
+                            <span
+                                class="era-year text-xs font-medium text-[#D6CBB4] group-hover:text-goldTitle">1945–1964</span>
+                            <span class="text-[10px] text-[#D6CBB4]/75 mt-0.5 line-clamp-1">Kemerdekaan</span>
+                        </button>
+
+                        <button type="button" data-era="5"
+                            class="era-tab group flex flex-col items-center text-center cursor-pointer">
+                            <span
+                                class="era-dot w-5 h-5 rounded-full border-2 transition-all duration-300 mb-2 bg-[#08332F] border-goldTitle/45 group-hover:border-goldTitle"></span>
+                            <span class="era-year text-xs font-medium text-[#D6CBB4] group-hover:text-goldTitle">Masa
+                                Kini</span>
+                            <span class="text-[10px] text-[#D6CBB4]/75 mt-0.5 line-clamp-1">Lampung Modern</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kartu Konten Sejarah Aktif -->
+                <div
+                    class="relative max-w-5xl mx-auto rounded-3xl bg-[#062623]/90 border border-goldTitle/25 p-6 sm:p-8 shadow-2xl overflow-hidden">
+
+                    <!-- Watermark Nomor Era -->
+                    <span id="eraWatermark"
+                        class="pointer-events-none select-none absolute right-6 bottom-2 font-serif text-7xl sm:text-8xl font-extrabold text-goldTitle/[0.07] leading-none">
+                        01
+                    </span>
+
+                    <div id="eraContentWrapper"
+                        class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center transition-opacity duration-300">
+
+                        <!-- Kiri: Teks Narasi -->
+                        <div class="lg:col-span-7 flex flex-col justify-between h-full">
+                            <div>
+                                <span id="eraBadge"
+                                    class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-goldBtn/15 border border-goldTitle/35 text-[11px] font-bold uppercase tracking-wider text-goldTitle mb-3.5">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                                    <span id="eraBadgeText">Abad ke-7 Masehi</span>
+                                </span>
+
+                                <h3 id="eraTitle"
+                                    class="font-serif text-2xl sm:text-3xl font-bold text-[#FAF3E0] leading-snug">
+                                    Masa Lampung Kuno – Abad ke-7 Masehi
+                                </h3>
+
+                                <p id="eraDesc" class="mt-3 text-sm sm:text-base text-[#E2D8C3] leading-relaxed">
+                                    Sejarah Lampung telah tercatat sejak masa kerajaan-kerajaan Nusantara. Salah satu
+                                    bukti peninggalannya adalah Prasasti Palas Pasemah di Lampung Selatan yang berasal
+                                    dari akhir abad ke-7 Masehi dan berkaitan dengan Kerajaan Sriwijaya.
+                                </p>
+                            </div>
+
+                            <!-- Bar Bawah: Tanpa Tombol Panah, Diganti Petunjuk Scroll -->
+                            <div
+                                class="mt-6 pt-4 border-t border-goldTitle/15 flex items-center justify-between gap-4 text-xs">
+                                <div class="flex items-center gap-2.5 text-[#D6CBB4]">
+                                    <span id="eraCounter" class="font-semibold text-goldTitle">Era 1 dari 6</span>
+                                    <span class="text-goldTitle/40">•</span>
+                                    <span class="inline-flex items-center gap-1.5 text-[#D6CBB4]/85">
+                                        <i data-lucide="mouse" class="w-3.5 h-3.5 text-goldTitle animate-bounce"></i>
+                                        Scroll mouse untuk lanjut
+                                    </span>
+                                </div>
+
+                                <a href="#mengenal-15-daerah"
+                                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-goldBtn/15 hover:bg-goldBtn border border-goldTitle/35 text-goldTitle hover:text-emeraldNav font-semibold transition">
+                                    <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
+                                    Video 15 Kab/Kota
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Kanan: Foto Era -->
+                        <!-- Kanan: Foto Era (Utuh / Tidak Terpotong) -->
+                        <div class="lg:col-span-5">
+                            <div
+                                class="relative rounded-2xl overflow-hidden h-56 sm:h-64 lg:h-72 bg-[#041A18] border border-goldTitle/30 shadow-xl flex items-center justify-center">
+                                <img id="eraImage" src="images/history.jfif" alt="Peninggalan Sejarah Lampung"
+                                    class="w-full h-full object-contain object-center transition duration-500" />
+                                <div
+                                    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent">
+                                </div>
+                                <p id="eraCaption"
+                                    class="absolute bottom-3 left-4 right-4 text-xs text-[#FAF3E0]/95 font-medium text-center">
+                                    Peninggalan Sejarah & Prasasti Lampung
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MENGENAL 15 KABUPATEN & KOTA PROVINSI LAMPUNG ==================== -->
+    <section id="mengenal-15-daerah"
+        class="scroll-mt-24 relative bg-gradient-to-b from-emeraldNav via-[#062B28] to-emeraldNav text-[#FAF3E0] py-14 sm:py-20 overflow-hidden border-t border-goldTitle/15">
+
+        <div
+            class="pointer-events-none absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 rounded-full bg-goldBtn/10 blur-3xl">
+        </div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- KIRI: Bingkai Pemutar Video Vertikal (9:16) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div
+                        class="relative w-full max-w-[300px] sm:max-w-[320px] rounded-[2rem] p-2.5 bg-gradient-to-b from-goldTitle/45 via-goldBtn/20 to-goldTitle/40 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75)]">
+                        <div class="relative rounded-[1.55rem] overflow-hidden bg-[#031917] aspect-[9/16]">
+                            <video id="video15Kabupaten" controls playsinline preload="metadata"
+                                poster="images/lampungmodern.jfif" class="w-full h-full object-cover">
+                                <source src="images/mengenal15kabupaten.mp4" type="video/mp4" />
+                                Browser Anda tidak mendukung pemutaran video HTML5.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KANAN: Narasi & Daftar Lengkap 15 Kabupaten/Kota Lampung -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <span
+                            class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-goldBtn/15 border border-goldTitle/35 text-[11px] font-bold uppercase tracking-[0.2em] text-goldTitle mb-3">
+                            <i data-lucide="map" class="w-3.5 h-3.5"></i>
+                            Peta Wilayah • Sai Bumi Ruwa Jurai
+                        </span>
+
+                        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-[#FAF3E0] leading-tight">
+                            Mengenal 15 Kabupaten & Kota di Provinsi Lampung
+                        </h2>
+
+                        <p class="mt-3 text-sm sm:text-base text-[#D6CBB4] leading-relaxed">
+                            Dari pesisir barat Samudra Hindia hingga dataran tinggi dan gerbang selatan Pulau Sumatra,
+                            Provinsi Lampung terdiri atas <strong class="text-goldTitle">2 Kota</strong> dan
+                            <strong class="text-goldTitle">13 Kabupaten</strong> yang kaya budaya, sejarah, dan potensi
+                            daerah.
+                        </p>
+                    </div>
+
+                    <!-- Grid 15 Kabupaten / Kota -->
+                    <div class="p-5 sm:p-6 rounded-2xl bg-[#041D1A]/80 border border-goldTitle/20 space-y-4">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-goldTitle mb-2.5">
+                                2 Kota Administratif
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-goldBtn/15 border border-goldTitle/35 text-xs font-semibold text-[#FAF3E0]">1.
+                                    Kota Bandar Lampung</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-goldBtn/15 border border-goldTitle/35 text-xs font-semibold text-[#FAF3E0]">2.
+                                    Kota Metro</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-goldTitle/15">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-goldTitle mb-2.5">
+                                13 Kabupaten
+                            </p>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs text-[#E2D8C3]">
+                                <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10">3. Lampung
+                                    Selatan</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10">4. Lampung
+                                    Tengah</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10">5. Lampung
+                                    Utara</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10">6. Lampung
+                                    Barat</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10">7. Lampung
+                                    Timur</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10">8.
+                                    Tanggamus</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10">9. Tulang
+                                    Bawang</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10">10. Way
+                                    Kanan</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10">11.
+                                    Pesawaran</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10">12.
+                                    Pringsewu</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10">13.
+                                    Mesuji</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10">14. Tulang
+                                    Bawang Barat</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10">15. Pesisir
+                                    Barat</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== E-BOOK: ENSIKLOPEDIA PUSAKA & ARSITEKTUR KLASIK ==================== -->
+    <section id="ensiklopedia-pusaka"
+        class="relative bg-gradient-to-b from-emeraldNav via-[#062926] to-[#05211E] text-[#FAF3E0] pt-6 pb-20 overflow-hidden">
+
+        <!-- Garis Pemisah Emas Halus dari Timeline -->
+        <div class="max-w-5xl mx-auto px-4 mb-12">
+            <div class="h-px bg-gradient-to-r from-transparent via-goldTitle/35 to-transparent"></div>
+        </div>
+
+        <!-- Ornamen Ukiran Kiri & Kanan di Balik Buku -->
+        <img src="images/wayanglanding_2.png" alt=""
+            class="pointer-events-none select-none hidden xl:block absolute left-0 top-1/2 -translate-y-1/2 h-[420px] w-auto opacity-20" />
+        <img src="images/wayanglanding_2.png" alt=""
+            class="pointer-events-none select-none hidden xl:block absolute right-0 top-1/2 -translate-y-1/2 h-[420px] w-auto opacity-20 -scale-x-100" />
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Header E-Book -->
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-goldTitle mb-1.5">
+                    Arsip Manuskrip Interaktif
+                </p>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-[#FAF3E0]">
+                    Ensiklopedia Pusaka & Arsitektur Klasik
+                </h2>
+                <p class="text-xs sm:text-sm text-[#D6CBB4] mt-2">
+                    Tarik sudut halaman atau klik sisi buku untuk membalik lembaran warisan luhur Bumi Ruwa Jurai.
+                </p>
+            </div>
+
+            <!-- Bar Petunjuk Atas Buku -->
+            <div class="flex items-center justify-between max-w-[920px] mx-auto mb-3 px-2 text-xs text-goldTitle/90">
+                <span id="ebookPageIndicator" class="font-semibold tracking-wide">
+                    Halaman 1–2 dari 8
+                </span>
+                <span class="inline-flex items-center gap-1.5 italic text-[#E2D8C3]">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5 text-goldTitle"></i>
+                    Geser atau klik sudut halaman
+                </span>
+            </div>
+
+            <!-- Bingkai Hardcover Buku -->
+            <div class="ebook-hardcover max-w-[920px] mx-auto">
+                <div id="lampungBook" class="mx-auto">
+
+                    <!-- ==================== HALAMAN 1 (KIRI): SIGER ==================== -->
+                    <div class="ebook-page p-5 sm:p-7">
+                        <div class="ebook-inner-border h-full rounded-md p-5 flex flex-col justify-between">
+                            <div
+                                class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-[#8B6428]">
+                                <span>Bab I • Mahkota Adat</span>
+                                <span>01</span>
+                            </div>
+
+                            <div class="my-auto text-center">
+                                <div
+                                    class="rounded-xl overflow-hidden h-44 sm:h-52 bg-[#142D28] border border-[#B69354]/50 shadow-md flex items-center justify-center p-4 mb-4">
+                                    <!-- Ganti gambar Siger jika ada foto khusus -->
+                                    <img src="images/siger.png" alt="Siger Lampung"
+                                        class="max-h-full max-w-full object-contain drop-shadow-lg" />
+                                </div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#1B3A35]">
+                                    Siger & Mahkota Adat
+                                </h3>
+                                <p class="text-xs italic text-[#7A5926] mt-1">
+                                    Simbol Kehormatan & Identitas Agung
+                                </p>
+                            </div>
+
+                            <div class="text-center text-[10px] tracking-widest text-[#8B6428]/70 uppercase">
+                                Ensiklopedia Lampung Gallery
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==================== HALAMAN 2 (KANAN): SIGER ==================== -->
+                    <div class="ebook-page p-5 sm:p-7">
+                        <div class="ebook-inner-border h-full rounded-md p-5 sm:p-6 flex flex-col justify-between">
+                            <div
+                                class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-[#8B6428]">
+                                <span>Filosofi Lekuk Siger</span>
+                                <span>02</span>
+                            </div>
+
+                            <div class="my-auto space-y-3.5 text-xs sm:text-[13.5px] leading-relaxed text-[#362718]">
+                                <p>
+                                    <strong class="font-serif text-base text-[#0E3A35]">Siger</strong> merupakan mahkota
+                                    tradisional berbentuk segitiga berwarna emas yang menjadi ikon utama Provinsi
+                                    Lampung sekaligus lambang keagungan budaya.
+                                </p>
+                                <div class="p-3 rounded-lg bg-[#E6D6B5]/60 border-l-2 border-[#9E712B]">
+                                    <p class="font-bold text-[#0E3A35] text-xs mb-1">Siger Pepadun (9 Lekuk)</p>
+                                    <p class="text-xs">Melambangkan 9 sungai besar di Lampung (Way Sekampung, Way
+                                        Semangka, Way Seputih, Way Pengubuan, Way Abung, Way Sungkai, Way Kanan, Way
+                                        Tulang Bawang, dan Way Mesuji).</p>
+                                </div>
+                                <div class="p-3 rounded-lg bg-[#E6D6B5]/60 border-l-2 border-[#9E712B]">
+                                    <p class="font-bold text-[#0E3A35] text-xs mb-1">Siger Saibatin (7 Lekuk)</p>
+                                    <p class="text-xs">Melambangkan 7 adok (gelar adat) masyarakat pesisir Saibatin
+                                        serta 7 prinsip kehormatan dalam kehidupan bermasyarakat.</p>
+                                </div>
+                            </div>
+
+                            <div class="text-right text-[10px] italic text-[#8B6428]">
+                                Balik halaman untuk Bab II →
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==================== HALAMAN 3 (KIRI): TERAPANG & BADIK ==================== -->
+                    <div class="ebook-page p-5 sm:p-7">
+                        <div class="ebook-inner-border h-full rounded-md p-5 flex flex-col justify-between">
+                            <div
+                                class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-[#8B6428]">
+                                <span>Bab II • Pusaka Tradisional</span>
+                                <span>03</span>
+                            </div>
+
+                            <div class="my-auto text-center">
+                                <div
+                                    class="rounded-xl overflow-hidden h-44 sm:h-52 bg-[#142D28] border border-[#B69354]/50 shadow-md mb-4">
+                                    <!-- Ganti src dengan foto Terapang/Badik Anda di folder images/ -->
+                                    <img src="images/terapangbadik.png" alt="Senjata Tradisional Terapang dan Badik"
+                                        class="w-full h-full object-cover object-center" />
+                                </div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#1B3A35]">
+                                    Terapang & Badik
+                                </h3>
+                                <p class="text-xs italic text-[#7A5926] mt-1">
+                                    Pusaka Kehormatan & Pelindung Diri
+                                </p>
+                            </div>
+
+                            <div class="text-center text-[10px] tracking-widest text-[#8B6428]/70 uppercase">
+                                Ensiklopedia Lampung Gallery
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==================== HALAMAN 4 (KANAN): TERAPANG & BADIK ==================== -->
+                    <div class="ebook-page p-5 sm:p-7">
+                        <div class="ebook-inner-border h-full rounded-md p-5 sm:p-6 flex flex-col justify-between">
+                            <div
+                                class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-[#8B6428]">
+                                <span>Makna & Fungsi Pusaka</span>
+                                <span>04</span>
+                            </div>
+
+                            <div class="my-auto space-y-3.5 text-xs sm:text-[13.5px] leading-relaxed text-[#362718]">
+                                <p>
+                                    Dalam tradisi masyarakat Lampung, senjata pusaka bukan sekadar alat bela diri,
+                                    melainkan simbol kewibawaan, tanggung jawab, dan kedudukan adat pemiliknya.
+                                </p>
+                                <div class="p-3 rounded-lg bg-[#E6D6B5]/60 border-l-2 border-[#9E712B]">
+                                    <p class="font-bold text-[#0E3A35] text-xs mb-1">Keris Terapang</p>
+                                    <p class="text-xs">Berbilah lurus atau berlekuk dengan hulu kayu berukir kepala
+                                        burung atau motif flora. Dahulu disematkan bangsawan adat sebagai kelengkapan
+                                        busana resmi dan upacara Begawi.</p>
+                                </div>
+                                <div class="p-3 rounded-lg bg-[#E6D6B5]/60 border-l-2 border-[#9E712B]">
+                                    <p class="font-bold text-[#0E3A35] text-xs mb-1">Badik Lampung</p>
+                                    <p class="text-xs">Senjata tikam berukuran ringkas berbilah sedikit melengkung
+                                        dengan sarung kayu bermotif ukir, menjadi pelindung diri saat bepergian pada
+                                        masa lampau.</p>
+                                </div>
+                            </div>
+
+                            <div class="text-right text-[10px] italic text-[#8B6428]">
+                                Balik halaman untuk Bab III →
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==================== HALAMAN 5 (KIRI): NUWO SESAT & LAMBAN PESAGI ==================== -->
+                    <div class="ebook-page p-5 sm:p-7">
+                        <div class="ebook-inner-border h-full rounded-md p-5 flex flex-col justify-between">
+                            <div
+                                class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-[#8B6428]">
+                                <span>Bab III • Arsitektur Klasik</span>
+                                <span>05</span>
+                            </div>
+
+                            <div class="my-auto text-center">
+                                <div
+                                    class="rounded-xl overflow-hidden h-44 sm:h-52 bg-[#142D28] border border-[#B69354]/50 shadow-md mb-4">
+                                    <!-- Ganti src dengan foto Nuwo Sesat / Lamban Pesagi Anda -->
+                                    <img src="images/rumahlampung.jpg" alt="Nuwo Sesat dan Lamban Pesagi"
+                                        class="w-full h-full object-cover object-right" />
+                                </div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#1B3A35]">
+                                    Nuwo Sesat & Lamban Pesagi
+                                </h3>
+                                <p class="text-xs italic text-[#7A5926] mt-1">
+                                    Kearifan Arsitektur Kayu Tahan Gempa
+                                </p>
+                            </div>
+
+                            <div class="text-center text-[10px] tracking-widest text-[#8B6428]/70 uppercase">
+                                Ensiklopedia Lampung Gallery
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==================== HALAMAN 6 (KANAN): NUWO SESAT & LAMBAN PESAGI ==================== -->
+                    <div class="ebook-page p-5 sm:p-7">
+                        <div class="ebook-inner-border h-full rounded-md p-5 sm:p-6 flex flex-col justify-between">
+                            <div
+                                class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-[#8B6428]">
+                                <span>Struktur & Fungsi Ruang</span>
+                                <span>06</span>
+                            </div>
+
+                            <div class="my-auto space-y-3.5 text-xs sm:text-[13.5px] leading-relaxed text-[#362718]">
+                                <p>
+                                    Arsitektur tradisional Lampung dirancang berupa rumah panggung kayu dengan sistem
+                                    pasak tanpa paku besi, sehingga fleksibel meredam getaran gempa.
+                                </p>
+                                <div class="p-3 rounded-lg bg-[#E6D6B5]/60 border-l-2 border-[#9E712B]">
+                                    <p class="font-bold text-[#0E3A35] text-xs mb-1">Nuwo Sesat (Balai Agung)</p>
+                                    <p class="text-xs">Berfungsi sebagai balai pertemuan para penyimbang adat untuk
+                                        bermusyawarah (<em>Purwatin</em>). Ciri khasnya adalah atap berornamen
+                                        <em>Rurung Agung</em> dan anjungan depan (<em>Ijan Geladak</em>).
+                                    </p>
+                                </div>
+                                <div class="p-3 rounded-lg bg-[#E6D6B5]/60 border-l-2 border-[#9E712B]">
+                                    <p class="font-bold text-[#0E3A35] text-xs mb-1">Lamban Pesagi</p>
+                                    <p class="text-xs">Rumah tinggal tradisional khas Lampung Barat berbentuk persegi
+                                        dengan konstruksi kayu keras yang kokoh, dilengkapi ruang berkumpul keluarga dan
+                                        lumbung hasil bumi.</p>
+                                </div>
+                            </div>
+
+                            <div class="text-right text-[10px] italic text-[#8B6428]">
+                                Balik halaman untuk Bab IV →
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==================== HALAMAN 7 (KIRI): KAIN TAPIS & KAIN KAPAL ==================== -->
+                    <div class="ebook-page p-5 sm:p-7">
+                        <div class="ebook-inner-border h-full rounded-md p-5 flex flex-col justify-between">
+                            <div
+                                class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-[#8B6428]">
+                                <span>Bab IV • Wastra Kuno</span>
+                                <span>07</span>
+                            </div>
+
+                            <div class="my-auto text-center">
+                                <div
+                                    class="rounded-xl overflow-hidden h-44 sm:h-52 bg-[#142D28] border border-[#B69354]/50 shadow-md mb-4">
+                                    <img src="images/kaintapiskapal.png" alt="Kain Tapis dan Kain Kapal Lampung"
+                                        class="w-full h-full object-cover object-center" />
+                                </div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#1B3A35]">
+                                    Kain Tapis & Kain Kapal
+                                </h3>
+                                <p class="text-xs italic text-[#7A5926] mt-1">
+                                    Mahakarya Tenun Sulam Benang Emas
+                                </p>
+                            </div>
+
+                            <div class="text-center text-[10px] tracking-widest text-[#8B6428]/70 uppercase">
+                                Ensiklopedia Lampung Gallery
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==================== HALAMAN 8 (KANAN): KAIN TAPIS & KAIN KAPAL ==================== -->
+                    <div class="ebook-page p-5 sm:p-7">
+                        <div class="ebook-inner-border h-full rounded-md p-5 sm:p-6 flex flex-col justify-between">
+                            <div
+                                class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-[#8B6428]">
+                                <span>Ragam Wastra Bersejarah</span>
+                                <span>08</span>
+                            </div>
+
+                            <div class="my-auto space-y-3.5 text-xs sm:text-[13.5px] leading-relaxed text-[#362718]">
+                                <p>
+                                    Wastra Lampung terkenal hingga mancanegara karena kerumitan teknik tenun ikat dan
+                                    sulaman benang emas yang sarat makna kosmologi.
+                                </p>
+                                <div class="p-3 rounded-lg bg-[#E6D6B5]/60 border-l-2 border-[#9E712B]">
+                                    <p class="font-bold text-[#0E3A35] text-xs mb-1">Kain Tapis</p>
+                                    <p class="text-xs">Kain tenun kapas berbentuk sarung yang disulam benang emas
+                                        (<em>cucuk</em>) dengan ragam motif seperti <em>Tapis Jung Sarat</em>, <em>Tapis
+                                            Raja Medal</em>, dan <em>Tapis Inuh</em>.</p>
+                                </div>
+                                <div class="p-3 rounded-lg bg-[#E6D6B5]/60 border-l-2 border-[#9E712B]">
+                                    <p class="font-bold text-[#0E3A35] text-xs mb-1">Kain Kapal (Pelepai & Tampan)</p>
+                                    <p class="text-xs">Wastra sakral kuno bermotif perahu yang melambangkan perjalanan
+                                        daur hidup manusia, digunakan dalam ritual adat dan kini banyak menjadi koleksi
+                                        museum dunia.</p>
+                                </div>
+                            </div>
+
+                            <div class="text-center text-[10px] font-bold uppercase tracking-widest text-[#8B6428]">
+                                — Akhir Manuskrip —
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Navigasi Cepat Bawah Buku (Opsional untuk kemudahan klik di HP/Desktop) -->
+            <div class="mt-6 flex items-center justify-center gap-4">
+                <button id="ebookPrevBtn" type="button"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.06] hover:bg-goldBtn border border-goldTitle/35 text-xs font-semibold text-goldTitle hover:text-emeraldNav transition">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    Halaman Sebelumnya
+                </button>
+                <button id="ebookNextBtn" type="button"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-goldBtn hover:bg-goldBtnHover text-xs font-bold text-emeraldNav shadow transition">
+                    Halaman Berikutnya
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ==================== BANNER CTA (AJAKAN / DUKUNG UMKM LOKAL) ==================== -->
+    <section class="relative bg-creamSurface py-12 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+                class="relative rounded-3xl overflow-hidden shadow-[0_22px_50px_-15px_rgba(8,51,47,0.45)] border border-goldTitle/40">
+
+                <!-- Latar Foto Pemandangan Lampung + Overlay Hijau Zamrud -->
+                <!-- Latar Foto Pemandangan Lampung + Overlay Hijau Zamrud -->
+                <img src="images/bglanding1.jfif" alt="Pemandangan Alam Lampung"
+                    class="absolute inset-0 w-full h-full object-cover object-center" />
+                <div class="absolute inset-0"
+                    style="background: linear-gradient(90deg, rgba(6, 38, 35, 0.94) 0%, rgba(8, 51, 47, 0.85) 55%, rgba(8, 51, 47, 0.55) 100%);">
+                </div>
+
+                <!-- Konten Banner -->
+                <div
+                    class="relative z-10 px-7 py-10 sm:px-12 sm:py-14 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
+
+                    <!-- Teks Kiri -->
+                    <div class="max-w-2xl">
+                        <span
+                            class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-goldBtn/15 border border-goldTitle/35 text-[11px] font-bold uppercase tracking-[0.18em] text-goldTitle mb-3">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            Dukung Ekonomi Kreatif Daerah
+                        </span>
+
+                        <h2
+                            class="font-serif text-2xl sm:text-3xl lg:text-[2.3rem] font-bold text-[#FAF3E0] leading-tight">
+                            Bangga dengan Produk & Budaya Lampung
+                        </h2>
+
+                        <p class="text-sm sm:text-base text-[#E2D8C3] mt-3 leading-relaxed">
+                            Dukung pengrajin dan pelaku UMKM lokal untuk menjaga kelestarian warisan budaya Bumi Ruwa
+                            Jurai hingga ke panggung nasional.
+                        </p>
+                    </div>
+
+                    <!-- Tombol Aksi Kanan -->
+                    <div class="flex flex-col sm:flex-row items-center gap-3.5 shrink-0">
+                        <a href="product.html"
+                            class="inline-flex items-center gap-2.5 bg-goldBtn hover:bg-goldBtnHover text-emeraldNav font-bold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-lg transition transform hover:-translate-y-0.5">
+                            Jelajahi Produk
+                            <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2.5]"></i>
+                        </a>
+
+                        <a href="#daftar-umkm"
+                            class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-goldTitle/45 text-[#FAF3E0] font-semibold text-sm sm:text-base px-6 py-3.5 rounded-full transition">
+                            Kerja Sama UMKM
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER LENGKAP ==================== -->
+    <style>
+        @keyframes partnerMarquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .partner-track {
+            display: flex;
+            width: max-content;
+            animation: partnerMarquee 32s linear infinite;
+        }
+
+        .partner-marquee:hover .partner-track {
+            animation-play-state: paused;
+        }
+    </style>
+
+    <footer class="relative bg-[#041D1A] text-[#E8DFCE] border-t border-goldTitle/25 overflow-hidden">
+
+        <!-- Aksen Garis Emas & Cahaya Ambient Latar -->
+        <div class="h-1 w-full bg-gradient-to-r from-transparent via-goldBtn/80 to-transparent"></div>
+        <div
+            class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-64 rounded-full bg-goldBtn/10 blur-3xl">
+        </div>
+        <div class="pointer-events-none absolute bottom-0 -left-24 w-72 h-72 rounded-full bg-goldBtn/5 blur-3xl"></div>
+        <div class="pointer-events-none absolute bottom-0 -right-24 w-72 h-72 rounded-full bg-goldBtn/5 blur-3xl"></div>
+
+        <!-- ==================== SECTION MITRA & KOLABORATOR (GLASSMORPHIC MARQUEE) ==================== -->
+        <div
+            class="relative z-10 pt-14 pb-12 border-b border-goldTitle/15 bg-gradient-to-b from-[#072B27]/60 to-transparent">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-8">
+                <span
+                    class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-goldBtn/10 border border-goldTitle/30 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-goldTitle mb-3">
+                    <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                    Mitra & Kolaborator Resmi
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#FAF3E0]">
+                    Dipercaya Ekosistem Lokal Lampung
+                </h2>
+                <p class="text-xs sm:text-sm text-[#CFC4AE] mt-1.5 max-w-2xl mx-auto">
+                    Berkolaborasi bersama pelaku UMKM, kuliner legendaris, sanggar seni, hingga penyelenggara event
+                    terbaik di Bumi Ruwa Jurai.
+                </p>
+            </div>
+
+            <!-- Marquee Container dengan Efek Fade Kiri & Kanan -->
+            <div class="partner-marquee relative w-full overflow-hidden py-2">
+                <div
+                    class="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-[#041D1A] to-transparent z-10">
+                </div>
+                <div
+                    class="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-[#041D1A] to-transparent z-10">
+                </div>
+
+                <div class="partner-track gap-4">
+                    <!-- SET 1 (10 Mitra) -->
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/citraoleholehkhaslampung.jpg" alt="Citra Oleh-Oleh Khas Lampung"
+                                    class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Citra Oleh-Oleh</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Oleh-Oleh Khas</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-[#7B8FF7] border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/ecophoriafest.jfif" alt="Ecophoria Fest"
+                                    class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Ecophoria Fest</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Festival & Musik</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-[#0D47A1] border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/hetix.jfif" alt="HETIX" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">HETIX</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Ticketing Event</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-black border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/kulinerlampung.jpg" alt="Kuliner Lampung"
+                                    class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Kuliner Lampung</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Media Kuliner</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/lampungacara.jpg" alt="Lampung Acara"
+                                    class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Lampung Acara</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Portal Event</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/nujuspace.png" alt="Nuju Space" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Nuju Coffee</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Kopi & Ruang Kreatif</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-[#0A1E3A] border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/pasarlautseafood.jpg" alt="Pasar Laut Seafood"
+                                    class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Pasar Laut</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Kuliner Seafood</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-black border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/sanggartarilampung.jpg" alt="Sanggar Rumah Seni Lampung"
+                                    class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Sanggar Rumah Seni</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Seni & Tari Tradisi</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/tripanca.jfif" alt="Air Mineral Tripanca"
+                                    class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Tripanca</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Air Mineral Lampung</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-[#A44313] border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/wastraaksara.jpg" alt="Wastra Aksara"
+                                    class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Wastra Aksara</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Wastra & Budaya</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SET 2 (Duplikat otomatis agar animasi berputar tanpa putus) -->
+                    <div class="flex items-center gap-4" aria-hidden="true">
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/citraoleholehkhaslampung.jpg" alt=""
+                                    class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Citra Oleh-Oleh</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Oleh-Oleh Khas</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-[#7B8FF7] border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/ecophoriafest.jfif" alt="" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Ecophoria Fest</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Festival & Musik</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-[#0D47A1] border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/hetix.jfif" alt="" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">HETIX</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Ticketing Event</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-black border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/kulinerlampung.jpg" alt="" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Kuliner Lampung</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Media Kuliner</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/lampungacara.jpg" alt="" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Lampung Acara</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Portal Event</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/nujuspace.png" alt="" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Nuju Coffee</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Kopi & Ruang Kreatif</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-[#0A1E3A] border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/pasarlautseafood.jpg" alt="" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Pasar Laut</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Kuliner Seafood</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-black border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/sanggartarilampung.jpg" alt="" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Sanggar Rumah Seni</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Seni & Tari Tradisi</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/tripanca.jfif" alt="" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Tripanca</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Air Mineral Lampung</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-[#A44313] border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/wastraaksara.jpg" alt="" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Wastra Aksara</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Wastra & Budaya</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ajakan Gabung Mitra Mini -->
+            <div class="mt-7 text-center px-4">
+                <a href="gabung-mitra.html"
+                    class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-goldTitle hover:text-[#FAF3E0] transition group">
+                    <span>Ingin brand atau event Anda tampil di sini?</span>
+                    <span class="underline underline-offset-4 group-hover:no-underline">Daftar Mitra Resmi</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- ==================== KOLOM UTAMA FOOTER ==================== -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-goldTitle/15">
+
+                <!-- Kolom 1: Brand & Deskripsi -->
+                <div class="lg:col-span-4 space-y-4">
+                    <a href="index.html" class="inline-flex items-center gap-3 group">
+                        <img src="images/logosiger.png" alt="Logo Siger Lampung Gallery"
+                            class="h-12 w-auto object-contain drop-shadow-[0_2px_8px_rgba(242,215,160,0.35)]" />
+                        <div class="leading-[1.05]">
+                            <span class="block font-serif text-xl font-bold text-[#F5E6C8] tracking-wide">Lampung</span>
+                            <span
+                                class="block font-serif text-lg font-semibold text-goldTitle tracking-wide">Gallery</span>
+                        </div>
+                    </a>
+
+                    <p class="text-sm text-[#CFC4AE] leading-relaxed max-w-sm">
+                        Platform ekosistem digital terpadu Provinsi Lampung yang mempertemukan kekayaan budaya, produk
+                        UMKM & kuliner lokal, event seni, pariwisata, hingga edukasi sejarah Bumi Ruwa Jurai.
+                    </p>
+
+                    <!-- Media Sosial -->
+                    <div class="flex items-center gap-2.5 pt-2">
+                        <!-- Instagram -->
+                        <a href="#" aria-label="Instagram"
+                            class="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-goldBtn border border-goldTitle/25 hover:border-goldBtn flex items-center justify-center text-goldTitle hover:text-emeraldNav transition">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                            </svg>
+                        </a>
+
+                        <!-- Facebook -->
+                        <a href="#" aria-label="Facebook"
+                            class="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-goldBtn border border-goldTitle/25 hover:border-goldBtn flex items-center justify-center text-goldTitle hover:text-emeraldNav transition">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+
+                        <!-- YouTube -->
+                        <a href="#" aria-label="YouTube"
+                            class="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-goldBtn border border-goldTitle/25 hover:border-goldBtn flex items-center justify-center text-goldTitle hover:text-emeraldNav transition">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17">
+                                </path>
+                                <path d="m10 15 5-3-5-3z"></path>
+                            </svg>
+                        </a>
+
+                        <!-- Website -->
+                        <a href="#" aria-label="Website"
+                            class="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-goldBtn border border-goldTitle/25 hover:border-goldBtn flex items-center justify-center text-goldTitle hover:text-emeraldNav transition">
+                            <i data-lucide="globe" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom 2: 5 Pilar Ekosistem -->
+                <div class="lg:col-span-3">
+                    <h3 class="font-serif text-base font-bold text-goldTitle tracking-wide mb-4">
+                        Pilar Ekosistem
+                    </h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li>
+                            <a href="product.html"
+                                class="text-[#D6CBB4] hover:text-goldTitle transition inline-flex items-center gap-2">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-goldBtn/70"></i>
+                                Product & Kuliner
+                            </a>
+                        </li>
+                        <li>
+                            <a href="event.html"
+                                class="text-[#D6CBB4] hover:text-goldTitle transition inline-flex items-center gap-2">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-goldBtn/70"></i>
+                                Event & Festival
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tourism.html"
+                                class="text-[#D6CBB4] hover:text-goldTitle transition inline-flex items-center gap-2">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-goldBtn/70"></i>
+                                Tourism & Penginapan
+                            </a>
+                        </li>
+                        <li>
+                            <a href="academy.html"
+                                class="text-[#D6CBB4] hover:text-goldTitle transition inline-flex items-center gap-2">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-goldBtn/70"></i>
+                                Lampung Academy
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#history"
+                                class="inline-flex items-center gap-1.5 font-semibold text-[#FAF3E0] hover:text-goldTitle transition">
+                                Eksplorasi Era Sejarah
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Informasi & Kemitraan -->
+                <div class="lg:col-span-2">
+                    <h3 class="font-serif text-base font-bold text-goldTitle tracking-wide mb-4">
+                        Informasi
+                    </h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li>
+                            <a href="#sorotan-pilihan" class="text-[#D6CBB4] hover:text-goldTitle transition">
+                                Sorotan Pilihan
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#ensiklopedia-pusaka" class="text-[#D6CBB4] hover:text-goldTitle transition">
+                                Ensiklopedia Pusaka
+                            </a>
+                        </li>
+                        <li>
+                            <a href="gabung-mitra.html" class="text-[#D6CBB4] hover:text-goldTitle transition">
+                                Daftar Mitra Resmi
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-[#D6CBB4] hover:text-goldTitle transition">
+                                Tentang Kami
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-[#D6CBB4] hover:text-goldTitle transition">
+                                Kebijakan Privasi
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Kontak & Tombol Cepat -->
+                <div class="lg:col-span-3">
+                    <h3 class="font-serif text-base font-bold text-goldTitle tracking-wide mb-4">
+                        Hubungi Kami
+                    </h3>
+                    <div
+                        class="p-4 rounded-2xl bg-white/[0.04] border border-goldTitle/20 space-y-3 text-sm text-[#D6CBB4]">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-goldTitle shrink-0 mt-0.5"></i>
+                            <span>Provinsi Lampung, Indonesia</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-4 h-4 text-goldTitle shrink-0"></i>
+                            <a href="mailto:halo@lampunggallery.id" class="hover:text-goldTitle transition">
+                                halo@lampunggallery.id
+                            </a>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-4 h-4 text-goldTitle shrink-0"></i>
+                            <span>+62 812-3456-7890</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Baris Copyright Bawah -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#A89E8A]">
+                <p>© 2026 <strong class="text-goldTitle">Lampung Gallery</strong>. Hak Cipta Dilindungi.</p>
+                <p>Dibangun untuk Pelestarian Budaya & Kemajuan UMKM Provinsi Lampung</p>
+            </div>
+        </div>
+
+    </footer>
+
+
+
+    <!-- ==================== MODAL PENCARIAN TERPADU ==================== -->
+    <div id="searchModal"
+        class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-start justify-center pt-24 px-4">
+        <div class="bg-creamCard rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden border border-goldBtn/50">
+            <div class="flex items-center gap-3 px-5 py-4 border-b border-emeraldNav/10">
+                <i data-lucide="search" class="w-5 h-5 text-emeraldNav/60"></i>
+                <input id="searchInput" type="text"
+                    placeholder="Cari kain tapis, seruit, hotel Pahawang, aksara, sejarah..."
+                    class="w-full bg-transparent outline-none text-emeraldNav placeholder:text-emeraldNav/45 text-sm" />
+                <button id="closeSearchBtn" class="text-emeraldNav/60 hover:text-emeraldNav">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-4 text-xs text-emeraldNav/70">
+                <p class="font-semibold mb-2">Pencarian Populer:</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-full bg-[#EFE4CE] text-emeraldNav font-medium">Kain Tapis</span>
+                    <span class="px-3 py-1 rounded-full bg-[#EFE4CE] text-emeraldNav font-medium">Seruit</span>
+                    <span class="px-3 py-1 rounded-full bg-[#EFE4CE] text-emeraldNav font-medium">Hotel Pahawang</span>
+                    <span class="px-3 py-1 rounded-full bg-[#EFE4CE] text-emeraldNav font-medium">Had Lampung</span>
+                    <span class="px-3 py-1 rounded-full bg-[#EFE4CE] text-emeraldNav font-medium">Sejarah Lampung</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT ==================== -->
+    <script>
+        lucide.createIcons();
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        }
+
+        const searchModal = document.getElementById('searchModal');
+        const openSearchBtn = document.getElementById('openSearchBtn');
+        const closeSearchBtn = document.getElementById('closeSearchBtn');
+        const searchInput = document.getElementById('searchInput');
+
+        openSearchBtn.addEventListener('click', () => {
+            searchModal.classList.remove('hidden');
+            searchInput.focus();
+        });
+        closeSearchBtn.addEventListener('click', () => searchModal.classList.add('hidden'));
+        searchModal.addEventListener('click', (e) => {
+            if (e.target === searchModal) searchModal.classList.add('hidden');
+        });
+
+        // ==================== DATA & LOGIKA LINIMASA SEJARAH ====================
+        // ==================== SCROLL-DRIVEN HISTORY TIMELINE ====================
+        // ==================== WHEEL-LOCK HISTORY TIMELINE ====================
+        const historyEras = [
+            {
+                num: "01",
+                badge: "Abad ke-7 Masehi",
+                title: "Masa Lampung Kuno – Abad ke-7 Masehi",
+                desc: "Sejarah Lampung telah tercatat sejak masa kerajaan-kerajaan Nusantara. Salah satu bukti peninggalannya adalah Prasasti Palas Pasemah di Lampung Selatan yang berasal dari akhir abad ke-7 Masehi dan berkaitan dengan Kerajaan Sriwijaya.",
+                image: "images/Abad ke-7 Masehi.jfif",
+                caption: "Peninggalan Sejarah & Prasasti Lampung"
+            },
+            {
+                num: "02",
+                badge: "Abad ke-17",
+                title: "Masa Perdagangan dan Pengaruh Banten – Abad ke-17",
+                desc: "Lampung memiliki peranan penting dalam perdagangan lada. Hubungan perdagangan dengan Kesultanan Banten menjadikan wilayah ini memiliki nilai ekonomi yang tinggi. Kondisi tersebut menarik perhatian VOC yang berusaha menguasai perdagangan lada di Lampung.",
+                image: "images/Abad ke-17.jfif",
+                caption: "Jejak Niaga Lada & Kejayaan Kesultanan"
+            },
+            {
+                num: "03",
+                badge: "1850–1856",
+                title: "Masa Perlawanan terhadap Belanda – 1850–1856",
+                desc: "Perjuangan masyarakat Lampung semakin terlihat melalui perlawanan Radin Inten II terhadap kolonial Belanda. Ia memimpin perjuangan mempertahankan wilayah Lampung dari penjajahan. Perlawanan tersebut berlangsung hingga Radin Inten II gugur pada 5 Oktober 1856.",
+                image: "images/radenintan.jfif",
+                caption: "Semangat Perjuangan Pahlawan Radin Inten II"
+            },
+            {
+                num: "04",
+                badge: "Awal Abad ke-20",
+                title: "Masa Perkembangan Kolonial – Awal Abad ke-20",
+                desc: "Setelah perlawanan rakyat berhasil dipatahkan, pemerintahan kolonial mulai mengembangkan perkebunan seperti kopi, karet, tembakau, dan kelapa sawit. Pada tahun 1913, dibangun jalur kereta api dari Telukbetung menuju Palembang untuk mendukung pengangkutan hasil perkebunan.",
+                image: "images/masakolonial.jfif",
+                caption: "Era Perkebunan & Jalur Kereta Api 1913"
+            },
+            {
+                num: "05",
+                badge: "1945–1964",
+                title: "Masa Kemerdekaan – 1945–1964",
+                desc: "Setelah Indonesia merdeka pada 17 Agustus 1945, Lampung masih berstatus sebagai Karesidenan yang menjadi bagian dari Provinsi Sumatera Selatan. Melalui perkembangan pemerintahan daerah, Lampung akhirnya resmi menjadi provinsi tersendiri pada 18 Maret 1964.",
+                image: "images/masakemerdekaan.jfif",
+                caption: "Lahirnya Provinsi Lampung – 18 Maret 1964"
+            },
+            {
+                num: "06",
+                badge: "Masa Kini",
+                title: "Lampung Masa Kini",
+                desc: "Saat ini Lampung berkembang sebagai salah satu provinsi di Pulau Sumatra. Perkembangannya terlihat dari berbagai sektor, mulai dari pendidikan, perdagangan, pertanian, pariwisata, hingga teknologi. Meskipun terus berkembang, identitas sejarah dan kebudayaan Lampung tetap menjadi bagian penting dari kehidupan masyarakatnya.",
+                image: "images/lampungmodern.jfif",
+                caption: "Bumi Ruwa Jurai di Era Modern"
+            }
+        ];
+
+        const historySection = document.getElementById('history');
+        const timelineProgressBar = document.getElementById('timelineProgressBar');
+        const eraTabs = document.querySelectorAll('.era-tab');
+        const eraWatermark = document.getElementById('eraWatermark');
+        const eraBadgeText = document.getElementById('eraBadgeText');
+        const eraTitle = document.getElementById('eraTitle');
+        const eraDesc = document.getElementById('eraDesc');
+        const eraCounter = document.getElementById('eraCounter');
+        const eraImage = document.getElementById('eraImage');
+        const eraCaption = document.getElementById('eraCaption');
+        const eraContentWrapper = document.getElementById('eraContentWrapper');
+
+        let currentEra = 0;
+        let isWheelLocked = false;
+
+        function renderEra(index, instant = false) {
+            if (index < 0 || index >= historyEras.length) return;
+            currentEra = index;
+            const data = historyEras[currentEra];
+
+            // Update garis progres emas
+            if (timelineProgressBar) {
+                const progress = (currentEra / (historyEras.length - 1)) * 100;
+                timelineProgressBar.style.width = `${progress}%`;
+            }
+
+            // Update konten dengan transisi halus
+            const updateContent = () => {
+                eraWatermark.textContent = data.num;
+                eraBadgeText.textContent = data.badge;
+                eraTitle.textContent = data.title;
+                eraDesc.textContent = data.desc;
+                eraCounter.textContent = `Era ${currentEra + 1} dari ${historyEras.length}`;
+                eraImage.src = data.image;
+                eraCaption.textContent = data.caption;
+            };
+
+            if (instant) {
+                updateContent();
+            } else {
+                eraContentWrapper.classList.add('opacity-0');
+                setTimeout(() => {
+                    updateContent();
+                    eraContentWrapper.classList.remove('opacity-0');
+                }, 130);
+            }
+
+            // Update titik linimasa
+            eraTabs.forEach((tab, idx) => {
+                const dot = tab.querySelector('.era-dot');
+                const year = tab.querySelector('.era-year');
+                if (idx === currentEra) {
+                    dot.className = "era-dot w-5 h-5 rounded-full border-2 transition-all duration-300 mb-2 bg-goldBtn border-goldTitle shadow-[0_0_12px_rgba(233,201,133,0.8)] scale-110";
+                    year.className = "era-year text-xs font-bold text-goldTitle";
+                } else if (idx < currentEra) {
+                    dot.className = "era-dot w-5 h-5 rounded-full border-2 transition-all duration-300 mb-2 bg-goldTitle/70 border-goldTitle";
+                    year.className = "era-year text-xs font-semibold text-goldTitle/80";
+                } else {
+                    dot.className = "era-dot w-5 h-5 rounded-full border-2 transition-all duration-300 mb-2 bg-[#08332F] border-goldTitle/45 group-hover:border-goldTitle";
+                    year.className = "era-year text-xs font-medium text-[#D6CBB4] group-hover:text-goldTitle";
+                }
+            });
+        }
+
+        // Inisialisasi Era 1
+        renderEra(0, true);
+
+        // Tangkap scroll mouse di seluruh area section #history
+        if (historySection) {
+            historySection.addEventListener('wheel', (e) => {
+                const scrollingDown = e.deltaY > 0;
+                const scrollingUp = e.deltaY < 0;
+
+                // Jika mentok di Era 1 (scroll ke atas) atau Era 6 (scroll ke bawah),
+                // biarkan halaman scroll normal ke section sebelum / sesudahnya
+                if ((scrollingUp && currentEra === 0) || (scrollingDown && currentEra === historyEras.length - 1)) {
+                    return;
+                }
+
+                // Tahan scroll halaman, alihkan untuk pindah era
+                e.preventDefault();
+
+                if (isWheelLocked) return;
+                isWheelLocked = true;
+
+                // Rapatkan posisi section agar pas di bawah navbar
+                const rect = historySection.getBoundingClientRect();
+                if (Math.abs(rect.top - 80) > 15) {
+                    window.scrollTo({
+                        top: window.scrollY + rect.top - 80,
+                        behavior: 'smooth'
+                    });
+                }
+
+                if (scrollingDown) {
+                    renderEra(currentEra + 1);
+                } else if (scrollingUp) {
+                    renderEra(currentEra - 1);
+                }
+
+                // Jeda 420ms agar 1 putaran scroll tidak langsung loncat 2-3 era
+                setTimeout(() => {
+                    isWheelLocked = false;
+                }, 420);
+            }, { passive: false });
+        }
+
+        // Klik titik linimasa tetap berfungsi
+        eraTabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                renderEra(parseInt(tab.dataset.era));
+            });
+        });
+
+        // ==================== E-BOOK 3D FLIPBOOK (STPAGEFLIP) ====================
+        const bookEl = document.getElementById('lampungBook');
+        const ebookPageIndicator = document.getElementById('ebookPageIndicator');
+
+        if (bookEl && typeof St !== 'undefined') {
+            const pageFlip = new St.PageFlip(bookEl, {
+                width: 440,
+                height: 530,
+                size: 'stretch',
+                minWidth: 280,
+                maxWidth: 460,
+                minHeight: 390,
+                maxHeight: 540,
+                maxShadowOpacity: 0.45,
+                showCover: false,
+                usePortrait: true,
+                mobileScrollSupport: false
+            });
+
+            pageFlip.loadFromHTML(document.querySelectorAll('.ebook-page'));
+
+            function updateBookIndicator(pageIndex) {
+                const total = pageFlip.getPageCount();
+                const isSingle = pageFlip.getOrientation() === 'portrait';
+                if (isSingle) {
+                    ebookPageIndicator.textContent = `Halaman ${pageIndex + 1} dari ${total}`;
+                } else {
+                    const leftPage = pageIndex + 1;
+                    const rightPage = Math.min(pageIndex + 2, total);
+                    ebookPageIndicator.textContent = `Halaman ${leftPage}–${rightPage} dari ${total}`;
+                }
+            }
+
+            pageFlip.on('flip', (e) => updateBookIndicator(e.data));
+            pageFlip.on('changeOrientation', () => updateBookIndicator(pageFlip.getCurrentPageIndex()));
+
+            document.getElementById('ebookPrevBtn').addEventListener('click', () => pageFlip.flipPrev());
+            document.getElementById('ebookNextBtn').addEventListener('click', () => pageFlip.flipNext());
+        }
+
+        // ==================== ACTIVE MENU HIGHLIGHT (HISTORY) ====================
+        const navHistory = document.getElementById('navHistory');
+        const historyTargets = [
+            document.getElementById('history'),
+            document.getElementById('ensiklopedia-pusaka')
+        ].filter(Boolean);
+
+        if (navHistory && historyTargets.length > 0) {
+            const activeClasses = ['bg-goldBtn', 'text-emeraldNav', 'font-bold', 'shadow-sm'];
+            const inactiveClasses = ['text-[#F5EFE2]', 'font-medium'];
+
+            function updateHistoryNavActive() {
+                const scrollPos = window.scrollY + 140;
+                const isInHistory = historyTargets.some((sec) => {
+                    const top = sec.offsetTop;
+                    const bottom = top + sec.offsetHeight;
+                    return scrollPos >= top && scrollPos < bottom;
+                });
+
+                if (isInHistory) {
+                    navHistory.classList.remove(...inactiveClasses);
+                    navHistory.classList.add(...activeClasses);
+                } else {
+                    navHistory.classList.remove(...activeClasses);
+                    navHistory.classList.add(...inactiveClasses);
+                }
+            }
+
+            window.addEventListener('scroll', updateHistoryNavActive, { passive: true });
+            updateHistoryNavActive();
+        }
+
+    </script>
+
+    <script>
+        (function initLampungGalleryNavbar() {
+            const navContainer = document.getElementById("lgMainNav");
+            const activePill = document.getElementById("lgNavActivePill");
+            const desktopLinks = document.querySelectorAll("#lgMainNav .lg-nav-link");
+            const mobileLinks = document.querySelectorAll("#lgMobileNav .lg-m-link");
+
+            function getCurrentPageKey() {
+                const hash = window.location.hash.toLowerCase();
+                const pathParts = window.location.pathname.split("/");
+                const fileName = (pathParts[pathParts.length - 1] || "index.html").toLowerCase();
+
+                if (fileName === "index.html" && hash === "#history") {
+                    return "#history";
+                }
+                return fileName === "" ? "index.html" : fileName;
+            }
+
+            function movePillTo(targetEl, instant = false) {
+                if (!navContainer || !activePill || !targetEl) return;
+                if (instant) activePill.style.transition = "none";
+
+                const navRect = navContainer.getBoundingClientRect();
+                const linkRect = targetEl.getBoundingClientRect();
+                const offsetLeft = linkRect.left - navRect.left;
+
+                activePill.style.width = `${linkRect.width}px`;
+                activePill.style.transform = `translateX(${offsetLeft}px)`;
+                activePill.style.opacity = "1";
+
+                if (instant) {
+                    activePill.offsetHeight;
+                    activePill.style.transition = "";
+                }
+            }
+
+            function applyActiveNav(instant = false) {
+                const currentKey = getCurrentPageKey();
+                let activeDesktopLink = null;
+
+                desktopLinks.forEach((link) => {
+                    const keys = (link.getAttribute("data-nav-key") || "").split(",");
+                    const isMatch = keys.includes(currentKey);
+                    link.classList.toggle("is-active", isMatch);
+                    if (isMatch) activeDesktopLink = link;
+                });
+
+                mobileLinks.forEach((mlink) => {
+                    const keys = (mlink.getAttribute("data-nav-key") || "").split(",");
+                    const isMatch = keys.includes(currentKey);
+                    if (isMatch) {
+                        mlink.classList.add("bg-goldTitle", "text-emeraldDeep", "font-extrabold", "shadow");
+                        mlink.classList.remove("text-creamSurface/85");
+                        mlink.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+                    } else {
+                        mlink.classList.remove("bg-goldTitle", "text-emeraldDeep", "font-extrabold", "shadow");
+                        mlink.classList.add("text-creamSurface/85");
+                    }
+                });
+
+                if (activeDesktopLink) {
+                    movePillTo(activeDesktopLink, instant);
+                } else if (activePill) {
+                    activePill.style.opacity = "0";
+                }
+
+                // Efek preview kapsul mengambang saat hover menu lain
+                desktopLinks.forEach((link) => {
+                    link.onmouseenter = () => movePillTo(link, false);
+                });
+                if (navContainer) {
+                    navContainer.onmouseleave = () => {
+                        if (activeDesktopLink) movePillTo(activeDesktopLink, false);
+                    };
+                }
+            }
+
+            window.addEventListener("DOMContentLoaded", () => applyActiveNav(true));
+            window.addEventListener("load", () => applyActiveNav(true));
+            window.addEventListener("resize", () => applyActiveNav(true));
+            window.addEventListener("hashchange", () => applyActiveNav(false));
+        })();
+    </script>
+
+    <script>
+        (function initLuxuryWelcomeIntro() {
+            const STORAGE_KEY = "lg_luxury_intro_seen";
+            const introEl = document.getElementById("lgLuxuryIntro");
+            const canvas = document.getElementById("lgGoldDustCanvas");
+
+            if (!introEl) return;
+
+            // Hanya tampil di awal saat pertama kali membuka website dalam satu sesi tab
+            if (sessionStorage.getItem(STORAGE_KEY) === "1") {
+                introEl.remove();
+                return;
+            }
+
+            document.documentElement.style.overflow = "hidden";
+            let animFrameId = null;
+            let closed = false;
+
+            window.dismissLgLuxuryIntro = function () {
+                if (closed) return;
+                closed = true;
+                sessionStorage.setItem(STORAGE_KEY, "1");
+                introEl.classList.add("is-leaving");
+                document.documentElement.style.overflow = "";
+                setTimeout(() => {
+                    if (animFrameId) cancelAnimationFrame(animFrameId);
+                    introEl.remove();
+                }, 920);
+            };
+
+            // Partikel Debu Emas Melayang Halus
+            if (canvas) {
+                const ctx = canvas.getContext("2d");
+                let w = (canvas.width = window.innerWidth);
+                let h = (canvas.height = window.innerHeight);
+
+                window.addEventListener("resize", () => {
+                    if (!document.getElementById("lgGoldDustCanvas")) return;
+                    w = canvas.width = window.innerWidth;
+                    h = canvas.height = window.innerHeight;
+                });
+
+                const count = Math.min(48, Math.floor((w * h) / 24000));
+                const particles = Array.from({ length: count }, () => ({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: Math.random() * 2.1 + 0.7,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: -Math.random() * 0.45 - 0.12,
+                    alpha: Math.random() * 0.65 + 0.25
+                }));
+
+                function renderGoldDust() {
+                    ctx.clearRect(0, 0, w, h);
+                    for (const p of particles) {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        if (p.y < -10) {
+                            p.y = h + 10;
+                            p.x = Math.random() * w;
+                        }
+                        if (p.x < -10) p.x = w + 10;
+                        if (p.x > w + 10) p.x = -10;
+
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(233, 201, 133, ${p.alpha})`;
+                        ctx.fill();
+                    }
+                    animFrameId = requestAnimationFrame(renderGoldDust);
+                }
+
+                renderGoldDust();
+            }
+
+            // Otomatis masuk mulus ke website setelah 3.9 detik
+            setTimeout(() => {
+                window.dismissLgLuxuryIntro();
+            }, 3900);
+        })();
+    </script>
+
+    <script>
+        (function initHeroSlideshowLoop() {
+            const slides = document.querySelectorAll(".lg-hero-slide");
+            const subtitleEl = document.getElementById("heroSubtitleText");
+            if (!slides || slides.length < 2) return;
+
+            const heroSubtitles = [
+                "Lestarikan Budaya, Dukung UMKM,<br />Jelajahi Wisata, Event & Sejarah Lampung",
+                "Mengenal Sejarah, Menikmati Alam,<br />Serta Mendukung Karya Kreatif Masyarakat Lampung",
+                "Lampung Bukan Hanya Sekadar Tempat, Lebih Dari Itu Tercipta<br />Berjuta Warna"
+            ];
+
+            let currentIdx = 0;
+            const STEP_MS = 6200; // Durasi zoom tipis per gambar & sub-judul sebelum pindah halus
+
+            setInterval(() => {
+                const prevIdx = currentIdx;
+                const nextIdx = (currentIdx + 1) % slides.length;
+
+                slides.forEach((slide, idx) => {
+                    slide.classList.remove("is-active", "is-prev");
+                    if (idx === prevIdx) {
+                        slide.classList.add("is-prev");
+                    }
+                });
+
+                // Reset animasi zoom pada slide berikutnya sebelum diaktifkan
+                const nextSlide = slides[nextIdx];
+                nextSlide.style.animation = "none";
+                nextSlide.offsetHeight;
+                nextSlide.style.animation = "";
+                nextSlide.classList.add("is-active");
+
+                // Transisi halus sub-judul mengikuti slide aktif
+                if (subtitleEl && heroSubtitles[nextIdx]) {
+                    subtitleEl.classList.add("opacity-0", "translate-y-2");
+                    setTimeout(() => {
+                        subtitleEl.innerHTML = heroSubtitles[nextIdx];
+                        subtitleEl.classList.remove("opacity-0", "translate-y-2");
+                    }, 320);
+                }
+
+                currentIdx = nextIdx;
+            }, STEP_MS);
+        })();
+    </script>
+
+</body>
+
+
+
+</html>

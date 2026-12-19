@@ -1,0 +1,2320 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tourism & Panduan Pantai — Lampung Gallery</title>
+
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldNav: '#08332F',
+                        emeraldDeep: '#031917',
+                        goldBtn: '#E9C985',
+                        goldBtnHover: '#DFBA6B',
+                        goldTitle: '#F2D28B',
+                        creamSurface: '#F8F1E3',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Supabase JS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        .mandala-bg {
+            background-color: #F8F1E3;
+            background-image:
+                linear-gradient(to bottom, rgba(248, 241, 227, 0.90), rgba(248, 241, 227, 0.95)),
+                url('images/bg-mandala.jfif');
+            background-repeat: repeat;
+            background-size: 420px;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .ticket-divider {
+            background-image: linear-gradient(to right, rgba(233, 201, 133, 0.55) 50%, transparent 50%);
+            background-size: 12px 2px;
+            background-repeat: repeat-x;
+        }
+
+        @keyframes partnerMarquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .partner-track {
+            display: flex;
+            width: max-content;
+            animation: partnerMarquee 32s linear infinite;
+        }
+
+        .partner-marquee:hover .partner-track {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+
+<body class="bg-creamSurface text-emeraldNav font-sans antialiased overflow-x-clip">
+
+    <!-- ==================== NAVBAR KONSISTEN ==================== -->
+    <header class="sticky top-0 z-50 bg-emeraldNav/95 backdrop-blur-md border-b border-goldTitle/20 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-3">
+
+            <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+                <img src="images/logosiger.png" alt="Logo Siger Lampung Gallery"
+                    class="h-9 sm:h-11 w-auto object-contain drop-shadow-md group-hover:scale-105 transition" />
+                <div class="leading-tight">
+                    <span
+                        class="block font-serif text-base sm:text-xl font-bold text-[#FAF3E0] tracking-wide">Lampung</span>
+                    <span
+                        class="block font-serif text-xs sm:text-base font-semibold text-goldTitle -mt-1">Gallery</span>
+                </div>
+            </a>
+
+            <!-- NAVIGASI DESKTOP DENGAN SLIDING GOLD PILL -->
+            <nav id="lgMainNav" class="hidden md:flex lg-nav-shell text-sm lg:text-[15px]">
+                <span id="lgNavActivePill" class="lg-nav-pill"></span>
+                <a href="index.html" data-nav-key="index.html" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>Beranda</span>
+                </a>
+                <a href="product.html" data-nav-key="product.html" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>Product</span>
+                </a>
+                <a href="event.html" data-nav-key="event.html,event-detail.html" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>Event</span>
+                </a>
+                <a href="tourism.html" data-nav-key="tourism.html" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>Tourism</span>
+                </a>
+                <a href="academy.html" data-nav-key="academy.html" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>Akademi</span>
+                </a>
+                <a href="index.html#history" data-nav-key="#history" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>History</span>
+                </a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <button id="openSavedPassesBtn" type="button"
+                    class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-goldBtn border border-goldTitle/35 text-[#FAF3E0] hover:text-emeraldNav text-xs font-bold transition">
+                    <i data-lucide="qr-code" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">E-Pass</span>
+                    <span id="savedPassBadge"
+                        class="hidden min-w-[20px] h-5 px-1 rounded-full bg-goldBtn text-emeraldNav text-[11px] font-extrabold flex items-center justify-center shadow border border-emeraldNav">0</span>
+                </button>
+
+                <button id="mobileMenuBtn" type="button" aria-label="Buka Menu"
+                    class="md:hidden w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-goldTitle/35 text-goldTitle flex items-center justify-center transition">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- DRAWER MENU MOBILE (MUNCUL SAAT GARIS 3 DIKLIK) -->
+        <div id="mobileMenu"
+            class="hidden md:hidden border-t border-goldTitle/20 bg-emeraldDeep/98 backdrop-blur-md px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
+            <div id="lgMobileNav" class="flex flex-col space-y-1">
+                <a href="index.html" data-nav-key="index.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Beranda</a>
+                <a href="product.html" data-nav-key="product.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Product
+                    UMKM</a>
+                <a href="event.html" data-nav-key="event.html,event-detail.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Event
+                    & Festival</a>
+                <a href="tourism.html" data-nav-key="tourism.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Tourism
+                    & Pantai</a>
+                <a href="academy.html" data-nav-key="academy.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Lampung
+                    Academy</a>
+                <a href="index.html#history" data-nav-key="#history"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">History
+                    Lampung</a>
+            </div>
+            <div class="pt-2 mt-2 border-t border-white/10">
+                <a href="gabung-mitra.html"
+                    class="block w-full py-2.5 rounded-xl bg-goldBtn text-emeraldNav text-center text-xs font-extrabold uppercase tracking-wider shadow">
+                    Daftarkan Destinasi / Mitra
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO BANNER TOURISM ==================== -->
+    <section class="relative bg-emeraldNav text-[#FAF3E0] py-16 sm:py-24 overflow-hidden">
+        <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-goldBtn/15 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-goldBtn/10 blur-3xl">
+        </div>
+
+        <img src="images/Gemini_Generated_Image_g34pocg34pocg34p.jfif" alt="Banner Pariwisata Pantai Provinsi Lampung"
+            onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover object-center" />
+
+        <div class="absolute inset-0 bg-gradient-to-b from-[#062623]/45 via-[#08332F]/30 to-[#062623]/60"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emeraldNav/75 backdrop-blur-sm border border-goldTitle/45 text-[11px] font-bold uppercase tracking-[0.2em] text-goldTitle mb-4 shadow">
+                <i data-lucide="waves" class="w-3.5 h-3.5"></i>
+                Direktori Pantai & E-Pass Loket Lampung
+            </span>
+
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold text-[#FAF3E0] leading-tight drop-shadow-md">
+                Jelajahi Pesona Pantai <span class="text-goldTitle">Bumi Ruwa Jurai</span>
+            </h1>
+
+            <p class="mt-3 text-sm sm:text-base text-[#F0E7D5] max-w-2xl mx-auto leading-relaxed drop-shadow-sm">
+                Cek transparansi tiket masuk, tarif parkir motor & mobil, kondisi akses jalan, fasilitas lokasi,
+                petunjuk arah akurat, hingga checkout barcode bayar di loket tanpa antre lama.
+            </p>
+
+            <!-- Search Bar Cepat -->
+            <div class="mt-7 max-w-2xl mx-auto">
+                <div
+                    class="relative flex items-center bg-[#FAF3E0]/95 backdrop-blur-md rounded-full p-1.5 shadow-2xl border border-goldTitle/50">
+                    <i data-lucide="search" class="w-5 h-5 text-emeraldNav/60 ml-4 shrink-0"></i>
+                    <input id="searchInput" type="text"
+                        placeholder="Cari Pantai Kedu Kalianda, Lampung Selatan, parkir, atau fasilitas..."
+                        class="w-full bg-transparent px-3.5 py-2.5 text-sm text-emeraldNav placeholder:text-emeraldNav/55 focus:outline-none" />
+                    <button id="clearSearchBtn" type="button"
+                        class="hidden mr-2 p-1.5 rounded-full hover:bg-emeraldNav/10 text-emeraldNav/70"
+                        title="Hapus pencarian">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                    <a href="#katalog-pantai"
+                        class="px-5 py-2.5 rounded-full bg-emeraldNav hover:bg-[#0B4640] text-goldTitle text-xs sm:text-sm font-bold transition shrink-0">
+                        Cari
+                    </a>
+                </div>
+
+                <!-- Quick Hashtags -->
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
+                    <span class="text-[#F0E7D5] font-medium mr-1 drop-shadow-sm">Populer:</span>
+                    <button type="button" data-quick-tag="Kedu"
+                        class="quick-tag px-3 py-1 rounded-full bg-emeraldNav/65 hover:bg-goldBtn backdrop-blur-sm text-[#FAF3E0] hover:text-emeraldNav border border-goldTitle/35 font-medium transition">
+                        #PantaiKeduKalianda
+                    </button>
+                    <button type="button" data-quick-tag="Gratis"
+                        class="quick-tag px-3 py-1 rounded-full bg-emeraldNav/65 hover:bg-goldBtn backdrop-blur-sm text-[#FAF3E0] hover:text-emeraldNav border border-goldTitle/35 font-medium transition">
+                        #TiketGratis
+                    </button>
+                    <button type="button" data-quick-tag="Aspal Mulus"
+                        class="quick-tag px-3 py-1 rounded-full bg-emeraldNav/65 hover:bg-goldBtn backdrop-blur-sm text-[#FAF3E0] hover:text-emeraldNav border border-goldTitle/35 font-medium transition">
+                        #AksesAspalMulus
+                    </button>
+                    <button type="button" data-quick-tag="Bus Pariwisata"
+                        class="quick-tag px-3 py-1 rounded-full bg-emeraldNav/65 hover:bg-goldBtn backdrop-blur-sm text-[#FAF3E0] hover:text-emeraldNav border border-goldTitle/35 font-medium transition">
+                        #MasukBusPariwisata
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ALUR SINGKAT BARCODE LOKET (3 LANGKAH) ==================== -->
+    <section class="bg-[#062623] text-[#FAF3E0] border-y border-goldTitle/20 py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                <div class="flex items-center gap-3 bg-white/[0.04] rounded-2xl px-4 py-3 border border-goldTitle/20">
+                    <span
+                        class="w-8 h-8 rounded-full bg-goldBtn text-emeraldNav font-extrabold flex items-center justify-center shrink-0">1</span>
+                    <div>
+                        <p class="font-bold text-goldTitle">Pilih Pantai & Input Rombongan</p>
+                        <p class="text-[11px] text-[#D8CEB8]">Isi jumlah orang, kendaraan (R2/R4), dan sewa gazebo.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 bg-white/[0.04] rounded-2xl px-4 py-3 border border-goldTitle/20">
+                    <span
+                        class="w-8 h-8 rounded-full bg-goldBtn text-emeraldNav font-extrabold flex items-center justify-center shrink-0">2</span>
+                    <div>
+                        <p class="font-bold text-goldTitle">Langsung Keluar Barcode E-Pass</p>
+                        <p class="text-[11px] text-[#D8CEB8]">Simpan barcode PNG di HP sebelum berangkat ke pantai.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 bg-white/[0.04] rounded-2xl px-4 py-3 border border-goldTitle/20">
+                    <span
+                        class="w-8 h-8 rounded-full bg-goldBtn text-emeraldNav font-extrabold flex items-center justify-center shrink-0">3</span>
+                    <div>
+                        <p class="font-bold text-goldTitle">Verifikasi & Bayar di Loket Pantai</p>
+                        <p class="text-[11px] text-[#D8CEB8]">Petugas scan barcode, cek jumlah penumpang, lalu bayar
+                            transparan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FILTER BAR STICKY (RATA TENGAH) ==================== -->
+    <section id="katalog-pantai"
+        class="sticky top-16 md:top-20 z-30 bg-[#F8F1E3]/95 backdrop-blur-md border-y border-[#DCCAA8] shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex items-center md:justify-center">
+            <div id="regionTabs"
+                class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar w-full md:w-auto md:justify-center">
+                <button type="button" data-region="Semua"
+                    class="reg-tab active px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap bg-emeraldNav text-goldTitle shadow-sm transition shrink-0">
+                    Semua Pantai
+                </button>
+                <button type="button" data-region="Lampung Selatan"
+                    class="reg-tab px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-white border border-[#D8C5A0] text-emeraldNav hover:border-emeraldNav transition shrink-0">
+                    Lampung Selatan
+                </button>
+                <button type="button" data-region="Pesawaran"
+                    class="reg-tab px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-white border border-[#D8C5A0] text-emeraldNav hover:border-emeraldNav transition shrink-0">
+                    Pesawaran
+                </button>
+                <button type="button" data-region="Tanggamus"
+                    class="reg-tab px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-white border border-[#D8C5A0] text-emeraldNav hover:border-emeraldNav transition shrink-0">
+                    Tanggamus
+                </button>
+                <button type="button" data-region="Pesisir Barat"
+                    class="reg-tab px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-white border border-[#D8C5A0] text-emeraldNav hover:border-emeraldNav transition shrink-0">
+                    Pesisir Barat
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DAFTAR KARTU PANTAI ==================== -->
+    <main class="mandala-bg py-8 sm:py-14">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+
+            <!-- Status Jumlah Hasil & Reset Filter -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 sm:mb-7">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-emeraldNav/65">Kurasi Bahari
+                        Lampung Gallery</span>
+                    <p class="text-sm text-emeraldNav/85 mt-0.5">
+                        Menampilkan <strong id="resultCount" class="text-emeraldNav">0</strong> pantai terverifikasi
+                        <span id="activeFilterLabel" class="font-semibold text-emeraldNav"></span>
+                    </p>
+                </div>
+                <button id="resetAllFiltersBtn" type="button"
+                    class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emeraldNav/10 hover:bg-emeraldNav text-emeraldNav hover:text-goldTitle text-xs font-bold transition">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    Reset Filter
+                </button>
+            </div>
+
+            <!-- Container Kartu Pantai (2 Kolom Kiri-Kanan di HP, 3 Kolom di Desktop) -->
+            <div id="beachListContainer" class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 items-stretch">
+            </div>
+
+            <!-- Empty State jika Pencarian Tidak Ditemukan -->
+            <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl bg-white/85 border border-[#D8C5A0]">
+                <div
+                    class="w-16 h-16 rounded-full bg-emeraldNav/10 text-emeraldNav mx-auto flex items-center justify-center mb-4">
+                    <i data-lucide="waves" class="w-8 h-8"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-emeraldNav">Pantai Belum Tersedia di Filter Ini</h3>
+                <p class="text-sm text-emeraldNav/70 mt-1.5 max-w-md mx-auto">
+                    Coba tampilkan semua pantai atau gunakan kata kunci lain. Destinasi pantai kabupaten lain sedang
+                    terus ditambahkan.
+                </p>
+                <button type="button" onclick="resetAllFilters()"
+                    class="mt-5 px-6 py-2.5 rounded-full bg-emeraldNav text-goldTitle text-sm font-bold hover:bg-[#0B4640] transition">
+                    Tampilkan Semua Pantai
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER LENGKAP ==================== -->
+    <footer class="relative bg-[#041D1A] text-[#E8DFCE] border-t border-goldTitle/25 overflow-hidden">
+        <div class="h-1 w-full bg-gradient-to-r from-transparent via-goldBtn/80 to-transparent"></div>
+        <div
+            class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-64 rounded-full bg-goldBtn/10 blur-3xl">
+        </div>
+        <div class="pointer-events-none absolute bottom-0 -left-24 w-72 h-72 rounded-full bg-goldBtn/5 blur-3xl"></div>
+        <div class="pointer-events-none absolute bottom-0 -right-24 w-72 h-72 rounded-full bg-goldBtn/5 blur-3xl"></div>
+
+        <!-- SECTION MITRA & KOLABORATOR -->
+        <div
+            class="relative z-10 pt-14 pb-12 border-b border-goldTitle/15 bg-gradient-to-b from-[#072B27]/60 to-transparent">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-8">
+                <span
+                    class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-goldBtn/10 border border-goldTitle/30 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-goldTitle mb-3">
+                    <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                    Mitra & Kolaborator Resmi
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#FAF3E0]">
+                    Dipercaya Ekosistem Lokal Lampung
+                </h2>
+                <p class="text-xs sm:text-sm text-[#CFC4AE] mt-1.5 max-w-2xl mx-auto">
+                    Berkolaborasi bersama pengelola wisata pantai, pelaku UMKM, kuliner legendaris, sanggar seni, hingga
+                    penyelenggara event terbaik di Bumi Ruwa Jurai.
+                </p>
+            </div>
+
+            <div class="partner-marquee relative w-full overflow-hidden py-2">
+                <div
+                    class="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-[#041D1A] to-transparent z-10">
+                </div>
+                <div
+                    class="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-[#041D1A] to-transparent z-10">
+                </div>
+
+                <div class="partner-track gap-4">
+                    <!-- SET 1 (10 Mitra) -->
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/citraoleholehkhaslampung.jpg" alt="Citra Oleh-Oleh Khas Lampung"
+                                    class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Citra Oleh-Oleh</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Oleh-Oleh Khas</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-[#7B8FF7] border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/ecophoriafest.jfif" alt="Ecophoria Fest"
+                                    class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Ecophoria Fest</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Festival & Musik</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-[#0D47A1] border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/hetix.jfif" alt="HETIX" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">HETIX</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Ticketing Event</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-black border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/kulinerlampung.jpg" alt="Kuliner Lampung"
+                                    class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Kuliner Lampung</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Media Kuliner</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/lampungacara.jpg" alt="Lampung Acara"
+                                    class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Lampung Acara</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Portal Event</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/nujuspace.png" alt="Nuju Space" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Nuju Coffee</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Kopi & Ruang Kreatif</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-[#0A1E3A] border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/pasarlautseafood.jpg" alt="Pasar Laut Seafood"
+                                    class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Pasar Laut</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Kuliner Seafood</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-black border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/sanggartarilampung.jpg" alt="Sanggar Rumah Seni Lampung"
+                                    class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Sanggar Rumah Seni</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Seni & Tari Tradisi</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/tripanca.jfif" alt="Air Mineral Tripanca"
+                                    class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Tripanca</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Air Mineral Lampung</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-[#A44313] border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/wastraaksara.jpg" alt="Wastra Aksara"
+                                    class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Wastra Aksara</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Wastra & Budaya</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SET 2 (Duplikat seamless) -->
+                    <div class="flex items-center gap-4" aria-hidden="true">
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/citraoleholehkhaslampung.jpg" alt=""
+                                    class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Citra Oleh-Oleh</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Oleh-Oleh Khas</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-[#7B8FF7] border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/ecophoriafest.jfif" alt="" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Ecophoria Fest</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Festival & Musik</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-[#0D47A1] border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/hetix.jfif" alt="" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">HETIX</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Ticketing Event</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-black border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/kulinerlampung.jpg" alt="" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Kuliner Lampung</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Media Kuliner</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/lampungacara.jpg" alt="" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Lampung Acara</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Portal Event</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/nujuspace.png" alt="" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Nuju Coffee</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Kopi & Ruang Kreatif</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-[#0A1E3A] border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/pasarlautseafood.jpg" alt="" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Pasar Laut</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Kuliner Seafood</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-black border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/sanggartarilampung.jpg" alt="" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Sanggar Rumah Seni</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Seni & Tari Tradisi</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/tripanca.jfif" alt="" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Tripanca</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Air Mineral Lampung</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-goldTitle/20 hover:border-goldTitle/60 shadow-lg transition duration-300">
+                            <div
+                                class="w-12 h-12 rounded-xl overflow-hidden bg-[#A44313] border border-goldTitle/30 shrink-0 group-hover:scale-105 transition">
+                                <img src="images/wastraaksara.jpg" alt="" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="pr-2">
+                                <p class="text-sm font-bold text-[#FAF3E0] whitespace-nowrap">Wastra Aksara</p>
+                                <p class="text-[11px] text-goldTitle/85 whitespace-nowrap">Wastra & Budaya</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-7 text-center px-4">
+                <a href="gabung-mitra.html"
+                    class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-goldTitle hover:text-[#FAF3E0] transition group">
+                    <span>Mengelola wisata pantai atau penginapan di Lampung dan ingin pakai sistem Barcode
+                        Loket?</span>
+                    <span class="underline underline-offset-4 group-hover:no-underline">Daftar Mitra Wisata</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- KOLOM UTAMA FOOTER -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-goldTitle/15">
+                <!-- Kolom 1 -->
+                <div class="lg:col-span-4 space-y-4">
+                    <a href="index.html" class="inline-flex items-center gap-3 group">
+                        <img src="images/logosiger.png" alt="Logo Siger Lampung Gallery"
+                            class="h-12 w-auto object-contain drop-shadow-[0_2px_8px_rgba(242,215,160,0.35)]" />
+                        <div class="leading-[1.05]">
+                            <span class="block font-serif text-xl font-bold text-[#F5E6C8] tracking-wide">Lampung</span>
+                            <span
+                                class="block font-serif text-lg font-semibold text-goldTitle tracking-wide">Gallery</span>
+                        </div>
+                    </a>
+
+                    <p class="text-sm text-[#CFC4AE] leading-relaxed max-w-sm">
+                        Panduan digital terpercaya untuk wisata pantai, transparansi tarif parkir & fasilitas, serta
+                        E-Pass Barcode loket resmi Provinsi Lampung.
+                    </p>
+
+                    <div class="flex items-center gap-2.5 pt-2">
+                        <a href="#" aria-label="Instagram"
+                            class="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-goldBtn border border-goldTitle/25 hover:border-goldBtn flex items-center justify-center text-goldTitle hover:text-emeraldNav transition">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Facebook"
+                            class="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-goldBtn border border-goldTitle/25 hover:border-goldBtn flex items-center justify-center text-goldTitle hover:text-emeraldNav transition">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="YouTube"
+                            class="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-goldBtn border border-goldTitle/25 hover:border-goldBtn flex items-center justify-center text-goldTitle hover:text-emeraldNav transition">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17">
+                                </path>
+                                <path d="m10 15 5-3-5-3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Website"
+                            class="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-goldBtn border border-goldTitle/25 hover:border-goldBtn flex items-center justify-center text-goldTitle hover:text-emeraldNav transition">
+                            <i data-lucide="globe" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom 2 -->
+                <div class="lg:col-span-3">
+                    <h3 class="font-serif text-base font-bold text-goldTitle tracking-wide mb-4">Pilar Ekosistem</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li>
+                            <a href="product.html"
+                                class="text-[#D6CBB4] hover:text-goldTitle transition inline-flex items-center gap-2">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-goldBtn/70"></i>
+                                Product & Kuliner
+                            </a>
+                        </li>
+                        <li>
+                            <a href="event.html"
+                                class="text-[#D6CBB4] hover:text-goldTitle transition inline-flex items-center gap-2">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-goldBtn/70"></i>
+                                Event & Festival
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tourism.html"
+                                class="text-goldTitle font-semibold transition inline-flex items-center gap-2">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-goldTitle"></i>
+                                Tourism & Pantai
+                            </a>
+                        </li>
+                        <li>
+                            <a href="academy.html"
+                                class="text-[#D6CBB4] hover:text-goldTitle transition inline-flex items-center gap-2">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-goldBtn/70"></i>
+                                Lampung Academy
+                            </a>
+                        </li>
+                        <li>
+                            <a href="index.html#history"
+                                class="text-[#D6CBB4] hover:text-goldTitle transition inline-flex items-center gap-2">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-goldBtn/70"></i>
+                                History (Sejarah Daerah)
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3 -->
+                <div class="lg:col-span-2">
+                    <h3 class="font-serif text-base font-bold text-goldTitle tracking-wide mb-4">Informasi</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="index.html" class="text-[#D6CBB4] hover:text-goldTitle transition">Beranda</a></li>
+                        <li><a href="#katalog-pantai" class="text-[#D6CBB4] hover:text-goldTitle transition">Direktori
+                                Pantai</a></li>
+                        <li><a href="gabung-mitra.html" class="text-[#D6CBB4] hover:text-goldTitle transition">Daftarkan
+                                Wisata</a></li>
+                        <li><a href="index.html#ensiklopedia-pusaka"
+                                class="text-[#D6CBB4] hover:text-goldTitle transition">Ensiklopedia Pusaka</a></li>
+                        <li><a href="#" class="text-[#D6CBB4] hover:text-goldTitle transition">Kebijakan Privasi</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4 -->
+                <div class="lg:col-span-3">
+                    <h3 class="font-serif text-base font-bold text-goldTitle tracking-wide mb-4">Hubungi Kami</h3>
+                    <div
+                        class="p-4 rounded-2xl bg-white/[0.04] border border-goldTitle/20 space-y-3 text-sm text-[#D6CBB4]">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-goldTitle shrink-0 mt-0.5"></i>
+                            <span>Provinsi Lampung, Indonesia</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-4 h-4 text-goldTitle shrink-0"></i>
+                            <a href="mailto:halo@lampunggallery.id"
+                                class="hover:text-goldTitle transition">halo@lampunggallery.id</a>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-4 h-4 text-goldTitle shrink-0"></i>
+                            <span>+62 812-3456-7890</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#A89E8A]">
+                <p>© 2026 <strong class="text-goldTitle">Lampung Gallery</strong>. Hak Cipta Dilindungi.</p>
+                <p>Dibangun untuk Pelestarian Budaya & Kemajuan UMKM Provinsi Lampung</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL CHECKOUT & BARCODE E-PASS LOKET ==================== -->
+    <div id="checkoutModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4">
+        <div
+            class="relative bg-[#FAF3E0] text-emeraldNav rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto border-2 border-goldBtn shadow-2xl">
+            <button id="closeCheckoutModal" type="button" aria-label="Tutup Modal"
+                class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-goldTitle flex items-center justify-center transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- STEP 1: FORM INPUT CHECKOUT PANTAI -->
+            <div id="checkoutFormStep">
+                <div class="bg-emeraldNav text-[#FAF3E0] px-6 py-5 border-b border-goldTitle/30">
+                    <span
+                        class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-goldTitle">
+                        <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
+                        Pre-Order E-Pass Bayar di Loket
+                    </span>
+                    <h3 id="modalBeachTitle" class="font-serif text-2xl font-bold mt-0.5 pr-8">Pantai Kedu Kalianda</h3>
+                    <p id="modalBeachLocation" class="text-xs text-[#D8CEB8] mt-0.5">Way Urang, Kalianda, Lampung
+                        Selatan</p>
+                </div>
+
+                <div class="p-6 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="visitorNameInput"
+                                class="block text-[11px] font-bold uppercase tracking-wider text-emeraldNav/70 mb-1">
+                                Nama Pemesan
+                            </label>
+                            <input id="visitorNameInput" type="text" placeholder="Contoh: Budi Santoso"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8C5A0] bg-white text-sm text-emeraldNav focus:outline-none focus:border-emeraldNav" />
+                        </div>
+                        <div>
+                            <label for="visitDateInput"
+                                class="block text-[11px] font-bold uppercase tracking-wider text-emeraldNav/70 mb-1">
+                                Tanggal Kunjungan
+                            </label>
+                            <input id="visitDateInput" type="date"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8C5A0] bg-white text-sm text-emeraldNav focus:outline-none focus:border-emeraldNav" />
+                        </div>
+                    </div>
+
+                    <!-- Counter 1: Jumlah Orang -->
+                    <div
+                        class="p-4 rounded-2xl bg-white border border-[#DFCFAE] flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-emeraldNav text-goldTitle flex items-center justify-center shrink-0">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-emeraldNav">Jumlah Pengunjung</p>
+                                <p id="modalTicketRateInfo" class="text-xs text-emeraldNav/65">Tiket Masuk: Gratis /
+                                    orang</p>
+                            </div>
+                        </div>
+                        <div
+                            class="inline-flex items-center rounded-full border border-[#D8C5A0] bg-[#FCF9F2] px-1.5 py-1">
+                            <button type="button" onclick="adjustOrder('people', -1)"
+                                class="w-8 h-8 rounded-full hover:bg-emeraldNav/10 flex items-center justify-center">
+                                <i data-lucide="minus" class="w-4 h-4"></i>
+                            </button>
+                            <span id="orderPeopleCount"
+                                class="w-10 text-center text-base font-extrabold text-emeraldNav">2</span>
+                            <button type="button" onclick="adjustOrder('people', 1)"
+                                class="w-8 h-8 rounded-full hover:bg-emeraldNav/10 flex items-center justify-center">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Counter 2: Kendaraan (Motor & Mobil) -->
+                    <div class="p-4 rounded-2xl bg-white border border-[#DFCFAE] space-y-3.5">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-emeraldNav/65">Kendaraan / Parkir
+                        </p>
+
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-9 h-9 rounded-xl bg-emeraldNav/10 text-emeraldNav flex items-center justify-center shrink-0">
+                                    <i data-lucide="bike" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-emeraldNav">Parkir Motor (R2)</p>
+                                    <p id="modalMotorRateInfo" class="text-xs text-emeraldNav/65">Rp 2.000 / motor</p>
+                                </div>
+                            </div>
+                            <div
+                                class="inline-flex items-center rounded-full border border-[#D8C5A0] bg-[#FCF9F2] px-1.5 py-0.5">
+                                <button type="button" onclick="adjustOrder('motors', -1)"
+                                    class="w-7 h-7 rounded-full hover:bg-emeraldNav/10 flex items-center justify-center">
+                                    <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <span id="orderMotorCount"
+                                    class="w-8 text-center text-sm font-extrabold text-emeraldNav">0</span>
+                                <button type="button" onclick="adjustOrder('motors', 1)"
+                                    class="w-7 h-7 rounded-full hover:bg-emeraldNav/10 flex items-center justify-center">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3 pt-3 border-t border-[#F0E6D2]">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-9 h-9 rounded-xl bg-emeraldNav/10 text-emeraldNav flex items-center justify-center shrink-0">
+                                    <i data-lucide="car" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-emeraldNav">Parkir Mobil (R4)</p>
+                                    <p id="modalCarRateInfo" class="text-xs text-emeraldNav/65">Rp 5.000 / mobil</p>
+                                </div>
+                            </div>
+                            <div
+                                class="inline-flex items-center rounded-full border border-[#D8C5A0] bg-[#FCF9F2] px-1.5 py-0.5">
+                                <button type="button" onclick="adjustOrder('cars', -1)"
+                                    class="w-7 h-7 rounded-full hover:bg-emeraldNav/10 flex items-center justify-center">
+                                    <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <span id="orderCarCount"
+                                    class="w-8 text-center text-sm font-extrabold text-emeraldNav">1</span>
+                                <button type="button" onclick="adjustOrder('cars', 1)"
+                                    class="w-7 h-7 rounded-full hover:bg-emeraldNav/10 flex items-center justify-center">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Counter 3: Sewa Gazebo -->
+                    <div
+                        class="p-4 rounded-2xl bg-white border border-[#DFCFAE] flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-goldBtn/40 text-emeraldNav flex items-center justify-center shrink-0">
+                                <i data-lucide="tent" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-emeraldNav">Sewa Gazebo & Fasilitas</p>
+                                <p id="modalGazeboRateInfo" class="text-xs text-emeraldNav/65">Opsional • Rp 10.000 /
+                                    gazebo</p>
+                            </div>
+                        </div>
+                        <div
+                            class="inline-flex items-center rounded-full border border-[#D8C5A0] bg-[#FCF9F2] px-1.5 py-1">
+                            <button type="button" onclick="adjustOrder('gazebos', -1)"
+                                class="w-8 h-8 rounded-full hover:bg-emeraldNav/10 flex items-center justify-center">
+                                <i data-lucide="minus" class="w-4 h-4"></i>
+                            </button>
+                            <span id="orderGazeboCount"
+                                class="w-10 text-center text-base font-extrabold text-emeraldNav">0</span>
+                            <button type="button" onclick="adjustOrder('gazebos', 1)"
+                                class="w-8 h-8 rounded-full hover:bg-emeraldNav/10 flex items-center justify-center">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Tagihan -->
+                    <div class="p-4 rounded-2xl bg-emeraldNav text-[#FAF3E0] border border-goldTitle/40 space-y-2">
+                        <div class="flex items-center justify-between text-xs text-[#D8CEB8]">
+                            <span>Estimasi Bayar di Loket Pantai</span>
+                            <span class="px-2 py-0.5 rounded-full bg-goldBtn/20 text-goldTitle font-bold">Bayar di
+                                Tempat</span>
+                        </div>
+                        <div class="flex items-end justify-between">
+                            <p id="orderSummaryLine" class="text-xs text-[#E5DCC8]">2 Orang • 1 Mobil</p>
+                            <p id="orderTotalPrice" class="font-serif text-2xl font-extrabold text-goldTitle">Rp 5.000
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] text-emeraldNav/70 flex items-start gap-2 leading-relaxed">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-700 shrink-0 mt-0.5"></i>
+                        <span>Barcode ini adalah <strong>E-Pass Pre-Order</strong>. Setibanya di loket, cukup turunkan
+                            kaca kendaraan agar petugas memverifikasi jumlah penumpang dan memproses pembayaran sesuai
+                            kondisi aktual.</span>
+                    </p>
+
+                    <button type="button" onclick="generateBarcodePass()"
+                        class="w-full py-3.5 px-6 rounded-full bg-goldBtn hover:bg-goldBtnHover text-emeraldNav font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                        <i data-lucide="barcode" class="w-5 h-5"></i>
+                        Checkout & Terbitkan Barcode Sekarang
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 2: LAYAR E-PASS BARCODE -->
+            <div id="barcodeResultStep" class="hidden">
+                <div class="bg-emeraldNav text-[#FAF3E0] px-6 pt-6 pb-5 text-center relative">
+                    <span
+                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-goldBtn text-emeraldNav text-[10px] font-extrabold uppercase tracking-widest mb-2.5 shadow">
+                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                        E-Pass Aktif • Bayar di Loket Pantai
+                    </span>
+                    <h3 id="passBeachName" class="font-serif text-2xl font-bold text-[#FAF3E0]">Pantai Kedu Kalianda
+                    </h3>
+                    <p id="passMetaText" class="text-xs text-[#D8CEB8] mt-1">Pemesan: Pengunjung • Tanggal: Hari Ini</p>
+
+                    <div class="mt-4 p-4 rounded-2xl bg-[#05221F] border-2 border-goldBtn shadow-inner">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-goldTitle/85 mb-1">
+                            Verifikasi Cepat Petugas Loket
+                        </p>
+                        <div id="passGiantCounter"
+                            class="font-sans text-2xl sm:text-3xl font-extrabold text-[#FAF3E0] tracking-tight leading-tight">
+                            2 ORANG • 1 MOBIL
+                        </div>
+                        <p id="passExtraCounter" class="text-xs font-semibold text-goldTitle mt-1 hidden"></p>
+                    </div>
+                </div>
+
+                <div class="bg-emeraldNav h-3 relative">
+                    <div class="absolute inset-x-0 bottom-0 h-3 bg-[#FAF3E0] rounded-t-3xl"></div>
+                </div>
+
+                <div class="px-6 pb-6 pt-3 space-y-4">
+                    <div class="rounded-2xl bg-white border-2 border-[#DFCFAE] p-5 text-center shadow-sm">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-emeraldNav/60 mb-2">
+                            Tunjukkan Barcode Ini ke Petugas Loket
+                        </p>
+                        <canvas id="passBarcodeCanvas" width="460" height="110"
+                            class="w-full max-w-[380px] h-auto mx-auto block"></canvas>
+                        <p id="passBookingCode"
+                            class="font-mono text-sm sm:text-base font-extrabold tracking-[0.22em] text-emeraldNav mt-2">
+                            LG-KDU-000000
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl bg-white/90 border border-[#DFCFAE] p-4 space-y-2 text-xs sm:text-sm">
+                        <div id="passBreakdownRows" class="space-y-1.5 text-emeraldNav/85"></div>
+                        <div class="pt-2.5 border-t border-[#E6D8BC] flex items-center justify-between">
+                            <span class="font-bold text-emeraldNav">Total Bayar di Loket</span>
+                            <span id="passTotalPrice" class="font-serif text-xl font-extrabold text-emeraldNav">Rp
+                                5.000</span>
+                        </div>
+                    </div>
+
+                    <!-- MODE PETUGAS LOKET -->
+                    <div class="rounded-2xl border border-amber-400/70 bg-amber-50/80 overflow-hidden">
+                        <button type="button" onclick="toggleAttendantPanel()"
+                            class="w-full px-4 py-2.5 flex items-center justify-between text-xs font-bold text-amber-950 hover:bg-amber-100/70 transition">
+                            <span class="inline-flex items-center gap-2">
+                                <i data-lucide="user-check" class="w-4 h-4 text-amber-800"></i>
+                                Mode Petugas Loket: Koreksi Cepat Jumlah Aktual (+/-)
+                            </span>
+                            <i id="attendantChevron" data-lucide="chevron-down" class="w-4 h-4 transition"></i>
+                        </button>
+                        <div id="attendantAdjustPanel"
+                            class="hidden px-4 pb-4 pt-2 border-t border-amber-300/60 space-y-2.5 text-xs text-amber-950">
+                            <p class="text-[11px] leading-relaxed">
+                                Jika di loket ternyata jumlah penumpang/kendaraan berbeda dari checkout di rumah,
+                                petugas cukup tekan <strong>+ / -</strong> agar tagihan & barcode langsung sesuai
+                                aktual tanpa mengulang pesanan:
+                            </p>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="bg-white rounded-xl p-2 border border-amber-300 text-center">
+                                    <span class="block text-[10px] font-bold text-emeraldNav/70">Orang</span>
+                                    <div class="flex items-center justify-center gap-2 mt-1">
+                                        <button type="button" onclick="attendantAdjust('people', -1)"
+                                            class="w-6 h-6 rounded-full bg-emeraldNav/10 hover:bg-emeraldNav hover:text-goldTitle font-bold">-</button>
+                                        <span id="attPeopleVal" class="font-extrabold text-sm">2</span>
+                                        <button type="button" onclick="attendantAdjust('people', 1)"
+                                            class="w-6 h-6 rounded-full bg-emeraldNav/10 hover:bg-emeraldNav hover:text-goldTitle font-bold">+</button>
+                                    </div>
+                                </div>
+                                <div class="bg-white rounded-xl p-2 border border-amber-300 text-center">
+                                    <span class="block text-[10px] font-bold text-emeraldNav/70">Mobil (R4)</span>
+                                    <div class="flex items-center justify-center gap-2 mt-1">
+                                        <button type="button" onclick="attendantAdjust('cars', -1)"
+                                            class="w-6 h-6 rounded-full bg-emeraldNav/10 hover:bg-emeraldNav hover:text-goldTitle font-bold">-</button>
+                                        <span id="attCarVal" class="font-extrabold text-sm">1</span>
+                                        <button type="button" onclick="attendantAdjust('cars', 1)"
+                                            class="w-6 h-6 rounded-full bg-emeraldNav/10 hover:bg-emeraldNav hover:text-goldTitle font-bold">+</button>
+                                    </div>
+                                </div>
+                                <div class="bg-white rounded-xl p-2 border border-amber-300 text-center">
+                                    <span class="block text-[10px] font-bold text-emeraldNav/70">Gazebo</span>
+                                    <div class="flex items-center justify-center gap-2 mt-1">
+                                        <button type="button" onclick="attendantAdjust('gazebos', -1)"
+                                            class="w-6 h-6 rounded-full bg-emeraldNav/10 hover:bg-emeraldNav hover:text-goldTitle font-bold">-</button>
+                                        <span id="attGazeboVal" class="font-extrabold text-sm">0</span>
+                                        <button type="button" onclick="attendantAdjust('gazebos', 1)"
+                                            class="w-6 h-6 rounded-full bg-emeraldNav/10 hover:bg-emeraldNav hover:text-goldTitle font-bold">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                        <button type="button" onclick="downloadCurrentPassPNG()"
+                            class="py-3 px-4 rounded-full bg-emeraldNav hover:bg-[#0B4640] text-goldTitle text-xs sm:text-sm font-bold shadow-md transition inline-flex items-center justify-center gap-2">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            Simpan Barcode (PNG)
+                        </button>
+                        <a id="passDirectionLink" href="#" target="_blank" rel="noopener noreferrer"
+                            class="py-3 px-4 rounded-full bg-goldBtn hover:bg-goldBtnHover text-emeraldNav text-xs sm:text-sm font-bold shadow-md transition inline-flex items-center justify-center gap-2">
+                            <i data-lucide="navigation" class="w-4 h-4"></i>
+                            Buka Petunjuk Arah
+                        </a>
+                    </div>
+
+                    <button type="button" onclick="backToCheckoutForm()"
+                        class="w-full py-2 text-xs font-bold text-emeraldNav/65 hover:text-emeraldNav transition">
+                        ← Ubah Rincian Pesanan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== DRAWER RIWAYAT E-PASS BARCODE SAYA ==================== -->
+    <div id="savedPassesOverlay" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm">
+        <aside
+            class="ml-auto h-full w-full max-w-md bg-[#FAF3E0] text-emeraldNav shadow-2xl flex flex-col border-l-2 border-goldBtn">
+            <div class="px-6 py-5 bg-emeraldNav text-[#FAF3E0] flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="qr-code" class="w-5 h-5 text-goldTitle"></i>
+                    <h3 class="font-serif text-xl font-bold">E-Pass Barcode Saya</h3>
+                </div>
+                <button id="closeSavedPassesBtn" type="button"
+                    class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="savedPassesContainer" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
+
+            <div class="p-4 bg-white border-t border-[#D8C5A0] space-y-2.5 text-center">
+                <button id="clearAllPassesBtn" type="button" onclick="clearAllSavedPasses()"
+                    class="hidden w-full py-2 px-4 rounded-full bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 text-xs font-bold transition inline-flex items-center justify-center gap-1.5">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    Hapus Semua Riwayat E-Pass
+                </button>
+                <p class="text-[11px] text-emeraldNav/65">Klik salah satu E-Pass di atas untuk menampilkan kembali
+                    barcode loketnya.</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ==================== TOAST NOTIFIKASI ==================== -->
+    <div id="toastNotif"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-full bg-emeraldNav text-[#FAF3E0] border border-goldTitle/50 shadow-2xl text-xs sm:text-sm font-semibold">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-goldTitle"></i>
+        <span id="toastText">Barcode E-Pass berhasil dibuat!</span>
+    </div>
+
+    <!-- ==================== SCRIPT KATALOG PANTAI & SUPABASE INTEGRATION ==================== -->
+    <script src="js/supabase-client.js"></script>
+    <script>
+        // =========================================================================
+        // DATA PANTAI LAMPUNG (BAWAAN + SINKRONISASI OTOMATIS DARI SUPABASE)
+        // =========================================================================
+        let BEACHES = [
+            // ==================== LAMPUNG SELATAN ====================
+            {
+                id: "kedu-kalianda",
+                codePrefix: "KDU",
+                name: "Pantai Kedu Kalianda",
+                region: "Lampung Selatan",
+                location: "Way Urang, Kec. Kalianda, Kab. Lampung Selatan",
+                coords: "-5.722807, 105.58097",
+                mapUrl: "https://www.google.com/maps/search/-5.722807,+105.58097",
+                image: "images/kedukld.avif",
+                badge: "Favorit Kalianda",
+                rating: 4.4,
+                reviewCount: "756",
+                ticketPrice: 0,
+                ticketLabel: "Gratis",
+                parkingMotor: 2000,
+                parkingCar: 5000,
+                gazeboPrice: 10000,
+                roadCondition: "Aspal Mulus",
+                accessibleVehicles: ["Motor", "Mobil", "Bus Pariwisata"],
+                facilities: [
+                    { label: "Toilet Umum", status: "available" },
+                    { label: "Air Bilas / Air Tawar", status: "available" },
+                    { label: "Area Parkir", status: "available" },
+                    { label: "Warung Makan / Kuliner", status: "available" },
+                    { label: "Mushola (Belum ada)", status: "unavailable" },
+                    { label: "Tanpa Lifeguard Tetap", status: "warning" }
+                ],
+                description: "Pantai berpasir landai di pesisir Way Urang, Kalianda dengan akses jalan aspal mulus yang mudah dijangkau hingga bus pariwisata."
+            },
+            {
+                id: "setigi-heni",
+                codePrefix: "STG",
+                name: "Pantai Setigi Heni",
+                region: "Lampung Selatan",
+                location: "Canggung, Kec. Rajabasa, Kab. Lampung Selatan",
+                coords: "-5.7898231, 105.5813092",
+                mapUrl: "https://www.google.com/maps/search/-5.7898231,+105.5813092",
+                image: "images/setigiheni.jpg",
+                badge: "Rating Tertinggi",
+                rating: 4.7,
+                reviewCount: "1.963",
+                ticketPrice: 15000,
+                ticketLabel: "Rp 15.000",
+                parkingMotor: 5000,
+                parkingCar: 10000,
+                gazeboPrice: 25000,
+                roadCondition: "Campuran Rabat Beton",
+                accessibleVehicles: ["Motor", "Mobil"],
+                facilities: [
+                    { label: "Toilet Umum", status: "available" },
+                    { label: "Air Bilas / Air Tawar", status: "available" },
+                    { label: "Mushola", status: "available" },
+                    { label: "Area Parkir", status: "available" },
+                    { label: "Warung Makan / Kuliner", status: "available" },
+                    { label: "Tanpa Lifeguard Tetap", status: "warning" }
+                ],
+                description: "Pantai berpasir putih dengan air laut biru jernih di pesisir Rajabasa, Lampung Selatan yang dilengkapi mushola serta warung kuliner."
+            },
+
+            // ==================== PESAWARAN ====================
+            {
+                id: "mutun-beach",
+                codePrefix: "MTN",
+                name: "Mutun Beach",
+                region: "Pesawaran",
+                location: "Sukajaya Lempasing, Teluk Pandan, Kab. Pesawaran",
+                coords: "-5.5143696, 105.2633118",
+                mapUrl: "https://www.google.com/maps/search/-5.5143696,+105.2633118",
+                image: "images/pmutun.avif",
+                badge: "Populer Pesawaran",
+                rating: 4.2,
+                reviewCount: "5.542",
+                ticketPrice: 15000,
+                ticketLabel: "Rp 15.000",
+                parkingMotor: 5000,
+                parkingCar: 10000,
+                gazeboPrice: 25000,
+                roadCondition: "Campuran Rabat Beton",
+                accessibleVehicles: ["Motor", "Mobil"],
+                facilities: [
+                    { label: "Toilet Umum", status: "available" },
+                    { label: "Air Bilas / Air Tawar", status: "available" },
+                    { label: "Mushola", status: "available" },
+                    { label: "Area Parkir", status: "available" },
+                    { label: "Warung Makan / Kuliner", status: "available" },
+                    { label: "Tanpa Lifeguard Tetap", status: "warning" }
+                ],
+                description: "Destinasi pantai keluarga paling populer di Pesawaran yang dekat dari Bandar Lampung dengan fasilitas lengkap dan akses ke Pulau Tangkil."
+            },
+            {
+                id: "klara-beach",
+                codePrefix: "KLR",
+                name: "Klara Beach Pesawaran Lampung",
+                region: "Pesawaran",
+                location: "Gebang, Kec. Teluk Pandan, Kab. Pesawaran",
+                coords: "-5.5799026, 105.2131419",
+                mapUrl: "https://www.google.com/maps/search/-5.5799026,+105.2131419",
+                image: "images/pklara.jpg",
+                badge: "Ramah Keluarga",
+                rating: 4.4,
+                reviewCount: "3.813",
+                ticketPrice: 15000,
+                ticketLabel: "Rp 15.000",
+                parkingMotor: 5000,
+                parkingCar: 10000,
+                gazeboPrice: 25000,
+                roadCondition: "Campuran Rabat Beton",
+                accessibleVehicles: ["Motor", "Mobil"],
+                facilities: [
+                    { label: "Toilet Umum", status: "available" },
+                    { label: "Air Bilas / Air Tawar", status: "available" },
+                    { label: "Area Parkir", status: "available" },
+                    { label: "Warung Makan / Kuliner", status: "available" },
+                    { label: "Mushola (Belum ada)", status: "unavailable" },
+                    { label: "Tanpa Lifeguard Tetap", status: "warning" }
+                ],
+                description: "Pantai Kelapa Rapat (Klara) di pesisir Teluk Pandan dengan ombak tenang, deretan pohon kelapa, serta perairan dangkal yang nyaman untuk berenang."
+            },
+
+            // ==================== TANGGAMUS ====================
+            {
+                id: "teluk-paku",
+                codePrefix: "TPK",
+                name: "Wisata Pantai Teluk Paku",
+                region: "Tanggamus",
+                location: "Paku, Kec. Kelumbayan, Kab. Tanggamus",
+                coords: "-5.7122747, 104.988712",
+                mapUrl: "https://www.google.com/maps/search/-5.7122747,+104.988712",
+                image: "images/ptelukpaku.jpg",
+                badge: "Hidden Gem",
+                rating: 4.7,
+                reviewCount: "84",
+                ticketPrice: 15000,
+                ticketLabel: "Rp 15.000",
+                parkingMotor: 2000,
+                parkingCar: 5000,
+                gazeboPrice: 15000,
+                roadCondition: "Aspal Bergelombang",
+                accessibleVehicles: ["Motor", "Mobil"],
+                facilities: [
+                    { label: "Toilet Umum", status: "available" },
+                    { label: "Air Bilas / Air Tawar", status: "available" },
+                    { label: "Mushola", status: "available" },
+                    { label: "Area Parkir", status: "available" },
+                    { label: "Warung Makan / Kuliner", status: "available" },
+                    { label: "Tanpa Lifeguard Tetap", status: "warning" }
+                ],
+                description: "Pantai tenang di pesisir Kelumbayan, Tanggamus yang dikenal dengan panorama senja memukau serta tarif parkir dan gazebo yang terjangkau."
+            },
+            {
+                id: "karang-bolong",
+                codePrefix: "KBL",
+                name: "Pantai Karang Bolong",
+                region: "Tanggamus",
+                location: "Limau / Cukuh Balak, Kab. Tanggamus",
+                coords: "-7.7586983, 109.4680956",
+                mapUrl: "https://www.google.com/maps/search/-7.7586983,+109.4680956",
+                image: "images/pkarangbolong.avif",
+                badge: "Eksotis Tanggamus",
+                rating: 4.2,
+                reviewCount: "1.270",
+                ticketPrice: 15000,
+                ticketLabel: "Rp 15.000",
+                parkingMotor: 5000,
+                parkingCar: 10000,
+                gazeboPrice: 15000,
+                roadCondition: "Campuran Rabat Beton",
+                accessibleVehicles: ["Motor", "Mobil"],
+                facilities: [
+                    { label: "Toilet Umum", status: "available" },
+                    { label: "Air Bilas / Air Tawar", status: "available" },
+                    { label: "Area Parkir", status: "available" },
+                    { label: "Warung Makan / Kuliner", status: "available" },
+                    { label: "Mushola (Belum ada)", status: "unavailable" },
+                    { label: "Tanpa Lifeguard Tetap", status: "warning" }
+                ],
+                description: "Pantai berkarakter alami dengan hamparan pasir dan deburan ombak jernih yang cocok untuk wisata alam dan fotografi pesisir."
+            },
+
+            // ==================== PESISIR BARAT ====================
+            {
+                id: "tanjung-setia",
+                codePrefix: "TSK",
+                name: "Pantai Tanjung Setia Krui Lampung",
+                region: "Pesisir Barat",
+                location: "Tanjung Setia, Pesisir Selatan, Kab. Pesisir Barat",
+                coords: "-7.7586983, 109.4680956",
+                mapUrl: "https://www.google.com/maps/search/-7.7586983,+109.4680956",
+                image: "images/psetia.avif",
+                badge: "Surfing Dunia",
+                rating: 4.5,
+                reviewCount: "319",
+                ticketPrice: 15000,
+                ticketLabel: "Rp 15.000",
+                parkingMotor: 5000,
+                parkingCar: 10000,
+                gazeboPrice: 25000,
+                roadCondition: "Campuran Rabat Beton",
+                accessibleVehicles: ["Motor", "Mobil"],
+                facilities: [
+                    { label: "Toilet Umum", status: "available" },
+                    { label: "Air Bilas / Air Tawar", status: "available" },
+                    { label: "Mushola", status: "available" },
+                    { label: "Area Parkir", status: "available" },
+                    { label: "Warung Makan / Kuliner", status: "available" },
+                    { label: "Tanpa Lifeguard Tetap", status: "warning" }
+                ],
+                description: "Ikon wisata bahari Krui di Pesisir Barat yang mendunia berkat ombak selancar kelas internasional dan suasana pesisir yang asri."
+            },
+            {
+                id: "pantai-mandiri",
+                codePrefix: "MDR",
+                name: "Pantai Mandiri",
+                region: "Pesisir Barat",
+                location: "Mandiri Sejati, Krui Selatan, Kab. Pesisir Barat",
+                coords: "-5.2509606, 103.9725957",
+                mapUrl: "https://www.google.com/maps/search/-5.2509606,+103.9725957",
+                image: "images/Pmandiri.jpg",
+                badge: "Favorit Krui",
+                rating: 4.6,
+                reviewCount: "503",
+                ticketPrice: 15000,
+                ticketLabel: "Rp 15.000",
+                parkingMotor: 5000,
+                parkingCar: 10000,
+                gazeboPrice: 25000,
+                roadCondition: "Campuran Rabat Beton",
+                accessibleVehicles: ["Motor", "Mobil"],
+                facilities: [
+                    { label: "Toilet Umum", status: "available" },
+                    { label: "Air Bilas / Air Tawar", status: "available" },
+                    { label: "Area Parkir", status: "available" },
+                    { label: "Warung Makan / Kuliner", status: "available" },
+                    { label: "Mushola (Belum ada)", status: "unavailable" },
+                    { label: "Tanpa Lifeguard Tetap", status: "warning" }
+                ],
+                description: "Pantai berpanorama garis pantai panjang dan batuan karang eksotis di Krui Selatan, Pesisir Barat yang menjadi incaran wisatawan."
+            },
+            {
+                id: "rio-by-the-beach",
+                codePrefix: "RIO",
+                name: "Rio by the Beach",
+                region: "Lampung Selatan",
+                location: "Bulok, Kec. Kalianda, Kab. Lampung Selatan",
+                coords: "-5.6730797, 105.507118",
+                mapUrl: "https://www.google.com/maps/search/-5.6730797,+105.507118",
+                image: "images/riobythebeach.avif",
+                badge: "Hits Kalianda",
+                rating: 4.6,
+                reviewCount: "2.866",
+                ticketPrice: 15000,
+                ticketLabel: "Rp 15.000",
+                parkingMotor: 5000,
+                parkingCar: 10000,
+                gazeboPrice: 25000,
+                roadCondition: "Campuran Rabat Beton",
+                accessibleVehicles: ["Motor", "Mobil"],
+                facilities: [
+                    { label: "Toilet Umum", status: "available" },
+                    { label: "Air Bilas / Air Tawar", status: "available" },
+                    { label: "Mushola", status: "available" },
+                    { label: "Area Parkir", status: "available" },
+                    { label: "Warung Makan / Kuliner", status: "available" },
+                    { label: "Tanpa Lifeguard Tetap", status: "warning" }
+                ],
+                description: "Pantai kekinian di pesisir Bulok, Kalianda yang terkenal dengan pasir putih bersih, spot santai estetis, dan fasilitas lengkap."
+            }
+        ];
+
+        // Normalisasi nama kabupaten dari Supabase agar cocok dengan filter wilayah
+        function normalizeTourismRegion(rawRegency) {
+            const r = (rawRegency || "").toLowerCase();
+            if (r.includes("selatan") || r.includes("kalianda")) return "Lampung Selatan";
+            if (r.includes("pesawaran") || r.includes("pahawang") || r.includes("mutun")) return "Pesawaran";
+            if (r.includes("tanggamus") || r.includes("kiluan")) return "Tanggamus";
+            if (r.includes("pesisir barat") || r.includes("krui")) return "Pesisir Barat";
+            return rawRegency || "Lampung";
+        }
+
+        // Konversi baris tabel Supabase `tourism` agar kompatibel dengan kartu & E-Pass BEACHES
+        function normalizeSupabaseTourism(row) {
+            const price = Number(row.ticket_price || 0);
+            const region = normalizeTourismRegion(row.regency);
+            const coords = (row.coords || "").trim() || "Provinsi Lampung";
+            const searchQuery = encodeURIComponent(
+                row.coords ? row.coords : `${row.name} ${row.location_detail || row.regency || "Lampung"}`
+            );
+            const vehicles = (row.accessible_vehicles || "Motor, Mobil")
+                .split(",")
+                .map((v) => v.trim())
+                .filter(Boolean);
+            const facilities = Array.isArray(row.facilities) && row.facilities.length > 0
+                ? row.facilities
+                : [
+                    { label: "Toilet Umum", status: "available" },
+                    { label: "Area Parkir", status: "available" },
+                    { label: "Warung Makan / Kuliner", status: "available" }
+                ];
+
+            return {
+                id: `sb-tour-${row.id}`,
+                codePrefix: "TRM",
+                name: row.name,
+                region: region,
+                location: row.location_detail || `${row.regency || "Provinsi Lampung"} • ${row.category || "Wisata Alam"}`,
+                coords: coords,
+                mapUrl: `https://www.google.com/maps/search/${searchQuery}`,
+                image: row.image_url || "images/kedukld.avif",
+                badge: row.badge || `Baru • ${row.category || "Wisata Lampung"}`,
+                rating: Number(row.rating || 4.5),
+                reviewCount: row.review_count || "Baru",
+                ticketPrice: price,
+                ticketLabel: price === 0 ? "Gratis" : `Rp ${price.toLocaleString("id-ID")}`,
+                parkingMotor: Number(row.parking_motor ?? 5000),
+                parkingCar: Number(row.parking_car ?? 10000),
+                gazeboPrice: Number(row.gazebo_price ?? 25000),
+                roadCondition: row.road_condition || "Aspal Mulus",
+                accessibleVehicles: vehicles,
+                facilities: facilities,
+                description: row.description || `Destinasi wisata pilihan di ${row.regency || "Provinsi Lampung"}.`
+            };
+        }
+
+        // Ambil data destinasi terbaru dari Supabase dan tampilkan di bagian atas katalog
+        async function syncTourismFromSupabase() {
+            if (typeof supabaseClient === "undefined") return;
+            try {
+                const { data, error } = await supabaseClient
+                    .from("tourism")
+                    .select("*")
+                    .order("id", { ascending: false });
+
+                if (!error && Array.isArray(data) && data.length > 0) {
+                    const dynamicBeaches = data.map(normalizeSupabaseTourism);
+                    BEACHES = [...dynamicBeaches, ...BEACHES];
+                    renderBeaches();
+                }
+            } catch (err) {
+                console.warn("Supabase tourism fallback ke data lokal:", err);
+            }
+        }
+
+        // ==================== STATE APLIKASI ====================
+        let filterState = {
+            region: "Semua",
+            search: ""
+        };
+
+        let activeBeach = null;
+        let currentOrder = {
+            bookingCode: "",
+            beachId: "",
+            visitorName: "",
+            visitDate: "",
+            people: 2,
+            motors: 0,
+            cars: 1,
+            gazebos: 0
+        };
+
+        const PASS_STORAGE_KEY = "lampung_gallery_beach_passes_v1";
+        let savedPasses = [];
+
+        function loadSavedPasses() {
+            try {
+                const raw = localStorage.getItem(PASS_STORAGE_KEY);
+                if (raw) savedPasses = JSON.parse(raw);
+            } catch (e) { }
+            updateSavedPassesBadge();
+        }
+
+        function persistSavedPasses() {
+            try {
+                localStorage.setItem(PASS_STORAGE_KEY, JSON.stringify(savedPasses));
+            } catch (e) { }
+            updateSavedPassesBadge();
+        }
+
+        function formatRp(num) {
+            if (num === 0) return "Gratis";
+            return "Rp " + num.toLocaleString("id-ID");
+        }
+
+        function formatRpAlways(num) {
+            return "Rp " + num.toLocaleString("id-ID");
+        }
+
+        // ==================== RENDER KARTU PANTAI ====================
+        function renderBeaches() {
+            const container = document.getElementById("beachListContainer");
+            const emptyState = document.getElementById("emptyState");
+            const resultCount = document.getElementById("resultCount");
+            const activeFilterLabel = document.getElementById("activeFilterLabel");
+            const resetBtn = document.getElementById("resetAllFiltersBtn");
+
+            const filtered = BEACHES.filter((b) => {
+                const matchReg = filterState.region === "Semua" || b.region === filterState.region;
+                const q = filterState.search.trim().toLowerCase();
+                const searchable = [
+                    b.name, b.region, b.location, b.ticketLabel, b.roadCondition,
+                    b.accessibleVehicles.join(" "),
+                    b.facilities.map(f => f.label).join(" "),
+                    b.description
+                ].join(" ").toLowerCase();
+                const matchSearch = !q || searchable.includes(q);
+                return matchReg && matchSearch;
+            });
+
+            resultCount.textContent = filtered.length;
+            const labels = [];
+            if (filterState.region !== "Semua") labels.push(filterState.region);
+            if (filterState.search.trim()) labels.push(`"${filterState.search.trim()}"`);
+            activeFilterLabel.textContent = labels.length ? `— Filter: ${labels.join(" • ")}` : "";
+            resetBtn.classList.toggle("hidden", labels.length === 0);
+
+            if (filtered.length === 0) {
+                container.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            container.innerHTML = filtered.map((b) => {
+                const facilityPills = b.facilities.map((fac) => {
+                    if (fac.status === "available") {
+                        return `
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200/80 text-emerald-900 text-[10px] font-semibold">
+                            <i data-lucide="check-circle-2" class="w-2.5 h-2.5 text-emerald-700 shrink-0"></i>
+                            ${fac.label}
+                        </span>`;
+                    }
+                    if (fac.status === "unavailable") {
+                        return `
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-stone-100 border border-stone-300/80 text-stone-600 text-[10px] font-semibold">
+                            <i data-lucide="x-circle" class="w-2.5 h-2.5 text-stone-500 shrink-0"></i>
+                            ${fac.label}
+                        </span>`;
+                    }
+                    return `
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 border border-amber-300 text-amber-900 text-[10px] font-semibold">
+                        <i data-lucide="alert-triangle" class="w-2.5 h-2.5 text-amber-600 shrink-0"></i>
+                        ${fac.label}
+                    </span>`;
+                }).join("");
+
+                const vehiclePills = b.accessibleVehicles.map((v) => {
+                    const iconName = v.toLowerCase().includes("motor") ? "bike" : (v.toLowerCase().includes("bus") ? "bus" : "car");
+                    return `
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emeraldNav/10 text-emeraldNav text-[10px] font-bold">
+                        <i data-lucide="${iconName}" class="w-2.5 h-2.5"></i>
+                        ${v}
+                    </span>`;
+                }).join("");
+
+                return `
+                <article class="rounded-xl sm:rounded-2xl bg-white/95 border border-[#DFCFAE] hover:border-emeraldNav/60 shadow-sm hover:shadow-xl transition duration-300 overflow-hidden flex flex-col">
+                    <!-- Foto Pantai -->
+                    <div class="relative h-28 sm:h-44 bg-emeraldNav overflow-hidden group shrink-0">
+                        <img src="${b.image}" alt="${b.name}"
+                            onerror="this.style.display='none'"
+                            class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-700" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#041D1A]/90 via-[#041D1A]/20 to-[#041D1A]/30"></div>
+
+                        <div class="absolute top-2 left-2 right-2 flex items-center justify-between gap-1">
+                            <span class="px-2 py-0.5 rounded-full bg-goldBtn text-emeraldNav text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider shadow truncate max-w-[62%]">
+                                ${b.badge}
+                            </span>
+                            <div class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emeraldNav/90 backdrop-blur-md border border-goldTitle/45 text-[#FAF3E0] shadow shrink-0">
+                                <i data-lucide="star" class="w-2.5 h-2.5 sm:w-3 sm:h-3 text-goldTitle fill-[#F2D28B]"></i>
+                                <span class="text-[9.5px] sm:text-[11px] font-extrabold">${b.rating}</span>
+                                <span class="hidden sm:inline text-[9px] text-[#D8CEB8]">(${b.reviewCount})</span>
+                            </div>
+                        </div>
+
+                        <div class="absolute bottom-2 left-2.5 right-2.5 text-[#FAF3E0]">
+                            <h2 class="font-serif text-xs sm:text-lg font-bold leading-snug drop-shadow truncate">
+                                ${b.name}
+                            </h2>
+                            <p class="flex items-center gap-1 text-[9px] sm:text-[10px] text-[#E8DFCE]">
+                                <i data-lucide="map-pin" class="w-2.5 h-2.5 sm:w-3 sm:h-3 text-goldTitle shrink-0"></i>
+                                <span class="truncate sm:hidden">${b.region}</span>
+                                <span class="hidden sm:inline truncate">${b.location}</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Detail Tarif, Akses & Tombol Aksi -->
+                    <div class="p-2.5 sm:p-3.5 flex-1 flex flex-col justify-between space-y-2.5 sm:space-y-3">
+                        <div class="space-y-2.5 sm:space-y-3">
+                            <!-- Grid Tarif (1 Kolom Sejajar di HP, 2 Kolom di Tablet/Desktop) -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 sm:gap-1.5">
+                                <div class="px-2.5 py-1.5 rounded-lg bg-emeraldNav text-[#FAF3E0] border border-goldTitle/30 flex items-center justify-between gap-2">
+                                    <span class="text-[9px] uppercase tracking-wider text-goldTitle font-bold whitespace-nowrap">Tiket</span>
+                                    <span class="font-serif text-[11px] sm:text-xs font-bold whitespace-nowrap">${b.ticketLabel}</span>
+                                </div>
+                                <div class="px-2.5 py-1.5 rounded-lg bg-[#FCF9F2] border border-[#DFCFAE] flex items-center justify-between gap-2">
+                                    <span class="text-[9px] uppercase tracking-wider text-emeraldNav/65 font-bold whitespace-nowrap">Motor R2</span>
+                                    <span class="font-serif text-[11px] sm:text-xs font-bold text-emeraldNav whitespace-nowrap">${formatRpAlways(b.parkingMotor)}</span>
+                                </div>
+                                <div class="px-2.5 py-1.5 rounded-lg bg-[#FCF9F2] border border-[#DFCFAE] flex items-center justify-between gap-2">
+                                    <span class="text-[9px] uppercase tracking-wider text-emeraldNav/65 font-bold whitespace-nowrap">Mobil R4</span>
+                                    <span class="font-serif text-[11px] sm:text-xs font-bold text-emeraldNav whitespace-nowrap">${formatRpAlways(b.parkingCar)}</span>
+                                </div>
+                                <div class="px-2.5 py-1.5 rounded-lg bg-[#FCF9F2] border border-[#DFCFAE] flex items-center justify-between gap-2">
+                                    <span class="text-[9px] uppercase tracking-wider text-emeraldNav/65 font-bold whitespace-nowrap">Gazebo</span>
+                                    <span class="font-serif text-[11px] sm:text-xs font-bold text-emeraldNav whitespace-nowrap">${formatRpAlways(b.gazeboPrice)}</span>
+                                </div>
+                            </div>
+
+                            <!-- Info Akses & Fasilitas (Tampil di Tablet/Desktop agar 2 kolom HP ringkas) -->
+                            <div class="hidden sm:block p-2.5 rounded-xl bg-[#FAF4E8] border border-[#E5D6B8] space-y-1.5">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-emeraldNav inline-flex items-center gap-1">
+                                        <i data-lucide="route" class="w-3 h-3 text-[#B68934]"></i>
+                                        Akses
+                                    </span>
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-bold">
+                                        <i data-lucide="check" class="w-2.5 h-2.5"></i>
+                                        ${b.roadCondition}
+                                    </span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-1">
+                                    ${vehiclePills}
+                                </div>
+                            </div>
+
+                            <div class="hidden sm:block space-y-1.5">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emeraldNav inline-flex items-center gap-1">
+                                    <i data-lucide="sparkles" class="w-3 h-3 text-[#B68934]"></i>
+                                    Fasilitas Lokasi
+                                </span>
+                                <div class="flex flex-wrap gap-1">
+                                    ${facilityPills}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Checkout & Arah -->
+                        <div class="pt-2 border-t border-[#EAE0CA] flex items-center gap-1.5 sm:gap-2">
+                            <button type="button" onclick="openCheckoutModal('${b.id}')"
+                                class="flex-1 py-1.5 sm:py-2 px-2 sm:px-3 rounded-full bg-emeraldNav hover:bg-[#0B4640] text-goldTitle font-bold text-[10px] sm:text-xs shadow transition inline-flex items-center justify-center gap-1">
+                                <i data-lucide="barcode" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"></i>
+                                <span>Checkout</span>
+                            </button>
+                            <a href="${b.mapUrl}" target="_blank" rel="noopener noreferrer" title="Petunjuk Arah"
+                                class="py-1.5 sm:py-2 px-2.5 sm:px-3 rounded-full bg-goldBtn hover:bg-goldBtnHover text-emeraldNav font-bold text-[10px] sm:text-xs shadow transition inline-flex items-center justify-center gap-1 shrink-0">
+                                <i data-lucide="navigation" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
+                                <span class="hidden sm:inline">Arah</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join("");
+
+            lucide.createIcons();
+        }
+
+        // ==================== MODAL CHECKOUT & GENERATE BARCODE ====================
+        function openCheckoutModal(beachId) {
+            const beach = BEACHES.find((b) => b.id === beachId);
+            if (!beach) return;
+
+            activeBeach = beach;
+            const todayISO = new Date().toISOString().split("T")[0];
+
+            currentOrder = {
+                bookingCode: "",
+                beachId: beach.id,
+                visitorName: "",
+                visitDate: todayISO,
+                people: 2,
+                motors: 0,
+                cars: 1,
+                gazebos: 0
+            };
+
+            document.getElementById("modalBeachTitle").textContent = beach.name;
+            document.getElementById("modalBeachLocation").textContent = beach.location;
+            document.getElementById("modalTicketRateInfo").textContent = `Tiket Masuk: ${beach.ticketLabel} / orang`;
+            document.getElementById("modalMotorRateInfo").textContent = `${formatRpAlways(beach.parkingMotor)} / motor`;
+            document.getElementById("modalCarRateInfo").textContent = `${formatRpAlways(beach.parkingCar)} / mobil`;
+            document.getElementById("modalGazeboRateInfo").textContent = `Opsional • ${formatRpAlways(beach.gazeboPrice)} / gazebo`;
+
+            document.getElementById("visitorNameInput").value = "";
+            document.getElementById("visitDateInput").value = todayISO;
+
+            document.getElementById("checkoutFormStep").classList.remove("hidden");
+            document.getElementById("barcodeResultStep").classList.add("hidden");
+            document.getElementById("attendantAdjustPanel").classList.add("hidden");
+
+            updateOrderFormUI();
+
+            const modal = document.getElementById("checkoutModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            lucide.createIcons();
+        }
+
+        function adjustOrder(field, delta) {
+            if (field === "people") {
+                currentOrder.people = Math.max(1, currentOrder.people + delta);
+            } else {
+                currentOrder[field] = Math.max(0, currentOrder[field] + delta);
+            }
+            updateOrderFormUI();
+        }
+
+        function calculateOrderTotal(beach, order) {
+            return (order.people * beach.ticketPrice) +
+                (order.motors * beach.parkingMotor) +
+                (order.cars * beach.parkingCar) +
+                (order.gazebos * beach.gazeboPrice);
+        }
+
+        function buildVehicleSummary(order) {
+            const parts = [];
+            if (order.cars > 0) parts.push(`${order.cars} MOBIL`);
+            if (order.motors > 0) parts.push(`${order.motors} MOTOR`);
+            if (parts.length === 0) parts.push("JALAN KAKI");
+            return parts.join(" + ");
+        }
+
+        function updateOrderFormUI() {
+            if (!activeBeach) return;
+            document.getElementById("orderPeopleCount").textContent = currentOrder.people;
+            document.getElementById("orderMotorCount").textContent = currentOrder.motors;
+            document.getElementById("orderCarCount").textContent = currentOrder.cars;
+            document.getElementById("orderGazeboCount").textContent = currentOrder.gazebos;
+
+            const summaryParts = [`${currentOrder.people} Orang`];
+            if (currentOrder.motors > 0) summaryParts.push(`${currentOrder.motors} Motor`);
+            if (currentOrder.cars > 0) summaryParts.push(`${currentOrder.cars} Mobil`);
+            if (currentOrder.gazebos > 0) summaryParts.push(`${currentOrder.gazebos} Gazebo`);
+
+            const total = calculateOrderTotal(activeBeach, currentOrder);
+            document.getElementById("orderSummaryLine").textContent = summaryParts.join(" • ");
+            document.getElementById("orderTotalPrice").textContent = total === 0 ? "Gratis (Rp 0)" : formatRpAlways(total);
+        }
+
+        function generateBookingCode(prefix) {
+            const rand = Math.floor(100000 + Math.random() * 900000);
+            return `LG-${prefix}-${rand}`;
+        }
+
+        function generateBarcodePass() {
+            if (!activeBeach) return;
+            currentOrder.visitorName = document.getElementById("visitorNameInput").value.trim() || "Pengunjung Lampung Gallery";
+            currentOrder.visitDate = document.getElementById("visitDateInput").value || new Date().toISOString().split("T")[0];
+            currentOrder.bookingCode = generateBookingCode(activeBeach.codePrefix);
+
+            const passCopy = { ...currentOrder };
+            savedPasses.unshift(passCopy);
+            if (savedPasses.length > 10) savedPasses.pop();
+            persistSavedPasses();
+
+            renderBarcodePassView();
+            showToast("Barcode E-Pass siap ditunjukkan di loket!");
+        }
+
+        function renderBarcodePassView() {
+            if (!activeBeach) return;
+            const total = calculateOrderTotal(activeBeach, currentOrder);
+
+            document.getElementById("checkoutFormStep").classList.add("hidden");
+            document.getElementById("barcodeResultStep").classList.remove("hidden");
+
+            document.getElementById("passBeachName").textContent = activeBeach.name;
+            const formattedDate = formatDateIndo(currentOrder.visitDate);
+            document.getElementById("passMetaText").textContent = `Pemesan: ${currentOrder.visitorName} • Kunjungan: ${formattedDate}`;
+
+            const vehicleText = buildVehicleSummary(currentOrder);
+            document.getElementById("passGiantCounter").textContent = `${currentOrder.people} ORANG • ${vehicleText}`;
+
+            const extraEl = document.getElementById("passExtraCounter");
+            if (currentOrder.gazebos > 0) {
+                extraEl.textContent = `+ SEWA ${currentOrder.gazebos} GAZEBO & FASILITAS`;
+                extraEl.classList.remove("hidden");
+            } else {
+                extraEl.classList.add("hidden");
+            }
+
+            const rows = [];
+            rows.push(`<div class="flex justify-between"><span>Tiket Masuk (${currentOrder.people} orang)</span><span class="font-semibold">${currentOrder.people * activeBeach.ticketPrice === 0 ? 'Gratis' : formatRpAlways(currentOrder.people * activeBeach.ticketPrice)}</span></div>`);
+            if (currentOrder.motors > 0) {
+                rows.push(`<div class="flex justify-between"><span>Parkir Motor R2 (${currentOrder.motors} unit)</span><span class="font-semibold">${formatRpAlways(currentOrder.motors * activeBeach.parkingMotor)}</span></div>`);
+            }
+            if (currentOrder.cars > 0) {
+                rows.push(`<div class="flex justify-between"><span>Parkir Mobil R4 (${currentOrder.cars} unit)</span><span class="font-semibold">${formatRpAlways(currentOrder.cars * activeBeach.parkingCar)}</span></div>`);
+            }
+            if (currentOrder.gazebos > 0) {
+                rows.push(`<div class="flex justify-between"><span>Sewa Gazebo & Fasilitas (${currentOrder.gazebos} unit)</span><span class="font-semibold">${formatRpAlways(currentOrder.gazebos * activeBeach.gazeboPrice)}</span></div>`);
+            }
+            document.getElementById("passBreakdownRows").innerHTML = rows.join("");
+            document.getElementById("passTotalPrice").textContent = total === 0 ? "Gratis (Rp 0)" : formatRpAlways(total);
+
+            document.getElementById("attPeopleVal").textContent = currentOrder.people;
+            document.getElementById("attCarVal").textContent = currentOrder.cars;
+            document.getElementById("attGazeboVal").textContent = currentOrder.gazebos;
+
+            document.getElementById("passDirectionLink").href = activeBeach.mapUrl;
+
+            document.getElementById("passBookingCode").textContent = currentOrder.bookingCode;
+            const barcodeCanvas = document.getElementById("passBarcodeCanvas");
+            drawCode39Barcode(barcodeCanvas, currentOrder.bookingCode);
+
+            lucide.createIcons();
+        }
+
+        function attendantAdjust(field, delta) {
+            if (field === "people") {
+                currentOrder.people = Math.max(1, currentOrder.people + delta);
+            } else {
+                currentOrder[field] = Math.max(0, currentOrder[field] + delta);
+            }
+            const idx = savedPasses.findIndex((p) => p.bookingCode === currentOrder.bookingCode);
+            if (idx !== -1) {
+                savedPasses[idx] = { ...currentOrder };
+                persistSavedPasses();
+            }
+            renderBarcodePassView();
+            showToast("Jumlah aktual loket diperbarui!");
+        }
+
+        function toggleAttendantPanel() {
+            const panel = document.getElementById("attendantAdjustPanel");
+            const chev = document.getElementById("attendantChevron");
+            panel.classList.toggle("hidden");
+            chev.classList.toggle("rotate-180");
+        }
+
+        function backToCheckoutForm() {
+            document.getElementById("barcodeResultStep").classList.add("hidden");
+            document.getElementById("checkoutFormStep").classList.remove("hidden");
+            updateOrderFormUI();
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById("checkoutModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function formatDateIndo(isoStr) {
+            if (!isoStr) return "Hari Ini";
+            const d = new Date(isoStr + "T00:00:00");
+            if (isNaN(d.getTime())) return isoStr;
+            return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+        }
+
+        // ==================== PURE-JS CODE 39 BARCODE GENERATOR ====================
+        const CODE39_MAP = {
+            "0": "nnnwwnwnn", "1": "wnnwnnnnw", "2": "nnwwnnnnw", "3": "wnwwnnnnn",
+            "4": "nnnwwnnnw", "5": "wnnwwnnnn", "6": "nnwwwnnnn", "7": "nnnwnnwnw",
+            "8": "wnnwnnwnn", "9": "nnwwnnwnn", "A": "wnnnnwnnw", "B": "nnwnnwnnw",
+            "C": "wnwnnwnnn", "D": "nnnnwwnnw", "E": "wnnnwwnnn", "F": "nnwnwwnnn",
+            "G": "nnnnnwwnw", "H": "wnnnnwwnn", "I": "nnwnnwwnn", "J": "nnnnwwwnn",
+            "K": "wnnnnnnww", "L": "nnwnnnnww", "M": "wnwnnnnwn", "N": "nnnnwnnww",
+            "O": "wnnnwnnwn", "P": "nnwnwnnwn", "Q": "nnnnnnwww", "R": "wnnnnnwwn",
+            "S": "nnwnnnwwn", "T": "nnnnwnwwn", "U": "wwnnnnnnw", "V": "nwwnnnnnw",
+            "W": "wwwnnnnnn", "X": "nwnnwnnnw", "Y": "wwnnwnnnn", "Z": "nwwnwnnnn",
+            "-": "nwnnnnwnw", ".": "wwnnnnwnn", " ": "nwwnnnwnn", "*": "nwnnwnwnn"
+        };
+
+        function drawCode39Barcode(canvas, rawText) {
+            const ctx = canvas.getContext("2d");
+            const text = `*${rawText.toUpperCase()}*`;
+            const W = canvas.width;
+            const H = canvas.height;
+
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, W, H);
+
+            const narrowUnit = 1;
+            const wideUnit = 2.6;
+            let totalUnits = 0;
+            for (const ch of text) {
+                const pat = CODE39_MAP[ch] || CODE39_MAP["-"];
+                for (const p of pat) totalUnits += (p === "w" ? wideUnit : narrowUnit);
+                totalUnits += narrowUnit;
+            }
+
+            const quietZone = 24;
+            const usableW = W - quietZone * 2;
+            const unitPx = usableW / totalUnits;
+            let x = quietZone;
+            const barTop = 10;
+            const barHeight = H - 20;
+
+            ctx.fillStyle = "#08332F";
+            for (const ch of text) {
+                const pat = CODE39_MAP[ch] || CODE39_MAP["-"];
+                for (let i = 0; i < pat.length; i++) {
+                    const w = (pat[i] === "w" ? wideUnit : narrowUnit) * unitPx;
+                    if (i % 2 === 0) {
+                        ctx.fillRect(x, barTop, Math.max(1, w), barHeight);
+                    }
+                    x += w;
+                }
+                x += narrowUnit * unitPx;
+            }
+        }
+
+        // ==================== DOWNLOAD KARTU E-PASS BARCODE (PNG) ====================
+        function downloadCurrentPassPNG() {
+            if (!activeBeach) return;
+            const c = document.createElement("canvas");
+            c.width = 720;
+            c.height = 920;
+            const ctx = c.getContext("2d");
+
+            ctx.fillStyle = "#FAF3E0";
+            ctx.fillRect(0, 0, c.width, c.height);
+
+            ctx.fillStyle = "#08332F";
+            ctx.fillRect(0, 0, c.width, 350);
+
+            ctx.strokeStyle = "#E9C985";
+            ctx.lineWidth = 10;
+            ctx.strokeRect(18, 18, c.width - 36, c.height - 36);
+
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#E9C985";
+            ctx.font = "700 18px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText("LAMPUNG GALLERY • E-PASS LOKET PANTAI", c.width / 2, 74);
+
+            ctx.fillStyle = "#FAF3E0";
+            ctx.font = "700 40px 'Playfair Display', Georgia, serif";
+            ctx.fillText(activeBeach.name, c.width / 2, 132);
+
+            ctx.fillStyle = "#D8CEB8";
+            ctx.font = "500 18px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText(`${currentOrder.visitorName}  •  ${formatDateIndo(currentOrder.visitDate)}`, c.width / 2, 168);
+
+            ctx.fillStyle = "#05221F";
+            ctx.beginPath();
+            ctx.roundRect(64, 198, c.width - 128, 118, 20);
+            ctx.fill();
+            ctx.strokeStyle = "#E9C985";
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            ctx.fillStyle = "#F2D28B";
+            ctx.font = "700 15px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText("VERIFIKASI CEPAT PETUGAS LOKET", c.width / 2, 230);
+
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "800 34px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText(`${currentOrder.people} ORANG • ${buildVehicleSummary(currentOrder)}`, c.width / 2, 278);
+
+            if (currentOrder.gazebos > 0) {
+                ctx.fillStyle = "#E9C985";
+                ctx.font = "700 16px 'Plus Jakarta Sans', sans-serif";
+                ctx.fillText(`+ SEWA ${currentOrder.gazebos} GAZEBO & FASILITAS`, c.width / 2, 304);
+            }
+
+            ctx.fillStyle = "#FFFFFF";
+            ctx.beginPath();
+            ctx.roundRect(64, 390, c.width - 128, 225, 22);
+            ctx.fill();
+            ctx.strokeStyle = "#DFCFAE";
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            const bcTemp = document.createElement("canvas");
+            bcTemp.width = 520;
+            bcTemp.height = 125;
+            drawCode39Barcode(bcTemp, currentOrder.bookingCode);
+            ctx.drawImage(bcTemp, (c.width - 520) / 2, 422);
+
+            ctx.fillStyle = "#08332F";
+            ctx.font = "800 26px monospace";
+            ctx.fillText(currentOrder.bookingCode, c.width / 2, 588);
+
+            const total = calculateOrderTotal(activeBeach, currentOrder);
+            ctx.fillStyle = "#08332F";
+            ctx.font = "700 20px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText("TOTAL BAYAR DI LOKET PANTAI", c.width / 2, 675);
+
+            ctx.font = "800 44px 'Playfair Display', Georgia, serif";
+            ctx.fillText(total === 0 ? "GRATIS (Rp 0)" : formatRpAlways(total), c.width / 2, 730);
+
+            ctx.fillStyle = "#4A5E5B";
+            ctx.font = "500 16px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText(`Titik Peta: ${activeBeach.coords}  •  ${activeBeach.region}`, c.width / 2, 810);
+            ctx.fillText("Tunjukkan kartu ini & turunkan kaca kendaraan saat tiba di loket.", c.width / 2, 845);
+
+            const link = document.createElement("a");
+            link.download = `E-Pass-${currentOrder.bookingCode}.png`;
+            link.href = c.toDataURL("image/png");
+            link.click();
+            showToast("E-Pass Barcode berhasil diunduh!");
+        }
+
+        // ==================== DRAWER RIWAYAT E-PASS SAYA ====================
+        function updateSavedPassesBadge() {
+            const badge = document.getElementById("savedPassBadge");
+            badge.textContent = savedPasses.length;
+            badge.classList.toggle("hidden", savedPasses.length === 0);
+        }
+
+        function renderSavedPassesDrawer() {
+            const container = document.getElementById("savedPassesContainer");
+            const clearAllBtn = document.getElementById("clearAllPassesBtn");
+            if (clearAllBtn) {
+                clearAllBtn.classList.toggle("hidden", savedPasses.length === 0);
+            }
+
+            if (savedPasses.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="w-14 h-14 rounded-full bg-emeraldNav/10 text-emeraldNav/60 flex items-center justify-center mb-3">
+                            <i data-lucide="qr-code" class="w-7 h-7"></i>
+                        </div>
+                        <p class="font-serif text-lg font-bold text-emeraldNav">Belum Ada E-Pass</p>
+                        <p class="text-xs text-emeraldNav/65 mt-1">Klik "Checkout" pada kartu pantai untuk menerbitkan barcode loket Anda.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = savedPasses.map((p, idx) => {
+                const beach = BEACHES.find((b) => b.id === p.beachId) || BEACHES[0];
+                const total = calculateOrderTotal(beach, p);
+                return `
+                <div onclick="openSavedPass(${idx})"
+                    class="p-4 rounded-2xl bg-white border border-[#DFCFAE] hover:border-emeraldNav shadow-sm cursor-pointer transition space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="font-mono text-[11px] font-bold text-[#9E711E]">${p.bookingCode}</span>
+                            <p class="font-serif text-base font-bold text-emeraldNav">${beach.name}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emeraldNav text-goldTitle text-[10px] font-bold">Lihat Barcode</span>
+                            <button type="button" onclick="event.stopPropagation(); deleteSavedPass(${idx})" title="Hapus E-Pass ini"
+                                class="w-7 h-7 rounded-full bg-red-50 hover:bg-red-600 text-red-600 hover:text-white flex items-center justify-center transition">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-xs font-bold text-emeraldNav/80">${p.people} Orang • ${buildVehicleSummary(p)}${p.gazebos > 0 ? ` • ${p.gazebos} Gazebo` : ''}</p>
+                    <div class="flex items-center justify-between text-xs text-emeraldNav/65 pt-1 border-t border-[#F0E6D2]">
+                        <span>${formatDateIndo(p.visitDate)}</span>
+                        <span class="font-bold text-emeraldNav">${total === 0 ? 'Gratis' : formatRpAlways(total)}</span>
+                    </div>
+                </div>
+                `;
+            }).join("");
+            lucide.createIcons();
+        }
+
+        function deleteSavedPass(idx) {
+            savedPasses.splice(idx, 1);
+            persistSavedPasses();
+            renderSavedPassesDrawer();
+            showToast("E-Pass berhasil dihapus");
+        }
+
+        function clearAllSavedPasses() {
+            savedPasses = [];
+            persistSavedPasses();
+            renderSavedPassesDrawer();
+            showToast("Semua riwayat E-Pass dibersihkan");
+        }
+
+        function openSavedPass(idx) {
+            const p = savedPasses[idx];
+            if (!p) return;
+            activeBeach = BEACHES.find((b) => b.id === p.beachId) || BEACHES[0];
+            currentOrder = { ...p };
+            document.getElementById("savedPassesOverlay").classList.add("hidden");
+            const modal = document.getElementById("checkoutModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.getElementById("attendantAdjustPanel").classList.add("hidden");
+            renderBarcodePassView();
+        }
+
+        // ==================== FILTER, SEARCH & INTERAKSI UI ====================
+        function setActiveRegionTab(region) {
+            filterState.region = region;
+            document.querySelectorAll(".reg-tab").forEach((btn) => {
+                const isActive = btn.dataset.region === region;
+                btn.classList.toggle("bg-emeraldNav", isActive);
+                btn.classList.toggle("text-goldTitle", isActive);
+                btn.classList.toggle("font-bold", isActive);
+                btn.classList.toggle("shadow-sm", isActive);
+                btn.classList.toggle("bg-white", !isActive);
+                btn.classList.toggle("border", !isActive);
+                btn.classList.toggle("border-[#D8C5A0]", !isActive);
+                btn.classList.toggle("text-emeraldNav", !isActive);
+                btn.classList.toggle("font-semibold", !isActive);
+            });
+            renderBeaches();
+        }
+
+        function resetAllFilters() {
+            filterState = { region: "Semua", search: "" };
+            document.getElementById("searchInput").value = "";
+            document.getElementById("clearSearchBtn").classList.add("hidden");
+            setActiveRegionTab("Semua");
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById("toastNotif");
+            document.getElementById("toastText").textContent = msg;
+            toast.classList.remove("hidden");
+            toast.classList.add("flex");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+                toast.classList.remove("flex");
+            }, 2500);
+        }
+
+        // EVENT LISTENERS
+        document.querySelectorAll(".reg-tab").forEach((btn) => {
+            btn.addEventListener("click", () => setActiveRegionTab(btn.dataset.region));
+        });
+
+        const searchInput = document.getElementById("searchInput");
+        const clearSearchBtn = document.getElementById("clearSearchBtn");
+        searchInput.addEventListener("input", (e) => {
+            filterState.search = e.target.value;
+            clearSearchBtn.classList.toggle("hidden", !filterState.search);
+            renderBeaches();
+        });
+        clearSearchBtn.addEventListener("click", () => {
+            searchInput.value = "";
+            filterState.search = "";
+            clearSearchBtn.classList.add("hidden");
+            renderBeaches();
+        });
+
+        document.querySelectorAll(".quick-tag").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                searchInput.value = btn.dataset.quickTag;
+                filterState.search = btn.dataset.quickTag;
+                clearSearchBtn.classList.remove("hidden");
+                renderBeaches();
+                document.getElementById("katalog-pantai").scrollIntoView({ behavior: "smooth" });
+            });
+        });
+
+        document.getElementById("resetAllFiltersBtn").addEventListener("click", resetAllFilters);
+
+        document.getElementById("closeCheckoutModal").addEventListener("click", closeCheckoutModal);
+        document.getElementById("checkoutModal").addEventListener("click", (e) => {
+            if (e.target.id === "checkoutModal") closeCheckoutModal();
+        });
+
+        const savedPassesOverlay = document.getElementById("savedPassesOverlay");
+        document.getElementById("openSavedPassesBtn").addEventListener("click", () => {
+            savedPassesOverlay.classList.remove("hidden");
+            renderSavedPassesDrawer();
+        });
+        document.getElementById("closeSavedPassesBtn").addEventListener("click", () => {
+            savedPassesOverlay.classList.add("hidden");
+        });
+        savedPassesOverlay.addEventListener("click", (e) => {
+            if (e.target.id === "savedPassesOverlay") savedPassesOverlay.classList.add("hidden");
+        });
+
+        document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+            const mMenu = document.getElementById("mobileMenu");
+            if (mMenu) mMenu.classList.toggle("hidden");
+        });
+
+        // INISIALISASI AWAL + SINKRONISASI SUPABASE
+        loadSavedPasses();
+        renderBeaches();
+        lucide.createIcons();
+        syncTourismFromSupabase();
+    </script>
+
+    <script>
+        (function initLampungGalleryNavbar() {
+            const navContainer = document.getElementById("lgMainNav");
+            const activePill = document.getElementById("lgNavActivePill");
+            const desktopLinks = document.querySelectorAll("#lgMainNav .lg-nav-link");
+            const mobileLinks = document.querySelectorAll("#lgMobileNav .lg-m-link");
+
+            function getCurrentPageKey() {
+                const hash = window.location.hash.toLowerCase();
+                const pathParts = window.location.pathname.split("/");
+                const fileName = (pathParts[pathParts.length - 1] || "index.html").toLowerCase();
+
+                if (fileName === "index.html" && hash === "#history") {
+                    return "#history";
+                }
+                return fileName === "" ? "index.html" : fileName;
+            }
+
+            function movePillTo(targetEl, instant = false) {
+                if (!navContainer || !activePill || !targetEl) return;
+                if (instant) activePill.style.transition = "none";
+
+                const navRect = navContainer.getBoundingClientRect();
+                const linkRect = targetEl.getBoundingClientRect();
+                const offsetLeft = linkRect.left - navRect.left;
+
+                activePill.style.width = `${linkRect.width}px`;
+                activePill.style.transform = `translateX(${offsetLeft}px)`;
+                activePill.style.opacity = "1";
+
+                if (instant) {
+                    activePill.offsetHeight;
+                    activePill.style.transition = "";
+                }
+            }
+
+            function applyActiveNav(instant = false) {
+                const currentKey = getCurrentPageKey();
+                let activeDesktopLink = null;
+
+                desktopLinks.forEach((link) => {
+                    const keys = (link.getAttribute("data-nav-key") || "").split(",");
+                    const isMatch = keys.includes(currentKey);
+                    link.classList.toggle("is-active", isMatch);
+                    if (isMatch) activeDesktopLink = link;
+                });
+
+                mobileLinks.forEach((mlink) => {
+                    const keys = (mlink.getAttribute("data-nav-key") || "").split(",");
+                    const isMatch = keys.includes(currentKey);
+                    if (isMatch) {
+                        mlink.classList.add("bg-goldTitle", "text-emeraldDeep", "font-extrabold", "shadow");
+                        mlink.classList.remove("text-creamSurface/85");
+                        mlink.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+                    } else {
+                        mlink.classList.remove("bg-goldTitle", "text-emeraldDeep", "font-extrabold", "shadow");
+                        mlink.classList.add("text-creamSurface/85");
+                    }
+                });
+
+                if (activeDesktopLink) {
+                    movePillTo(activeDesktopLink, instant);
+                } else if (activePill) {
+                    activePill.style.opacity = "0";
+                }
+
+                desktopLinks.forEach((link) => {
+                    link.onmouseenter = () => movePillTo(link, false);
+                });
+                if (navContainer) {
+                    navContainer.onmouseleave = () => {
+                        if (activeDesktopLink) movePillTo(activeDesktopLink, false);
+                    };
+                }
+            }
+
+            window.addEventListener("DOMContentLoaded", () => applyActiveNav(true));
+            window.addEventListener("load", () => applyActiveNav(true));
+            window.addEventListener("resize", () => applyActiveNav(true));
+            window.addEventListener("hashchange", () => applyActiveNav(false));
+        })();
+    </script>
+</body>
+
+</html>

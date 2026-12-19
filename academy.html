@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lampung Academy — Belajar Aksara, Bahasa & Budaya Lampung</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldNav: "#08332F",
+                        emeraldDeep: "#031917",
+                        creamSurface: "#FAF3E0",
+                        goldTitle: "#E9C985",
+                        goldBtn: "#D4AF37",
+                    },
+                    fontFamily: {
+                        serif: ["Cinzel", "serif"],
+                        sans: ["Plus Jakarta Sans", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        #certificatePrintableArea {
+            container-type: inline-size;
+        }
+
+        .cert-editable {
+            outline: none;
+            border-radius: 6px;
+            transition: background-color 0.2s, box-shadow 0.2s;
+        }
+
+        .cert-editable:hover {
+            background-color: rgba(212, 175, 55, 0.16);
+            box-shadow: 0 0 0 1.5px dashed #D4AF37;
+        }
+
+        .cert-editable:focus {
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 0 2px #08332F;
+        }
+
+        @keyframes partnerMarquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .partner-track {
+            display: flex;
+            width: max-content;
+            animation: partnerMarquee 32s linear infinite;
+        }
+
+        .partner-marquee:hover .partner-track {
+            animation-play-state: paused;
+        }
+
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin: 0;
+            }
+
+            html,
+            body {
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 297mm !important;
+                height: 210mm !important;
+                overflow: hidden !important;
+                background: #FAF3E0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body>*:not(#panelUjian) {
+                display: none !important;
+            }
+
+            #panelUjian {
+                display: block !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                max-width: none !important;
+                width: 297mm !important;
+                height: 210mm !important;
+            }
+
+            #panelUjian>*:not(#certificateUnlockedSection) {
+                display: none !important;
+            }
+
+            #certificateUnlockedSection {
+                display: block !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            #certificateUnlockedSection>*:not(#certificatePreviewWrapper) {
+                display: none !important;
+            }
+
+            #certificatePreviewWrapper {
+                margin: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+            }
+
+            #certificatePrintableArea {
+                width: 297mm !important;
+                height: 210mm !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                container-type: inline-size !important;
+            }
+
+            .cert-editable {
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-creamSurface text-emeraldNav font-sans antialiased overflow-x-clip">
+    <!-- NAVBAR (TANPA GABUNG MITRA) -->
+    <header class="sticky top-0 z-40 bg-emeraldNav/95 backdrop-blur-md border-b border-goldTitle/20 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+                <img src="images/logosiger.png" alt="Logo Siger Lampung Gallery"
+                    class="h-9 sm:h-11 w-auto object-contain drop-shadow-md group-hover:scale-105 transition" />
+                <div class="leading-tight">
+                    <span
+                        class="block font-serif text-base sm:text-xl font-bold text-[#FAF3E0] tracking-wide">Lampung</span>
+                    <span
+                        class="block font-serif text-xs sm:text-base font-semibold text-goldTitle -mt-1">Gallery</span>
+                </div>
+            </a>
+
+            <!-- NAVIGASI DESKTOP DENGAN SLIDING GOLD PILL -->
+            <nav id="lgMainNav" class="hidden md:flex lg-nav-shell text-sm lg:text-[15px]">
+                <span id="lgNavActivePill" class="lg-nav-pill"></span>
+                <a href="index.html" data-nav-key="index.html" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>Beranda</span>
+                </a>
+                <a href="product.html" data-nav-key="product.html" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>Product</span>
+                </a>
+                <a href="event.html" data-nav-key="event.html,event-detail.html" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>Event</span>
+                </a>
+                <a href="tourism.html" data-nav-key="tourism.html" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>Tourism</span>
+                </a>
+                <a href="academy.html" data-nav-key="academy.html" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>Akademi</span>
+                </a>
+                <a href="index.html#history" data-nav-key="#history" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>History</span>
+                </a>
+            </nav>
+
+            <!-- STATUS XP + TOMBOL HAMBURGER MOBILE -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="switchAcademyTab('ujian')"
+                    class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-goldTitle/35 text-goldTitle text-xs font-extrabold inline-flex items-center gap-1.5 transition">
+                    <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                    <span id="navXpLabel">100 XP</span>
+                </button>
+
+                <button id="mobileMenuBtn" type="button" aria-label="Buka Menu Navigasi"
+                    class="md:hidden w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-goldTitle/35 text-goldTitle flex items-center justify-center transition">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- DRAWER MENU MOBILE -->
+        <div id="mobileMenu"
+            class="hidden md:hidden border-t border-goldTitle/20 bg-emeraldDeep/98 backdrop-blur-md px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
+            <div id="lgMobileNav" class="flex flex-col space-y-1">
+                <a href="index.html" data-nav-key="index.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Beranda</a>
+                <a href="product.html" data-nav-key="product.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Product
+                    UMKM</a>
+                <a href="event.html" data-nav-key="event.html,event-detail.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Event
+                    & Festival</a>
+                <a href="tourism.html" data-nav-key="tourism.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Tourism
+                    & Pantai</a>
+                <a href="academy.html" data-nav-key="academy.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Lampung
+                    Academy</a>
+                <a href="index.html#history" data-nav-key="#history"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">History
+                    Lampung</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO LAMPUNG ACADEMY (BANNERAKADEMI.JPEG) -->
+    <section class="relative bg-emeraldDeep text-creamSurface border-b border-goldTitle/25 overflow-hidden">
+        <img src="images/bannerakademi.jpeg" alt="Banner Lampung Academy — Siger, Tapis & Aksara Lampung"
+            class="absolute inset-0 w-full h-full object-cover object-right" />
+
+        <!-- Gradasi lebih pekat di HP agar judul emas tetap kontras di atas motif Siger/Tapis -->
+        <div
+            class="absolute inset-0 bg-gradient-to-r from-emeraldDeep/95 via-emeraldDeep/85 to-emeraldDeep/60 sm:via-emeraldDeep/55 sm:to-emeraldDeep/20">
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-7 pb-11 sm:py-14">
+            <div class="max-w-2xl space-y-3.5 sm:space-y-5 text-left">
+                <div
+                    class="inline-flex items-center gap-1.5 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-goldBtn/20 border border-goldTitle/45 text-goldTitle text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest backdrop-blur-xs">
+                    <i data-lucide="sparkles" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
+                    LAMPUNG ACADEMY • RUANG BELAJAR
+                </div>
+
+                <h1 class="font-serif text-2xl sm:text-5xl font-extrabold text-goldTitle leading-tight drop-shadow">
+                    Pelajari Aksara, Bahasa & Budaya Bumi Ruwa Jurai
+                </h1>
+
+                <p class="text-xs sm:text-base text-creamSurface/90 leading-relaxed max-w-xl">
+                    Platform pembelajaran interaktif untuk mengenal Had Lampung (Aksara Kaganga), kosakata dialek A
+                    & O, papan tulis aksara, hingga ujian bersertifikat.
+                </p>
+
+                <!-- 3 KARTU RINGKASAN PROGRES (SEJAJAR 3 KOLOM DI HP) -->
+                <div class="grid grid-cols-3 gap-2 sm:gap-3 pt-1 text-left">
+                    <div
+                        class="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-emeraldDeep/85 border border-goldTitle/30 flex flex-col sm:flex-row items-start sm:items-center gap-1.5 sm:gap-3 backdrop-blur-xs">
+                        <div
+                            class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-goldBtn/20 border border-goldTitle/35 flex items-center justify-center text-goldTitle shrink-0">
+                            <i data-lucide="book-open-check" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[9.5px] sm:text-[11px] text-creamSurface/75 font-semibold truncate">
+                                Kurikulum:</p>
+                            <p class="text-[11px] sm:text-sm font-extrabold text-goldTitle leading-tight">4 Modul +
+                                Papan</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-emeraldDeep/85 border border-goldTitle/30 flex flex-col sm:flex-row items-start sm:items-center gap-1.5 sm:gap-3 backdrop-blur-xs">
+                        <div
+                            class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-goldBtn/20 border border-goldTitle/35 flex items-center justify-center text-goldTitle shrink-0">
+                            <i data-lucide="file-check-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[9.5px] sm:text-[11px] text-creamSurface/75 font-semibold truncate">Skor
+                                Ujian:</p>
+                            <p id="heroBestScore"
+                                class="text-[11px] sm:text-sm font-extrabold text-goldTitle leading-tight">Syarat 10/10
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-emeraldDeep/85 border border-goldTitle/30 flex flex-col sm:flex-row items-start sm:items-center gap-1.5 sm:gap-3 backdrop-blur-xs">
+                        <div
+                            class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-goldBtn/20 border border-goldTitle/35 flex items-center justify-center text-goldTitle shrink-0">
+                            <i data-lucide="award" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[9.5px] sm:text-[11px] text-creamSurface/75 font-semibold truncate">
+                                Sertifikat:</p>
+                            <p id="heroCertStatus"
+                                class="text-[11px] sm:text-sm font-extrabold text-goldTitle leading-tight">Belum Terbit
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB SWITCHER UTAMA: 1. BELAJAR (BALAJAKH) vs 2. TES (UJIAN) -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 -mt-5 relative z-20 flex justify-center">
+        <div
+            class="w-full max-w-md sm:w-auto sm:max-w-none grid grid-cols-2 sm:inline-flex p-1.5 rounded-full bg-white border border-[#DFCFAE] shadow-lg gap-1.5">
+            <button type="button" id="tabBtnBelajar" onclick="switchAcademyTab('belajar')"
+                class="px-3 sm:px-5 py-2.5 rounded-full bg-emeraldNav text-goldTitle text-[11px] sm:text-sm font-extrabold inline-flex items-center justify-center gap-1.5 sm:gap-2 shadow transition">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
+                <span class="truncate">1. BELAJAR</span>
+            </button>
+            <button type="button" id="tabBtnUjian" onclick="switchAcademyTab('ujian')"
+                class="px-3 sm:px-5 py-2.5 rounded-full bg-transparent hover:bg-[#F5EBDC] text-emeraldNav text-[11px] sm:text-sm font-extrabold inline-flex items-center justify-center gap-1.5 sm:gap-2 transition">
+                <i data-lucide="trophy" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#9E711E] shrink-0"></i>
+                <span class="truncate">2. TES & SERTIFIKAT</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PANEL 1: BELAJAR (BALAJAKH)                                           -->
+    <!-- ===================================================================== -->
+    <main id="panelBelajar" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-10">
+        <!-- Navigasi Lompat Materi di Tab Balajakh -->
+        <div
+            class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-[#DFCFAE] shadow-xs">
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="#materi-aksara"
+                    class="px-3.5 py-1.5 rounded-xl bg-emeraldNav text-goldTitle text-xs font-extrabold inline-flex items-center gap-1.5">
+                    <span>01.</span> Aksara Kaganga (20 Induk & Anak Huruf)
+                </a>
+                <a href="#papan-menulis"
+                    class="px-3.5 py-1.5 rounded-xl bg-[#F5EBDC] hover:bg-[#EADBC0] text-emeraldNav text-xs font-extrabold inline-flex items-center gap-1.5 transition">
+                    <span>02.</span> Papan Latihan Menulis
+                </a>
+                <a href="#materi-bahasa"
+                    class="px-3.5 py-1.5 rounded-xl bg-[#F5EBDC] hover:bg-[#EADBC0] text-emeraldNav text-xs font-extrabold inline-flex items-center gap-1.5 transition">
+                    <span>03.</span> Bahasa Lampung Sehari-hari (Dialek A & O)
+                </a>
+                <a href="#materi-piil"
+                    class="px-3.5 py-1.5 rounded-xl bg-[#F5EBDC] hover:bg-[#EADBC0] text-emeraldNav text-xs font-extrabold inline-flex items-center gap-1.5 transition">
+                    <span>04.</span> Filosofi Piil Pesenggiri
+                </a>
+            </div>
+
+            <button type="button" onclick="switchAcademyTab('ujian')"
+                class="px-4 py-2 rounded-xl bg-goldBtn hover:bg-goldTitle text-emeraldNav text-xs font-extrabold inline-flex items-center gap-1.5 shadow transition">
+                <span>Siap Ujian Sertifikat</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+        </div>
+
+        <!-- BAGIAN 01: AKSARA LAMPUNG (HAD LAMPUNG / KAGANGA) -->
+        <section id="materi-aksara" class="rounded-3xl bg-white border border-[#DFCFAE] p-5 sm:p-8 shadow-sm space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#EAE0C8] pb-5">
+                <div class="space-y-1">
+                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#9E711E]">
+                        MATERI 01 • HAD LAMPUNG (AKSARA KAGANGA)
+                    </span>
+                    <h2 class="font-serif text-xl sm:text-3xl font-extrabold text-emeraldNav">
+                        20 Huruf Induk & Tanda Anak Huruf Aksara Lampung
+                    </h2>
+                    <p class="text-xs sm:text-sm text-emeraldNav/75 max-w-3xl">
+                        Aksara Lampung merupakan turunan aksara Brahmi melalui aksara Kawi yang terdiri dari <strong>20
+                            huruf induk (Kelabai Sukhat)</strong> yang berbunyi dasar vokal <em>"a"</em> serta
+                        <strong>tanda anak huruf</strong> untuk mengubah bunyi vokal maupun menambah konsonan akhir.
+                    </p>
+                </div>
+
+                <button type="button" onclick="openInfographicModal()"
+                    class="px-4 py-2.5 rounded-xl bg-emeraldNav hover:bg-[#0B463F] text-goldTitle text-xs font-extrabold inline-flex items-center justify-center gap-2 shadow shrink-0 transition">
+                    <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                    <span>Lihat Poster Panduan Resmi</span>
+                </button>
+            </div>
+
+            <!-- Grid 20 Huruf Induk Kaganga -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-serif text-sm sm:text-base font-extrabold text-emeraldNav">
+                        A. Huruf Induk Aksara Kaganga (Klik huruf untuk berlatih menulis di papan)
+                    </h3>
+                    <span class="text-[11px] font-bold text-[#9E711E] shrink-0">20 Karakter</span>
+                </div>
+                <div id="aksaraIndukGrid" class="grid grid-cols-4 sm:grid-cols-5 lg:grid-cols-10 gap-2 sm:gap-2.5">
+                </div>
+            </div>
+
+            <!-- Tanda Anak Huruf + Poster Panduan -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-3">
+                <div class="lg:col-span-8 space-y-3">
+                    <h3 class="font-serif text-sm sm:text-base font-extrabold text-emeraldNav">
+                        B. Tanda Anak Huruf (Pengubah Vokal & Konsonan Akhir)
+                    </h3>
+                    <div class="overflow-x-auto rounded-2xl border border-[#DFCFAE]">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-emeraldNav text-goldTitle font-extrabold">
+                                    <th class="py-2.5 px-3.5">Nama Tanda</th>
+                                    <th class="py-2.5 px-3.5">Posisi</th>
+                                    <th class="py-2.5 px-3.5">Bunyi</th>
+                                    <th class="py-2.5 px-3.5">Contoh dari Induk "KA"</th>
+                                </tr>
+                            </thead>
+                            <tbody id="anakHurufTableBody" class="divide-y divide-[#EAE0C8] bg-[#FAF3E0]/45"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 space-y-2.5">
+                    <h3 class="font-serif text-sm sm:text-base font-extrabold text-emeraldNav">
+                        C. Bagan Referensi Aksara
+                    </h3>
+                    <div onclick="openInfographicModal()"
+                        class="cursor-pointer group rounded-2xl overflow-hidden border border-[#DFCFAE] bg-[#052320] relative shadow-sm">
+                        <img src="images/aksaralampung.jfif" alt="Infografis Lengkap Aksara Lampung"
+                            class="w-full h-72 object-cover object-top group-hover:scale-[1.02] transition duration-300" />
+                        <div
+                            class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/50 to-transparent text-creamSurface flex items-center justify-between">
+                            <span class="text-[11px] font-bold">Induk, Anak Huruf & Tanda Baca</span>
+                            <span
+                                class="px-2 py-0.5 rounded bg-goldBtn text-emeraldNav text-[10px] font-extrabold">Perbesar</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 02: PAPAN LATIHAN MENULIS AKSARA LAMPUNG -->
+        <section id="papan-menulis" class="rounded-3xl bg-white border border-[#DFCFAE] p-5 sm:p-8 shadow-sm space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#EAE0C8] pb-4">
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#9E711E]">
+                        MATERI 02 • PRAKTIK LANGSUNG
+                    </span>
+                    <h2 class="font-serif text-xl sm:text-2xl font-extrabold text-emeraldNav">
+                        Papan Latihan Menulis Aksara Lampung
+                    </h2>
+                    <p class="text-xs text-emeraldNav/75 mt-0.5">
+                        Pilih huruf induk di bawah ini sebagai <strong>bayangan panduan jiplak</strong>, lalu goreskan
+                        aksara menggunakan mouse atau layar sentuh.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="undoCanvasStroke()"
+                        class="px-3 py-2 rounded-xl bg-[#F5EBDC] hover:bg-[#EADBC0] text-emeraldNav text-xs font-extrabold inline-flex items-center gap-1.5 transition">
+                        <i data-lucide="undo-2" class="w-3.5 h-3.5"></i> Undo
+                    </button>
+                    <button type="button" onclick="clearWritingCanvas()"
+                        class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold inline-flex items-center gap-1.5 transition">
+                        <i data-lucide="eraser" class="w-3.5 h-3.5"></i> Bersihkan Papan
+                    </button>
+                    <button type="button" onclick="downloadPracticePng()"
+                        class="px-3.5 py-2 rounded-xl bg-emeraldNav hover:bg-[#0B463F] text-goldTitle text-xs font-extrabold inline-flex items-center gap-1.5 shadow transition">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i> Simpan Latihan (.PNG)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kontrol Pilihan Huruf Panduan & Warna Tinta -->
+            <div
+                class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center bg-[#FAF3E0]/70 p-4 rounded-2xl border border-[#DFCFAE]">
+                <div class="lg:col-span-6 space-y-1.5">
+                    <label for="traceGuideSelect"
+                        class="block text-[11px] font-extrabold uppercase tracking-wider text-emeraldNav">
+                        Pilih Bayangan Panduan Jiplak (Tracing Guide):
+                    </label>
+                    <select id="traceGuideSelect" onchange="changeTraceGuide(this.value)"
+                        class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#DFCFAE] text-xs font-bold text-emeraldNav focus:outline-none focus:border-emeraldNav">
+                        <option value="KA">Huruf Induk: KA</option>
+                        <option value="GA">Huruf Induk: GA</option>
+                        <option value="NGA">Huruf Induk: NGA</option>
+                        <option value="PA">Huruf Induk: PA</option>
+                        <option value="BA">Huruf Induk: BA</option>
+                        <option value="MA">Huruf Induk: MA</option>
+                        <option value="TA">Huruf Induk: TA</option>
+                        <option value="DA">Huruf Induk: DA</option>
+                        <option value="NA">Huruf Induk: NA</option>
+                        <option value="CA">Huruf Induk: CA</option>
+                        <option value="JA">Huruf Induk: JA</option>
+                        <option value="NYA">Huruf Induk: NYA</option>
+                        <option value="YA">Huruf Induk: YA</option>
+                        <option value="A">Huruf Induk: A</option>
+                        <option value="LA">Huruf Induk: LA</option>
+                        <option value="RA">Huruf Induk: RA</option>
+                        <option value="SA">Huruf Induk: SA</option>
+                        <option value="WA">Huruf Induk: WA</option>
+                        <option value="HA">Huruf Induk: HA</option>
+                        <option value="GHA">Huruf Induk: GHA</option>
+                        <option value="FREE">Mode Papan Bebas (Tanpa Bayangan)</option>
+                    </select>
+                </div>
+
+                <div class="lg:col-span-3 space-y-1.5">
+                    <span class="block text-[11px] font-extrabold uppercase tracking-wider text-emeraldNav">Warna
+                        Tinta:</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="setBrushColor('#08332F', this)"
+                            class="brush-color-btn w-7 h-7 rounded-full bg-[#08332F] ring-2 ring-offset-2 ring-goldBtn"
+                            title="Hijau Zamrud"></button>
+                        <button type="button" onclick="setBrushColor('#B45309', this)"
+                            class="brush-color-btn w-7 h-7 rounded-full bg-[#B45309]" title="Emas Perunggu"></button>
+                        <button type="button" onclick="setBrushColor('#111827', this)"
+                            class="brush-color-btn w-7 h-7 rounded-full bg-[#111827]" title="Hitam Tinta"></button>
+                        <button type="button" onclick="setBrushColor('#991B1B', this)"
+                            class="brush-color-btn w-7 h-7 rounded-full bg-[#991B1B]" title="Merah Marun"></button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3 space-y-1.5">
+                    <label for="brushSizeRange"
+                        class="block text-[11px] font-extrabold uppercase tracking-wider text-emeraldNav">
+                        Ketebalan Pena: <span id="brushSizeLabel">6 px</span>
+                    </label>
+                    <input id="brushSizeRange" type="range" min="3" max="14" value="6"
+                        oninput="setBrushSize(this.value)" class="w-full accent-emeraldNav cursor-pointer" />
+                </div>
+            </div>
+
+            <!-- Area Kanvas Gambar (2 Layer: Panduan + Goresan Pengguna) -->
+            <div
+                class="relative rounded-2xl border-2 border-dashed border-[#CBB589] bg-[#FFFDF7] overflow-hidden shadow-inner">
+                <div class="absolute top-3 left-3 z-20 pointer-events-none flex items-center gap-2">
+                    <span id="canvasGuideBadge"
+                        class="px-3 py-1 rounded-full bg-emeraldNav/90 text-goldTitle text-[11px] font-extrabold">
+                        Panduan Jiplak: Huruf KA
+                    </span>
+                </div>
+                <canvas id="aksaraGuideCanvas" width="1100" height="320"
+                    class="pointer-events-none absolute inset-0 w-full h-[260px] sm:h-[320px] block"></canvas>
+                <canvas id="aksaraCanvas" width="1100" height="320"
+                    class="relative z-10 w-full h-[260px] sm:h-[320px] block cursor-crosshair touch-none"></canvas>
+            </div>
+        </section>
+
+        <!-- BAGIAN 03: BAHASA LAMPUNG SEHARI-HARI (DIALEK A & DIALEK O) -->
+        <section id="materi-bahasa" class="rounded-3xl bg-white border border-[#DFCFAE] p-5 sm:p-8 shadow-sm space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#EAE0C8] pb-5">
+                <div class="space-y-1">
+                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#9E711E]">
+                        MATERI 03 • PERCAKAPAN & KOSAKATA HARIAN
+                    </span>
+                    <h2 class="font-serif text-xl sm:text-3xl font-extrabold text-emeraldNav">
+                        Contoh Kata & Kalimat Bahasa Lampung Sehari-hari
+                    </h2>
+                    <p class="text-xs sm:text-sm text-emeraldNav/75 max-w-2xl">
+                        Bahasa Lampung memiliki dua dialek utama: <strong>Dialek A (Api)</strong> yang umumnya
+                        berakhiran vokal <em>"a"</em> (pesisir, Krui, Semaka, Melinting, Way Kanan) dan <strong>Dialek O
+                            (Nyo)</strong> yang berakhiran vokal <em>"o"</em> (Abung, Tulang Bawang, Menggala).
+                    </p>
+                </div>
+
+                <div class="relative w-full md:w-72">
+                    <i data-lucide="search"
+                        class="w-4 h-4 text-emeraldNav/50 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="vocabSearchInput" type="text" placeholder="Cari arti atau kata Lampung..."
+                        oninput="renderVocabList()"
+                        class="w-full pl-9 pr-4 py-2 rounded-xl bg-[#FAF3E0]/70 border border-[#DFCFAE] focus:border-emeraldNav focus:outline-none text-xs font-medium" />
+                </div>
+            </div>
+
+            <!-- Filter Kategori Kosakata -->
+            <div id="vocabCategoryBar" class="flex flex-wrap gap-2">
+                <button type="button" data-vcat="Semua" onclick="setVocabCategory('Semua', this)"
+                    class="vcat-btn px-4 py-1.5 rounded-full bg-emeraldNav text-goldTitle text-xs font-extrabold shadow">
+                    Semua Kosakata
+                </button>
+                <button type="button" data-vcat="Sapaan & Percakapan"
+                    onclick="setVocabCategory('Sapaan & Percakapan', this)"
+                    class="vcat-btn px-4 py-1.5 rounded-full bg-[#FAF3E0] text-emeraldNav border border-[#DFCFAE] text-xs font-bold hover:border-emeraldNav transition">
+                    Sapaan & Percakapan
+                </button>
+                <button type="button" data-vcat="Aktivitas Harian" onclick="setVocabCategory('Aktivitas Harian', this)"
+                    class="vcat-btn px-4 py-1.5 rounded-full bg-[#FAF3E0] text-emeraldNav border border-[#DFCFAE] text-xs font-bold hover:border-emeraldNav transition">
+                    Aktivitas Harian
+                </button>
+                <button type="button" data-vcat="Alam & Budaya" onclick="setVocabCategory('Alam & Budaya', this)"
+                    class="vcat-btn px-4 py-1.5 rounded-full bg-[#FAF3E0] text-emeraldNav border border-[#DFCFAE] text-xs font-bold hover:border-emeraldNav transition">
+                    Alam & Budaya
+                </button>
+                <button type="button" data-vcat="Angka Dasar" onclick="setVocabCategory('Angka Dasar', this)"
+                    class="vcat-btn px-4 py-1.5 rounded-full bg-[#FAF3E0] text-emeraldNav border border-[#DFCFAE] text-xs font-bold hover:border-emeraldNav transition">
+                    Angka Dasar (1–10)
+                </button>
+            </div>
+
+            <!-- Grid Kartu Kosakata Sehari-hari -->
+            <div id="vocabCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- BAGIAN 04: FILOSOFI PIIL PESENGGIRI -->
+        <section id="materi-piil" class="rounded-3xl bg-white border border-[#DFCFAE] p-5 sm:p-8 shadow-sm space-y-5">
+            <div class="border-b border-[#EAE0C8] pb-4">
+                <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#9E711E]">
+                    MATERI 04 • NILAI LUHUR MASYARAKAT LAMPUNG
+                </span>
+                <h2 class="font-serif text-xl sm:text-2xl font-extrabold text-emeraldNav">
+                    4 Pilar Falsafah Hidup Piil Pesenggiri
+                </h2>
+                <p class="text-xs sm:text-sm text-emeraldNav/75 mt-1">
+                    <strong>Piil Pesenggiri</strong> adalah pandangan hidup dan harga diri masyarakat Lampung yang
+                    bertumpu pada empat unsur utama:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-[#FAF3E0]/75 border border-[#DFCFAE] space-y-1.5">
+                    <span
+                        class="px-2.5 py-0.5 rounded-full bg-emeraldNav text-goldTitle text-[10px] font-extrabold">Pilar
+                        01</span>
+                    <h3 class="font-serif text-sm sm:text-base font-extrabold text-emeraldNav pt-1">Juluk Adek</h3>
+                    <p class="text-[11px] sm:text-xs text-emeraldNav/80 leading-relaxed">
+                        Prinsip menjaga nama baik, gelar adat (<em>adok</em>), serta perilaku terpuji sejak muda hingga
+                        berumah tangga.
+                    </p>
+                </div>
+
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-[#FAF3E0]/75 border border-[#DFCFAE] space-y-1.5">
+                    <span
+                        class="px-2.5 py-0.5 rounded-full bg-emeraldNav text-goldTitle text-[10px] font-extrabold">Pilar
+                        02</span>
+                    <h3 class="font-serif text-sm sm:text-base font-extrabold text-emeraldNav pt-1">Nemui Nyimah</h3>
+                    <p class="text-[11px] sm:text-xs text-emeraldNav/80 leading-relaxed">
+                        Sikap terbuka, ramah, dan bermurah hati dalam menyambut serta memuliakan tamu yang datang
+                        berkunjung.
+                    </p>
+                </div>
+
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-[#FAF3E0]/75 border border-[#DFCFAE] space-y-1.5">
+                    <span
+                        class="px-2.5 py-0.5 rounded-full bg-emeraldNav text-goldTitle text-[10px] font-extrabold">Pilar
+                        03</span>
+                    <h3 class="font-serif text-sm sm:text-base font-extrabold text-emeraldNav pt-1">Nengah Nyappur</h3>
+                    <p class="text-[11px] sm:text-xs text-emeraldNav/80 leading-relaxed">
+                        Semangat membaur, bermusyawarah, dan menjalin pergaulan harmonis dengan berbagai lapisan
+                        masyarakat.
+                    </p>
+                </div>
+
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-[#FAF3E0]/75 border border-[#DFCFAE] space-y-1.5">
+                    <span
+                        class="px-2.5 py-0.5 rounded-full bg-emeraldNav text-goldTitle text-[10px] font-extrabold">Pilar
+                        04</span>
+                    <h3 class="font-serif text-sm sm:text-base font-extrabold text-emeraldNav pt-1">Sakai Sambayan</h3>
+                    <p class="text-[11px] sm:text-xs text-emeraldNav/80 leading-relaxed">
+                        Budaya gotong royong, tolong-menolong, dan solidaritas sosial tanpa pamrih dalam kehidupan
+                        bermasyarakat.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Ajakan Lanjut ke Ujian -->
+            <div
+                class="p-5 rounded-2xl bg-emeraldDeep text-creamSurface flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <p class="font-serif text-lg font-extrabold text-goldTitle">
+                        Sudah Menguasai Aksara, Bahasa & Budaya Lampung?
+                    </p>
+                    <p class="text-xs text-creamSurface/80">
+                        Lanjutkan ke tab <strong>2. TES & SERTIFIKAT</strong>. Jawab <strong>10 soal benar semua
+                            (10/10)</strong> untuk otomatis menerbitkan <strong>Sertifikat Kompetensi Digital</strong>
+                        yang bisa diedit dan diunduh sebagai PDF.
+                    </p>
+                </div>
+                <button type="button" onclick="switchAcademyTab('ujian')"
+                    class="px-5 py-3 rounded-xl bg-goldBtn hover:bg-goldTitle text-emeraldNav text-xs font-extrabold inline-flex items-center justify-center gap-2 shadow shrink-0 transition">
+                    <i data-lucide="award" class="w-4 h-4"></i>
+                    <span>Mulai Tes Ujian Sekarang</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- PANEL 2: TES (UJIAN KOMPETENSI & SERTIFIKAT PDF)                      -->
+    <!-- ===================================================================== -->
+    <main id="panelUjian" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+        <!-- STEP 1: FORMULIR NAMA & TANGGAL SEBELUM UJIAN -->
+        <section id="examRegistrationCard"
+            class="rounded-3xl bg-white border border-[#DFCFAE] p-6 sm:p-8 shadow-sm max-w-2xl mx-auto space-y-6">
+            <div class="text-center space-y-2">
+                <span
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emeraldNav text-goldTitle text-[10px] font-extrabold uppercase tracking-widest">
+                    <i data-lucide="user-check" class="w-3.5 h-3.5"></i> TAHAP 1 • IDENTITAS PESERTA SERTIFIKAT
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-emeraldNav">
+                    Isi Data Diri Sebelum Ujian
+                </h2>
+                <p class="text-xs sm:text-sm text-emeraldNav/75">
+                    Nama dan tanggal ujian di bawah ini akan otomatis dicetak pada <strong>Sertifikat Kompetensi Lampung
+                        Academy</strong> apabila jawaban ujian kamu <strong>benar semua (10/10)</strong>.
+                </p>
+            </div>
+
+            <form id="examStartForm" onsubmit="handleStartExam(event)" class="space-y-4">
+                <div class="space-y-1.5">
+                    <label for="participantNameInput" class="block text-xs font-extrabold text-emeraldNav">
+                        Nama Lengkap Peserta (Beserta Gelar Jika Ada) <span class="text-rose-600">*</span>
+                    </label>
+                    <input id="participantNameInput" type="text" required placeholder="Contoh: M Mahreza Affrizi"
+                        class="w-full px-4 py-3 rounded-xl bg-[#FAF3E0]/60 border border-[#DFCFAE] focus:border-emeraldNav focus:bg-white focus:outline-none text-sm font-bold text-emeraldNav" />
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="examDateInput" class="block text-xs font-extrabold text-emeraldNav">
+                        Tanggal Ujian <span class="text-rose-600">*</span>
+                    </label>
+                    <input id="examDateInput" type="date" required
+                        class="w-full px-4 py-3 rounded-xl bg-[#FAF3E0]/60 border border-[#DFCFAE] focus:border-emeraldNav focus:bg-white focus:outline-none text-sm font-bold text-emeraldNav" />
+                </div>
+
+                <div
+                    class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
+                    <strong>Ketentuan Kelulusan Sertifikat:</strong> Ujian terdiri dari <strong>10 soal pilihan
+                        ganda</strong>. Jika seluruh jawaban benar (<strong>10/10 — Skor 100</strong>), notifikasi lulus
+                    akan muncul dan sertifikat langsung terbit serta bisa diedit & diunduh dalam format PDF.
+                </div>
+
+                <button type="submit"
+                    class="w-full py-3.5 px-6 rounded-xl bg-emeraldNav hover:bg-[#0B463F] text-goldTitle text-sm font-extrabold inline-flex items-center justify-center gap-2 shadow-lg transition">
+                    <i data-lucide="play-circle" class="w-4 h-4"></i>
+                    <span>Mulai Ujian Kompetensi (10 Soal)</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- STEP 2: LEMBAR SOAL UJIAN -->
+        <section id="examQuestionsSection" class="hidden space-y-6">
+            <!-- Header Peserta Aktif -->
+            <div
+                class="rounded-2xl bg-emeraldDeep text-creamSurface p-5 border border-goldTitle/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow">
+                <div class="space-y-0.5">
+                    <p class="text-[11px] uppercase tracking-wider text-goldTitle font-extrabold">Peserta Ujian Aktif
+                    </p>
+                    <h3 id="activeParticipantDisplay"
+                        class="font-serif text-lg sm:text-xl font-extrabold text-creamSurface"></h3>
+                    <p id="activeDateDisplay" class="text-xs text-creamSurface/75"></p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="px-3.5 py-2 rounded-xl bg-white/10 border border-goldTitle/30 text-center">
+                        <span class="block text-[10px] text-creamSurface/70">Terjawab</span>
+                        <span id="answeredCounter" class="font-serif text-base font-extrabold text-goldTitle">0 /
+                            10</span>
+                    </div>
+                    <button type="button" onclick="resetToRegistration()"
+                        class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-creamSurface text-xs font-bold transition">
+                        Ubah Nama / Tanggal
+                    </button>
+                </div>
+            </div>
+
+            <!-- Daftar 10 Soal -->
+            <div id="quizQuestionsContainer" class="space-y-4"></div>
+
+            <!-- Tombol Periksa Jawaban -->
+            <div
+                class="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-2xl bg-white border border-[#DFCFAE] shadow-sm">
+                <p class="text-xs text-emeraldNav/75">
+                    Pastikan seluruh <strong>10 soal</strong> sudah terisi sebelum memeriksa hasil kelulusan sertifikat.
+                </p>
+                <button type="button" onclick="submitExamAnswers()"
+                    class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-goldBtn hover:bg-goldTitle text-emeraldNav text-sm font-extrabold inline-flex items-center justify-center gap-2 shadow-md transition">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span>Kumpulkan & Periksa Jawaban</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 3A: BANNER JIKA BELUM BENAR SEMUA (< 10/10) -->
+        <section id="examRetrySection"
+            class="hidden rounded-3xl bg-white border-2 border-amber-400 p-6 sm:p-8 shadow-md space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#EAE0C8] pb-4">
+                <div class="space-y-1">
+                    <span
+                        class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold uppercase">
+                        HASIL EVALUASI UJIAN
+                    </span>
+                    <h3 id="retryScoreHeadline" class="font-serif text-2xl font-extrabold text-emeraldNav"></h3>
+                    <p class="text-xs sm:text-sm text-emeraldNav/80">
+                        Sertifikat hanya diterbitkan apabila jawaban <strong>benar semua (10/10)</strong>. Periksa
+                        pembahasan soal yang masih keliru di bawah ini, lalu klik ulangi ujian.
+                    </p>
+                </div>
+                <button type="button" onclick="retakeExam()"
+                    class="px-5 py-3 rounded-xl bg-emeraldNav hover:bg-[#0B463F] text-goldTitle text-xs font-extrabold inline-flex items-center justify-center gap-2 shadow shrink-0 transition">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>Ulangi Ujian Sekarang</span>
+                </button>
+            </div>
+
+            <div id="wrongAnswersReviewList" class="space-y-3"></div>
+        </section>
+
+        <!-- STEP 3B: SERTIFIKAT RESMI (MUNCUL SAAT BENAR SEMUA 10/10) -->
+        <section id="certificateUnlockedSection" class="hidden space-y-6">
+            <!-- Notifikasi Benar Semua -->
+            <div
+                class="rounded-3xl bg-gradient-to-r from-emeraldDeep via-emeraldNav to-emeraldDeep text-creamSurface p-6 border-2 border-goldTitle shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-start gap-4">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-goldBtn text-emeraldNav flex items-center justify-center shrink-0 shadow">
+                        <i data-lucide="party-popper" class="w-6 h-6"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <span
+                            class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[10px] font-extrabold uppercase tracking-wider">
+                            ✓ JAWABAN BENAR SEMUA (10/10 • SKOR 100)
+                        </span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-extrabold text-goldTitle">
+                            Selamat! Sertifikat Kompetensi Kamu Telah Terbit
+                        </h3>
+                        <p class="text-xs text-creamSurface/85">
+                            Data nama dan tanggal ujian telah diisikan otomatis. Kamu juga dapat <strong>mengklik
+                                langsung teks Nama atau Tanggal di atas sertifikat</strong> untuk mengeditnya sebelum
+                            menerbitkan PDF.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button type="button" onclick="downloadCertificatePdf()"
+                        class="px-5 py-3 rounded-xl bg-goldBtn hover:bg-goldTitle text-emeraldNav text-xs font-extrabold inline-flex items-center gap-2 shadow-lg transition">
+                        <i data-lucide="file-down" class="w-4 h-4"></i>
+                        <span>Terbitkan & Unduh PDF</span>
+                    </button>
+                    <button type="button" onclick="window.print()"
+                        class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-goldTitle/40 text-goldTitle text-xs font-extrabold inline-flex items-center gap-2 transition">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>Cetak PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bar Editor Cepat (Sinkron Langsung dengan Sertifikat) -->
+            <div class="rounded-2xl bg-white border border-[#DFCFAE] p-4 sm:p-5 shadow-xs space-y-3">
+                <div class="flex items-center justify-between">
+                    <p class="text-xs font-extrabold text-emeraldNav inline-flex items-center gap-1.5">
+                        <i data-lucide="pencil-line" class="w-4 h-4 text-[#9E711E]"></i>
+                        <span>Editor Data Sertifikat (Perubahan Langsung Tampil di Sertifikat):</span>
+                    </p>
+                    <span class="text-[11px] text-emeraldNav/60 hidden sm:inline">Atau klik langsung teks pada gambar
+                        sertifikat</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label for="certQuickName" class="block text-[11px] font-bold text-emeraldNav/75 mb-1">Nama
+                            Peserta</label>
+                        <input id="certQuickName" type="text" oninput="syncCertFromInputs()"
+                            class="w-full px-3 py-2 rounded-xl bg-[#FAF3E0]/70 border border-[#DFCFAE] text-xs font-extrabold text-emeraldNav focus:outline-none focus:border-emeraldNav" />
+                    </div>
+                    <div>
+                        <label for="certQuickDate" class="block text-[11px] font-bold text-emeraldNav/75 mb-1">Tanggal
+                            Ujian</label>
+                        <input id="certQuickDate" type="text" oninput="syncCertFromInputs()"
+                            class="w-full px-3 py-2 rounded-xl bg-[#FAF3E0]/70 border border-[#DFCFAE] text-xs font-extrabold text-emeraldNav focus:outline-none focus:border-emeraldNav" />
+                    </div>
+                    <div>
+                        <label for="certQuickNumber" class="block text-[11px] font-bold text-emeraldNav/75 mb-1">Nomor
+                            Sertifikat</label>
+                        <input id="certQuickNumber" type="text" oninput="syncCertFromInputs()"
+                            class="w-full px-3 py-2 rounded-xl bg-[#FAF3E0]/70 border border-[#DFCFAE] text-xs font-bold text-emeraldNav focus:outline-none focus:border-emeraldNav" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRATINJAU SERTIFIKAT DENGAN OVERLAY PRESISI & EDIT LANGSUNG -->
+            <div id="certificatePreviewWrapper"
+                class="rounded-3xl bg-[#052320] p-3 sm:p-6 border border-goldTitle/35 shadow-2xl">
+                <div id="certificatePrintableArea"
+                    class="relative w-full aspect-[1600/1131] rounded-xl overflow-hidden bg-[#FAF3E0] shadow-xl select-none">
+                    <img id="certificateBgImg" src="images/sertifikat.jpeg"
+                        alt="Template Sertifikat Kompetensi Lampung Academy" class="w-full h-full object-cover block" />
+
+                    <!-- 1. Overlay Nomor Sertifikat -->
+                    <div id="certOverlayNumber" contenteditable="true" spellcheck="false" oninput="syncInputsFromCert()"
+                        title="Klik untuk mengedit Nomor Sertifikat"
+                        style="top: 40.3%; left: 50%; transform: translateX(-50%); font-size: 1.35cqw;"
+                        class="cert-editable absolute z-10 px-4 py-0.5 bg-[#FAF3E0] text-center text-[#1A1A1A] font-sans font-semibold leading-tight whitespace-nowrap">
+                        Nomor: 800/1428/V.01/LA-LPG/XII/2026
+                    </div>
+
+                    <!-- 2. Overlay Nama Lengkap Peserta -->
+                    <div id="certOverlayName" contenteditable="true" spellcheck="false" oninput="syncInputsFromCert()"
+                        title="Klik untuk mengedit Nama Peserta langsung di sertifikat"
+                        style="top: 48.6%; left: 50%; transform: translateX(-50%); width: 82%; font-size: 3.35cqw;"
+                        class="cert-editable absolute z-10 px-3 py-0.5 text-center font-serif font-extrabold text-[#08332F] uppercase tracking-wide leading-tight">
+                        NAMA PESERTA
+                    </div>
+
+                    <!-- 3. Overlay Tanggal Ujian -->
+                    <div id="certOverlayDate" contenteditable="true" spellcheck="false" oninput="syncInputsFromCert()"
+                        title="Klik untuk mengedit Tanggal Ujian langsung di sertifikat"
+                        style="top: 70.6%; left: 72.6%; transform: translateX(-50%); width: 36%; font-size: 1.35cqw;"
+                        class="cert-editable absolute z-10 px-2 py-0.5 text-center font-sans font-semibold text-[#1A1A1A] leading-tight">
+                        Bandar Lampung, 17 Desember 2026
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL POP-UP NOTIFIKASI BENAR SEMUA (10/10) -->
+    <div id="perfectScoreModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div
+            class="bg-emeraldDeep border-2 border-goldTitle rounded-3xl max-w-md w-full p-6 sm:p-7 text-center text-creamSurface shadow-2xl space-y-4">
+            <div
+                class="w-16 h-16 rounded-2xl bg-goldBtn text-emeraldNav mx-auto flex items-center justify-center shadow-lg">
+                <i data-lucide="award" class="w-9 h-9"></i>
+            </div>
+
+            <div class="space-y-1.5">
+                <span
+                    class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[10px] font-extrabold uppercase tracking-widest">
+                    SKOR SEMPURNA • 10 / 10 BENAR SEMUA
+                </span>
+                <h3 class="font-serif text-2xl font-extrabold text-goldTitle">
+                    Selamat! Jawaban Kamu Benar Semua
+                </h3>
+                <p id="perfectModalDesc" class="text-xs sm:text-sm text-creamSurface/85 leading-relaxed"></p>
+            </div>
+
+            <div class="pt-2 flex flex-col gap-2">
+                <button type="button" onclick="closePerfectModalAndViewCert()"
+                    class="w-full py-3 px-5 rounded-xl bg-goldBtn hover:bg-goldTitle text-emeraldNav text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 shadow transition">
+                    <i data-lucide="file-badge" class="w-4 h-4"></i>
+                    <span>Buka, Edit & Terbitkan Sertifikat PDF</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PERBESAR POSTER PANDUAN AKSARA LAMPUNG -->
+    <div id="infographicModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+        <div
+            class="bg-emeraldDeep border border-goldTitle/40 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl my-auto">
+            <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between text-creamSurface">
+                <span class="font-serif text-sm font-extrabold text-goldTitle">
+                    Panduan Lengkap Huruf Induk, Anak Huruf & Tanda Baca Aksara Lampung
+                </span>
+                <button type="button" onclick="closeInfographicModal()"
+                    class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-3 bg-[#052320] max-h-[82vh] overflow-y-auto flex justify-center">
+                <img src="images/aksaralampung.jfif" alt="Infografis Lengkap Aksara Lampung"
+                    class="max-w-full h-auto rounded-xl" />
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER KONSISTEN LAMPUNG GALLERY ==================== -->
+    <footer class="relative bg-[#041D1A] text-[#E8DFCE] border-t border-goldTitle/25 overflow-hidden">
+        <div class="h-1 w-full bg-gradient-to-r from-transparent via-goldBtn/80 to-transparent"></div>
+
+        <div
+            class="relative z-10 pt-14 pb-12 border-b border-goldTitle/15 bg-gradient-to-b from-[#072B27]/60 to-transparent">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-8">
+                <span
+                    class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-goldBtn/10 border border-goldTitle/30 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-goldTitle mb-3">
+                    <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                    Mitra & Kolaborator Resmi
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#FAF3E0]">Dipercaya Ekosistem Lokal Lampung
+                </h2>
+            </div>
+
+            <div class="partner-marquee relative w-full overflow-hidden py-2">
+                <div
+                    class="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-[#041D1A] to-transparent z-10">
+                </div>
+                <div
+                    class="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-[#041D1A] to-transparent z-10">
+                </div>
+                <div id="partnerMarqueeTrack" class="partner-track gap-4"></div>
+            </div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-goldTitle/15">
+                <div class="lg:col-span-4 space-y-4">
+                    <a href="index.html" class="inline-flex items-center gap-3">
+                        <img src="images/logosiger.png" alt="Logo Siger Lampung Gallery"
+                            class="h-12 w-auto object-contain" />
+                        <div class="leading-[1.05]">
+                            <span class="block font-serif text-xl font-bold text-[#F5E6C8]">Lampung</span>
+                            <span class="block font-serif text-lg font-semibold text-goldTitle">Gallery</span>
+                        </div>
+                    </a>
+                    <p class="text-sm text-[#CFC4AE] leading-relaxed">
+                        Ruang belajar digital Aksara Lampung (Had Lampung), bahasa daerah dialek A & O, dan nilai
+                        luhur Piil Pesenggiri bagi masyarakat dan pelajar Provinsi Lampung.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-3">
+                    <h3 class="font-serif text-base font-bold text-goldTitle mb-4">Pilar Ekosistem</h3>
+                    <ul class="space-y-2 text-sm text-[#D6CBB4]">
+                        <li><a href="product.html" class="hover:text-goldTitle transition">Product & Kuliner</a>
+                        </li>
+                        <li><a href="event.html" class="hover:text-goldTitle transition">Event & Konser</a></li>
+                        <li><a href="tourism.html" class="hover:text-goldTitle transition">Tourism & Pantai</a></li>
+                        <li><a href="academy.html" class="text-goldTitle font-semibold">Lampung Academy</a></li>
+                        <li><a href="index.html#history" class="hover:text-goldTitle transition">History Lampung</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-2">
+                    <h3 class="font-serif text-base font-bold text-goldTitle mb-4">Materi Akademi</h3>
+                    <ul class="space-y-2 text-sm text-[#D6CBB4]">
+                        <li><a href="#materi-aksara" class="hover:text-goldTitle transition">Aksara Kaganga</a></li>
+                        <li><a href="#papan-menulis" class="hover:text-goldTitle transition">Papan Menulis</a></li>
+                        <li><a href="#materi-bahasa" class="hover:text-goldTitle transition">Bahasa Lampung</a></li>
+                        <li><a href="#materi-piil" class="hover:text-goldTitle transition">Piil Pesenggiri</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-3">
+                    <h3 class="font-serif text-base font-bold text-goldTitle mb-4">Hubungi Kami</h3>
+                    <div
+                        class="p-4 rounded-2xl bg-white/[0.04] border border-goldTitle/20 space-y-2.5 text-sm text-[#D6CBB4]">
+                        <p class="flex items-center gap-2.5"><i data-lucide="map-pin"
+                                class="w-4 h-4 text-goldTitle"></i> Provinsi Lampung, Indonesia</p>
+                        <p class="flex items-center gap-2.5"><i data-lucide="mail" class="w-4 h-4 text-goldTitle"></i>
+                            halo@lampunggallery.id</p>
+                        <p class="flex items-center gap-2.5"><i data-lucide="phone" class="w-4 h-4 text-goldTitle"></i>
+                            +62 812-3456-7890</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#A89E8A]">
+                <p>© 2026 <strong class="text-goldTitle">Lampung Gallery</strong>. Hak Cipta Dilindungi.</p>
+                <p>Ekosistem Digital Pariwisata, Event & Ekonomi Kreatif Lampung</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // =====================================================================
+        // 1. DATA 20 HURUF INDUK KELABAI SUKHAT (CROP DARI images/kelabai-sukhat.jfif)
+        // =====================================================================
+        const AKSARA_INDUK = [
+            // Baris 1: Ka, Ga, Nga, Pa, Ba
+            { latin: "KA", contoh: "Kambing (Kambing)", crop: { x: 0.018, y: 0.100, w: 0.160, h: 0.120 } },
+            { latin: "GA", contoh: "Gajah (Gajah)", crop: { x: 0.195, y: 0.100, w: 0.155, h: 0.120 } },
+            { latin: "NGA", contoh: "Ngakuk (Mengambil)", crop: { x: 0.375, y: 0.100, w: 0.165, h: 0.120 } },
+            { latin: "PA", contoh: "Pekon (Desa/Kampung)", crop: { x: 0.590, y: 0.105, w: 0.155, h: 0.120 } },
+            { latin: "BA", contoh: "Balak (Besar)", crop: { x: 0.775, y: 0.105, w: 0.155, h: 0.120 } },
+            // Baris 2: Ma, Ta, Da, Na, Ca
+            { latin: "MA", contoh: "Mengan (Makan)", crop: { x: 0.035, y: 0.330, w: 0.155, h: 0.125 } },
+            { latin: "TA", contoh: "Tapis (Kain Adat)", crop: { x: 0.205, y: 0.330, w: 0.180, h: 0.125 } },
+            { latin: "DA", contoh: "Dipa (Di Mana)", crop: { x: 0.375, y: 0.330, w: 0.165, h: 0.125 } },
+            { latin: "NA", contoh: "Niku (Kamu)", crop: { x: 0.565, y: 0.325, w: 0.165, h: 0.125 } },
+            { latin: "CA", contoh: "Cawa (Bicara)", crop: { x: 0.775, y: 0.325, w: 0.160, h: 0.125 } },
+            // Baris 3: Ja, Nya, Ya, A, La
+            { latin: "JA", contoh: "Jejama (Bersama)", crop: { x: 0.020, y: 0.565, w: 0.165, h: 0.120 } },
+            { latin: "NYA", contoh: "Nyak (Saya)", crop: { x: 0.208, y: 0.565, w: 0.180, h: 0.120 } },
+            { latin: "YA", contoh: "Yu (Iya)", crop: { x: 0.415, y: 0.565, w: 0.170, h: 0.120 } },
+            { latin: "A", contoh: "Api / Nyo (Apa)", crop: { x: 0.585, y: 0.565, w: 0.170, h: 0.120 } },
+            { latin: "LA", contoh: "Lapah (Pergi/Jalan)", crop: { x: 0.765, y: 0.565, w: 0.165, h: 0.120 } },
+            // Baris 4: Ra, Sa, Wa, Ha, Gha
+            { latin: "RA", contoh: "Ruwai (Dua)", crop: { x: 0.015, y: 0.790, w: 0.170, h: 0.120 } },
+            { latin: "SA", contoh: "Siger (Mahkota Adat)", crop: { x: 0.200, y: 0.790, w: 0.155, h: 0.120 } },
+            { latin: "WA", contoh: "Way (Air/Sungai)", crop: { x: 0.388, y: 0.790, w: 0.165, h: 0.120 } },
+            { latin: "HA", contoh: "Haga (Ingin/Mau)", crop: { x: 0.570, y: 0.790, w: 0.160, h: 0.120 } },
+            { latin: "GHA", contoh: "Ghatong (Datang)", crop: { x: 0.765, y: 0.790, w: 0.170, h: 0.120 } }
+        ];
+
+        const kelabaiImg = new Image();
+        kelabaiImg.src = "images/kelabai-sukhat.jfif";
+
+        function drawGlyphFromSprite(targetCtx, latinKey, boxW, boxH, alpha = 1) {
+            if (!kelabaiImg.complete || !kelabaiImg.naturalWidth) return;
+            const found = AKSARA_INDUK.find((a) => a.latin === latinKey);
+            if (!found || !found.crop) return;
+
+            const sx = found.crop.x * kelabaiImg.naturalWidth;
+            const sy = found.crop.y * kelabaiImg.naturalHeight;
+            const sw = found.crop.w * kelabaiImg.naturalWidth;
+            const sh = found.crop.h * kelabaiImg.naturalHeight;
+
+            const scale = Math.min((boxW * 0.88) / sw, (boxH * 0.85) / sh);
+            const dw = sw * scale;
+            const dh = sh * scale;
+            const dx = (boxW - dw) / 2;
+            const dy = (boxH - dh) / 2;
+
+            targetCtx.save();
+            targetCtx.globalAlpha = alpha;
+            targetCtx.drawImage(kelabaiImg, sx, sy, sw, sh, dx, dy, dw, dh);
+            targetCtx.restore();
+        }
+
+        function paintAllAksaraGlyphs() {
+            document.querySelectorAll(".aksara-glyph-canvas").forEach((c) => {
+                const gctx = c.getContext("2d");
+                gctx.clearRect(0, 0, c.width, c.height);
+                drawGlyphFromSprite(gctx, c.dataset.aksara, c.width, c.height, 1);
+            });
+        }
+
+        const ANAK_HURUF_LIST = [
+            { nama: "Ulan (i)", posisi: "Di atas induk huruf (tanda v)", bunyi: "Vokal -i", contoh: "KA → KI (kambing/kecil)" },
+            { nama: "Ulan (e)", posisi: "Di atas induk huruf (tanda ^)", bunyi: "Vokal -e (pepet)", contoh: "KA → KE" },
+            { nama: "Bicek (e)", posisi: "Di atas induk huruf (garis tegak |)", bunyi: "Vokal -é (taling)", contoh: "KA → KÉ" },
+            { nama: "Bitan (o)", posisi: "Di bawah induk huruf (garis tegak |)", bunyi: "Vokal -o", contoh: "KA → KO" },
+            { nama: "Bitan (u)", posisi: "Di bawah induk huruf (garis datar —)", bunyi: "Vokal -u", contoh: "KA → KU" },
+            { nama: "Tekelubang", posisi: "Di atas induk huruf (garis datar —)", bunyi: "Konsonan -ng", contoh: "KA → KANG" },
+            { nama: "Datas", posisi: "Di atas induk huruf (dua garis =)", bunyi: "Konsonan -n", contoh: "KA → KAN" },
+            { nama: "Rejunjung", posisi: "Di atas induk huruf (tanda S)", bunyi: "Konsonan -r", contoh: "KA → KAR" },
+            { nama: "Tekelingau", posisi: "Di bawah induk huruf (tanda v)", bunyi: "Diftong -au", contoh: "KA → KAU" },
+            { nama: "Tekelingai", posisi: "Di samping kanan (garis tegak |)", bunyi: "Diftong -ai", contoh: "KA → KAI" },
+            { nama: "Keleniah", posisi: "Di samping kanan (tanda S)", bunyi: "Konsonan -ah", contoh: "KA → KAH" },
+            { nama: "Nengen", posisi: "Di samping kanan (tanda /)", bunyi: "Mematikan vokal 'a'", contoh: "KA + Nengen → K" }
+        ];
+
+        // =====================================================================
+        // 2. DATA KOSAKATA & PERCAKAPAN BAHASA LAMPUNG SEHARI-HARI
+        // =====================================================================
+        const LAMPUNG_VOCAB = [
+            {
+                cat: "Sapaan & Percakapan",
+                indo: "Apa kabar?",
+                dialekA: "Api kabakh?",
+                dialekO: "Nyo kabakh?",
+                contoh: "Tabik pun, api kabakh mu ganta? (Permisi, apa kabarmu sekarang?)"
+            },
+            {
+                cat: "Sapaan & Percakapan",
+                indo: "Terima kasih",
+                dialekA: "Takhima kasih",
+                dialekO: "Tekhimo kasih",
+                contoh: "Takhima kasih khadu ratong mit lamban. (Terima kasih sudah datang ke rumah.)"
+            },
+            {
+                cat: "Sapaan & Percakapan",
+                indo: "Permisi / Salam Hormat",
+                dialekA: "Tabik pun",
+                dialekO: "Tabik pun",
+                contoh: "Tabik pun, numpang liwat pai. (Permisi, numpang lewat dulu.)"
+            },
+            {
+                cat: "Sapaan & Percakapan",
+                indo: "Mau ke mana?",
+                dialekA: "Haga mit dipa?",
+                dialekO: "Ago mit dipo?",
+                contoh: "Pagi-pagi kham haga mit dipa? (Pagi-pagi kamu mau ke mana?)"
+            },
+            {
+                cat: "Sapaan & Percakapan",
+                indo: "Saya & Kamu",
+                dialekA: "Nyak & Niku",
+                dialekO: "Nyak & Niku / Kham",
+                contoh: "Nyak haga balajakh jejama niku. (Saya mau belajar bersama kamu.)"
+            },
+            {
+                cat: "Sapaan & Percakapan",
+                indo: "Sudah makan?",
+                dialekA: "Khadu mengan?",
+                dialekO: "Kadu mengan?",
+                contoh: "Khadu mengan api makkung? (Sudah makan atau belum?)"
+            },
+            {
+                cat: "Aktivitas Harian",
+                indo: "Belajar",
+                dialekA: "Balajakh",
+                dialekO: "Belajakh",
+                contoh: "Ganta kham balajakh Aksara Kaganga. (Sekarang kita belajar Aksara Kaganga.)"
+            },
+            {
+                cat: "Aktivitas Harian",
+                indo: "Pergi / Berjalan",
+                dialekA: "Lapah",
+                dialekO: "Lapah",
+                contoh: "Payu kham lapah mit pekon. (Ayo kita pergi ke kampung.)"
+            },
+            {
+                cat: "Aktivitas Harian",
+                indo: "Pulang",
+                dialekA: "Mulang",
+                dialekO: "Mulang",
+                contoh: "Jam pira niku mulang jak kantokh? (Jam berapa kamu pulang dari kantor?)"
+            },
+            {
+                cat: "Aktivitas Harian",
+                indo: "Minum & Makan",
+                dialekA: "Nginum & Mengan",
+                dialekO: "Nginum & Mengan",
+                contoh: "Payu nginum kupi Lampung pai. (Ayo minum kopi Lampung dulu.)"
+            },
+            {
+                cat: "Alam & Budaya",
+                indo: "Air / Sungai",
+                dialekA: "Way",
+                dialekO: "Way",
+                contoh: "Way Kambas, Way Kanan, Way Halim (Nama tempat berbasis kata Way)."
+            },
+            {
+                cat: "Alam & Budaya",
+                indo: "Rumah",
+                dialekA: "Lamban",
+                dialekO: "Nuwo",
+                contoh: "Lamban Balak / Nuwo Sesat (Rumah adat besar masyarakat Lampung)."
+            },
+            {
+                cat: "Alam & Budaya",
+                indo: "Desa / Kampung",
+                dialekA: "Pekon",
+                dialekO: "Tiyuh",
+                contoh: "Pekon di wilayah Pesisir/Pringsewu; Tiyuh di wilayah Abung/Tulang Bawang."
+            },
+            {
+                cat: "Alam & Budaya",
+                indo: "Bersama-sama",
+                dialekA: "Jejama",
+                dialekO: "Jejamo",
+                contoh: "Jejama Secancanan (Bergandengan tangan bersama-sama)."
+            },
+            {
+                cat: "Angka Dasar",
+                indo: "Satu, Dua, Tiga, Empat, Lima",
+                dialekA: "Sai, Khua, Telu, Pak, Lima",
+                dialekO: "Sai, Wo, Telu, Pak, Limo",
+                contoh: "Sai Bumi Ruwa Jurai (Satu Bumi Dua Aliran Budaya)."
+            },
+            {
+                cat: "Angka Dasar",
+                indo: "Enam, Tujuh, Delapan, Sembilan, Sepuluh",
+                dialekA: "Nem, Pitu, Walu, Siwa, Puluh",
+                dialekO: "Nem, Pitu, Walu, Siwo, Puluh",
+                contoh: "Pitu = 7, Walu = 8, Sepuluh = Sepuluh."
+            }
+        ];
+
+        // =====================================================================
+        // 3. BANK 10 SOAL UJIAN KOMPETENSI (SYARAT 10/10 BENAR SEMUA)
+        // =====================================================================
+        const EXAM_QUESTIONS = [
+            {
+                id: "q1",
+                question: "Berapakah jumlah keseluruhan Huruf Induk dalam Aksara Lampung (Had Lampung / Kaganga)?",
+                options: ["18 Huruf Induk", "20 Huruf Induk", "24 Huruf Induk", "26 Huruf Induk"],
+                correctIndex: 1,
+                explanation: "Aksara Lampung memiliki 20 Huruf Induk (Ka, Ga, Nga, Pa, Ba, Ma, Ta, Da, Na, Ca, Ja, Nya, Ya, A, La, Ra, Sa, Wa, Ha, Gha)."
+            },
+            {
+                id: "q2",
+                question: "Tanda anak huruf 'Ulan (i)' yang diletakkan di atas huruf induk 'KA' mengubah bunyinya menjadi...",
+                options: ["KU", "KO", "KI", "KANG"],
+                correctIndex: 2,
+                explanation: "Ulan (i) berbentuk seperti huruf 'v' di atas induk huruf berfungsi mengubah vokal dasar 'a' menjadi 'i' (KA → KI)."
+            },
+            {
+                id: "q3",
+                question: "Tanda anak huruf apakah yang diletakkan di atas induk huruf untuk menambah bunyi konsonan akhir '-ng' (misalnya KA → KANG)?",
+                options: ["Tekelubang", "Rejunjung", "Bitan", "Keleniah"],
+                correctIndex: 0,
+                explanation: "Tekelubang berupa garis mendatar di atas induk huruf yang menambah bunyi sengau '-ng'."
+            },
+            {
+                id: "q4",
+                question: "Apa fungsi tanda 'Nengen' pada penulisan Aksara Lampung?",
+                options: [
+                    "Mengubah vokal menjadi 'au'",
+                    "Mematikan atau menghilangkan vokal 'a' pada huruf induk",
+                    "Menandakan akhir kalimat tanya",
+                    "Menggandakan bunyi huruf induk"
+                ],
+                correctIndex: 1,
+                explanation: "Nengen berfungsi sebagai pemati vokal 'a' pada huruf induk (misalnya KA diberi Nengen dibaca konsonan 'K')."
+            },
+            {
+                id: "q5",
+                question: "Dalam Bahasa Lampung sehari-hari, apa arti kalimat sapaan 'Api kabakh?' (Dialek A) atau 'Nyo kabakh?' (Dialek O)?",
+                options: ["Mau pergi ke mana?", "Sudah makan atau belum?", "Apa kabar?", "Terima kasih banyak"],
+                correctIndex: 2,
+                explanation: "'Api' (Dialek A) dan 'Nyo' (Dialek O) berarti 'Apa', sehingga 'Api kabakh / Nyo kabakh' berarti 'Apa kabar?'."
+            },
+            {
+                id: "q6",
+                question: "Kata 'Way' dalam Bahasa Lampung yang sering menjadi awalan nama daerah (seperti Way Kambas, Way Halim, Way Kanan) memiliki arti...",
+                options: ["Gunung", "Air atau Sungai", "Hutan", "Rumah Adat"],
+                correctIndex: 1,
+                explanation: "'Way' dalam Bahasa Lampung berarti air atau sungai."
+            },
+            {
+                id: "q7",
+                question: "Kata 'Rumah' dalam Bahasa Lampung Dialek A disebut 'Lamban', sedangkan dalam Dialek O disebut...",
+                options: ["Nuwo", "Pekon", "Lawok", "Siger"],
+                correctIndex: 0,
+                explanation: "Dalam Bahasa Lampung, 'Rumah' disebut 'Lamban' pada Dialek A (Api) dan 'Nuwo' pada Dialek O (Nyo)."
+            },
+            {
+                id: "q8",
+                question: "Ungkapan salam pembuka khas Lampung yang bermakna permisi dan penghormatan kepada hadirin adalah...",
+                options: ["Payu Lapah", "Tabik Pun", "Sai Bumi", "Sakai Sambayan"],
+                correctIndex: 1,
+                explanation: "'Tabik Pun' adalah salam pembuka adat dan sapaan sopan masyarakat Lampung yang biasanya dijawab 'Iya Pun'."
+            },
+            {
+                id: "q9",
+                question: "Pilar dalam falsafah hidup 'Piil Pesenggiri' yang bermakna sikap ramah, terbuka, dan memuliakan tamu adalah...",
+                options: ["Juluk Adek", "Nemui Nyimah", "Nengah Nyappur", "Sakai Sambayan"],
+                correctIndex: 1,
+                explanation: "'Nemui Nyimah' berarti bermurah hati dan ramah-tamah dalam menerima serta memuliakan tamu."
+            },
+            {
+                id: "q10",
+                question: "Semboyan Provinsi Lampung 'Sai Bumi Ruwa Jurai' memiliki arti...",
+                options: [
+                    "Satu Bumi Dua Aliran Budaya (Pepadun & Saibatin)",
+                    "Satu Sungai Dua Muara",
+                    "Bumi Penghasil Kopi dan Lada",
+                    "Negeri Seribu Menara Siger"
+                ],
+                correctIndex: 0,
+                explanation: "'Sai' berarti Satu, 'Bumi' berarti Bumi/Tanah, 'Ruwa' berarti Dua, dan 'Jurai' berarti Aliran/Cabang keturunan budaya (Pepadun dan Saibatin)."
+            }
+        ];
+
+        // =====================================================================
+        // 4. RENDER MATERI AKSARA & KOSAKATA
+        // =====================================================================
+        function renderAksaraInduk() {
+            const grid = document.getElementById("aksaraIndukGrid");
+            if (!grid) return;
+            grid.innerHTML = AKSARA_INDUK.map((item) => `
+                <button type="button" onclick="selectAksaraForPractice('${item.latin}')"
+                    title="Klik untuk latihan menulis huruf ${item.latin} (${item.contoh})"
+                    class="group p-2 rounded-2xl bg-[#FAF3E0]/75 hover:bg-emeraldNav border border-[#DFCFAE] hover:border-goldTitle text-center transition flex flex-col items-center justify-between">
+                    <div class="w-full bg-white rounded-xl py-1 flex items-center justify-center border border-[#EAE0C8]">
+                        <canvas class="aksara-glyph-canvas w-14 h-10 block" width="160" height="110" data-aksara="${item.latin}"></canvas>
+                    </div>
+                    <span class="font-serif text-xs font-extrabold text-emeraldNav group-hover:text-creamSurface tracking-wider mt-1.5">
+                        ${item.latin}
+                    </span>
+                    <span class="text-[9.5px] text-emeraldNav/65 group-hover:text-goldTitle/85 truncate w-full">
+                        ${item.contoh.split(" ")[0]}
+                    </span>
+                </button>
+            `).join("");
+
+            paintAllAksaraGlyphs();
+        }
+
+        function renderAnakHurufTable() {
+            const tbody = document.getElementById("anakHurufTableBody");
+            if (!tbody) return;
+            tbody.innerHTML = ANAK_HURUF_LIST.map((row) => `
+                <tr class="hover:bg-[#FAF3E0] transition">
+                    <td class="py-2.5 px-3.5 font-extrabold text-emeraldNav">${row.nama}</td>
+                    <td class="py-2.5 px-3.5 text-emeraldNav/80">${row.posisi}</td>
+                    <td class="py-2.5 px-3.5 font-bold text-[#9E711E]">${row.bunyi}</td>
+                    <td class="py-2.5 px-3.5 font-semibold text-emeraldNav">${row.contoh}</td>
+                </tr>
+            `).join("");
+        }
+
+        let activeVocabCat = "Semua";
+
+        function setVocabCategory(cat, btnEl) {
+            activeVocabCat = cat;
+            document.querySelectorAll(".vcat-btn").forEach((b) => {
+                b.className = "vcat-btn px-4 py-1.5 rounded-full bg-[#FAF3E0] text-emeraldNav border border-[#DFCFAE] text-xs font-bold hover:border-emeraldNav transition";
+            });
+            btnEl.className = "vcat-btn px-4 py-1.5 rounded-full bg-emeraldNav text-goldTitle text-xs font-extrabold shadow";
+            renderVocabList();
+        }
+
+        function speakLampungPhrase(text) {
+            if (!("speechSynthesis" in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = "id-ID";
+            utter.rate = 0.92;
+            window.speechSynthesis.speak(utter);
+        }
+
+        function renderVocabList() {
+            const grid = document.getElementById("vocabCardsGrid");
+            if (!grid) return;
+            const q = (document.getElementById("vocabSearchInput").value || "").toLowerCase().trim();
+
+            const filtered = LAMPUNG_VOCAB.filter((item) => {
+                const matchCat = activeVocabCat === "Semua" || item.cat === activeVocabCat;
+                const matchText = !q ||
+                    item.indo.toLowerCase().includes(q) ||
+                    item.dialekA.toLowerCase().includes(q) ||
+                    item.dialekO.toLowerCase().includes(q) ||
+                    item.contoh.toLowerCase().includes(q);
+                return matchCat && matchText;
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-emeraldNav/70">Kosakata tidak ditemukan. Coba kata kunci lain.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((item) => `
+                <div class="p-4 rounded-2xl bg-[#FAF3E0]/60 border border-[#DFCFAE] hover:border-emeraldNav/60 transition flex flex-col justify-between space-y-3">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emeraldNav/10 text-emeraldNav text-[10px] font-extrabold">
+                                ${item.cat}
+                            </span>
+                            <button type="button" onclick="speakLampungPhrase('${item.dialekA.replace(/'/g, "\\'")}')"
+                                title="Dengar Pelafalan"
+                                class="px-2.5 py-1 rounded-lg bg-emeraldNav hover:bg-[#0B463F] text-goldTitle text-[10px] font-extrabold inline-flex items-center gap-1 transition">
+                                <i data-lucide="volume-2" class="w-3 h-3"></i> Lafal
+                            </button>
+                        </div>
+
+                        <h4 class="font-serif text-base font-extrabold text-emeraldNav">${item.indo}</h4>
+
+                        <div class="grid grid-cols-2 gap-2 pt-0.5">
+                            <div class="p-2 rounded-xl bg-white border border-[#EAE0C8]">
+                                <span class="block text-[9.5px] font-extrabold uppercase text-[#9E711E]">Dialek A (Api)</span>
+                                <span class="text-xs font-extrabold text-emeraldNav">${item.dialekA}</span>
+                            </div>
+                            <div class="p-2 rounded-xl bg-white border border-[#EAE0C8]">
+                                <span class="block text-[9.5px] font-extrabold uppercase text-[#9E711E]">Dialek O (Nyo)</span>
+                                <span class="text-xs font-extrabold text-emeraldNav">${item.dialekO}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] text-emeraldNav/80 bg-white/80 p-2.5 rounded-xl border border-[#EAE0C8] leading-relaxed">
+                        <strong>Contoh:</strong> ${item.contoh}
+                    </p>
+                </div>
+            `).join("");
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // =====================================================================
+        // 5. PAPAN LATIHAN MENULIS AKSARA LAMPUNG (2 LAYER CANVAS + TRACING)
+        // =====================================================================
+        const guideCanvas = document.getElementById("aksaraGuideCanvas");
+        const guideCtx = guideCanvas ? guideCanvas.getContext("2d") : null;
+        const canvas = document.getElementById("aksaraCanvas");
+        const ctx = canvas.getContext("2d");
+
+        let isDrawing = false;
+        let currentBrushColor = "#08332F";
+        let currentBrushSize = 6;
+        let currentTraceKey = "KA";
+        let strokesHistory = [];
+        let currentStroke = [];
+
+        function drawWatermarkGuide() {
+            if (!guideCtx) return;
+            guideCtx.clearRect(0, 0, guideCanvas.width, guideCanvas.height);
+
+            guideCtx.save();
+            // Garis bantu buku tulis halus
+            guideCtx.strokeStyle = "rgba(203, 181, 137, 0.38)";
+            guideCtx.lineWidth = 1;
+            [80, 160, 240].forEach((y) => {
+                guideCtx.beginPath();
+                guideCtx.moveTo(24, y);
+                guideCtx.lineTo(guideCanvas.width - 24, y);
+                guideCtx.stroke();
+            });
+
+            if (currentTraceKey !== "FREE") {
+                drawGlyphFromSprite(guideCtx, currentTraceKey, guideCanvas.width, guideCanvas.height - 28, 0.22);
+
+                guideCtx.fillStyle = "rgba(158, 113, 30, 0.55)";
+                guideCtx.font = "700 18px 'Plus Jakarta Sans', sans-serif";
+                guideCtx.fillText(`Jiplak goresan aksara "${currentTraceKey}" di atas bayangan ini`, 28, guideCanvas.height - 18);
+            }
+            guideCtx.restore();
+        }
+
+        function redrawAllCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const stroke of strokesHistory) {
+                if (stroke.points.length < 2) continue;
+                ctx.save();
+                ctx.strokeStyle = stroke.color;
+                ctx.lineWidth = stroke.size;
+                ctx.lineCap = "round";
+                ctx.lineJoin = "round";
+                ctx.beginPath();
+                ctx.moveTo(stroke.points[0].x, stroke.points[0].y);
+                for (let i = 1; i < stroke.points.length; i++) {
+                    ctx.lineTo(stroke.points[i].x, stroke.points[i].y);
+                }
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        function getCanvasPoint(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: ((clientX - rect.left) / rect.width) * canvas.width,
+                y: ((clientY - rect.top) / rect.height) * canvas.height
+            };
+        }
+
+        function startCanvasDraw(e) {
+            isDrawing = true;
+            const pt = getCanvasPoint(e);
+            currentStroke = { color: currentBrushColor, size: currentBrushSize, points: [pt] };
+        }
+
+        function moveCanvasDraw(e) {
+            if (!isDrawing) return;
+            if (e.cancelable) e.preventDefault();
+            const pt = getCanvasPoint(e);
+            currentStroke.points.push(pt);
+            redrawAllCanvas();
+
+            ctx.save();
+            ctx.strokeStyle = currentStroke.color;
+            ctx.lineWidth = currentStroke.size;
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+            ctx.beginPath();
+            ctx.moveTo(currentStroke.points[0].x, currentStroke.points[0].y);
+            for (let i = 1; i < currentStroke.points.length; i++) {
+                ctx.lineTo(currentStroke.points[i].x, currentStroke.points[i].y);
+            }
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function endCanvasDraw() {
+            if (!isDrawing) return;
+            isDrawing = false;
+            if (currentStroke.points.length > 1) {
+                strokesHistory.push(currentStroke);
+            }
+            currentStroke = [];
+            redrawAllCanvas();
+        }
+
+        canvas.addEventListener("mousedown", startCanvasDraw);
+        canvas.addEventListener("mousemove", moveCanvasDraw);
+        window.addEventListener("mouseup", endCanvasDraw);
+        canvas.addEventListener("touchstart", startCanvasDraw, { passive: false });
+        canvas.addEventListener("touchmove", moveCanvasDraw, { passive: false });
+        window.addEventListener("touchend", endCanvasDraw);
+
+        function changeTraceGuide(key) {
+            currentTraceKey = key;
+            const badge = document.getElementById("canvasGuideBadge");
+            badge.textContent = key === "FREE" ? "Mode Papan Bebas" : `Panduan Jiplak: Huruf ${key}`;
+            drawWatermarkGuide();
+            redrawAllCanvas();
+        }
+
+        function selectAksaraForPractice(latinKey) {
+            const selectEl = document.getElementById("traceGuideSelect");
+            selectEl.value = latinKey;
+            strokesHistory = [];
+            changeTraceGuide(latinKey);
+            document.getElementById("papan-menulis").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function setBrushColor(hex, btnEl) {
+            currentBrushColor = hex;
+            document.querySelectorAll(".brush-color-btn").forEach((b) => {
+                b.classList.remove("ring-2", "ring-offset-2", "ring-goldBtn");
+            });
+            btnEl.classList.add("ring-2", "ring-offset-2", "ring-goldBtn");
+        }
+
+        function setBrushSize(val) {
+            currentBrushSize = Number(val);
+            document.getElementById("brushSizeLabel").textContent = `${val} px`;
+        }
+
+        function undoCanvasStroke() {
+            strokesHistory.pop();
+            redrawAllCanvas();
+        }
+
+        function clearWritingCanvas() {
+            strokesHistory = [];
+            redrawAllCanvas();
+        }
+
+        function downloadPracticePng() {
+            const exportCanvas = document.createElement("canvas");
+            exportCanvas.width = canvas.width;
+            exportCanvas.height = canvas.height;
+            const ectx = exportCanvas.getContext("2d");
+
+            ectx.fillStyle = "#FFFDF7";
+            ectx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+            // Garis buku tulis halus
+            ectx.strokeStyle = "rgba(203, 181, 137, 0.4)";
+            ectx.lineWidth = 1;
+            [80, 160, 240].forEach((y) => {
+                ectx.beginPath();
+                ectx.moveTo(24, y);
+                ectx.lineTo(exportCanvas.width - 24, y);
+                ectx.stroke();
+            });
+
+            // Salin goresan pengguna
+            ectx.drawImage(canvas, 0, 0);
+
+            const link = document.createElement("a");
+            link.download = `Latihan-Aksara-Lampung-${currentTraceKey}.png`;
+            link.href = exportCanvas.toDataURL("image/png");
+            link.click();
+        }
+
+        kelabaiImg.onload = () => {
+            paintAllAksaraGlyphs();
+            drawWatermarkGuide();
+        };
+
+        // =====================================================================
+        // 6. NAVIGASI TAB & ALUR UJIAN -> BENAR SEMUA -> SERTIFIKAT PDF
+        // =====================================================================
+        let participantData = {
+            name: "",
+            rawDate: "",
+            formattedDate: "",
+            certNumber: "800/1428/V.01/LA-LPG/XII/2026"
+        };
+
+        let userExamAnswers = {};
+
+        function switchAcademyTab(tabName) {
+            const panelBelajar = document.getElementById("panelBelajar");
+            const panelUjian = document.getElementById("panelUjian");
+            const btnBelajar = document.getElementById("tabBtnBelajar");
+            const btnUjian = document.getElementById("tabBtnUjian");
+
+            const activeCls = "px-3 sm:px-5 py-2.5 rounded-full bg-emeraldNav text-goldTitle text-[11px] sm:text-sm font-extrabold inline-flex items-center justify-center gap-1.5 sm:gap-2 shadow transition";
+            const inactiveCls = "px-3 sm:px-5 py-2.5 rounded-full bg-transparent hover:bg-[#F5EBDC] text-emeraldNav text-[11px] sm:text-sm font-extrabold inline-flex items-center justify-center gap-1.5 sm:gap-2 transition";
+
+            if (tabName === "ujian") {
+                panelBelajar.classList.add("hidden");
+                panelUjian.classList.remove("hidden");
+                btnUjian.className = activeCls;
+                btnBelajar.className = inactiveCls;
+            } else {
+                panelUjian.classList.add("hidden");
+                panelBelajar.classList.remove("hidden");
+                btnBelajar.className = activeCls;
+                btnUjian.className = inactiveCls;
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function formatIndonesianDate(isoDateStr) {
+            const bulanIndo = [
+                "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+                "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+            ];
+            if (!isoDateStr) return "Bandar Lampung, 17 Desember 2026";
+            const parts = isoDateStr.split("-");
+            if (parts.length !== 3) return `Bandar Lampung, ${isoDateStr}`;
+            const year = parts[0];
+            const monthIdx = Math.max(0, Math.min(11, parseInt(parts[1], 10) - 1));
+            const day = parseInt(parts[2], 10);
+            return `Bandar Lampung, ${day} ${bulanIndo[monthIdx]} ${year}`;
+        }
+
+        function handleStartExam(e) {
+            e.preventDefault();
+            const nameVal = (document.getElementById("participantNameInput").value || "").trim();
+            const dateVal = document.getElementById("examDateInput").value;
+            if (!nameVal) {
+                document.getElementById("participantNameInput").focus();
+                return;
+            }
+
+            const randomSeq = Math.floor(1000 + Math.random() * 9000);
+            participantData.name = nameVal;
+            participantData.rawDate = dateVal;
+            participantData.formattedDate = formatIndonesianDate(dateVal);
+            participantData.certNumber = `800/${randomSeq}/V.01/LA-LPG/XII/2026`;
+
+            document.getElementById("activeParticipantDisplay").textContent = participantData.name;
+            document.getElementById("activeDateDisplay").textContent = `Tanggal Ujian: ${participantData.formattedDate}`;
+
+            userExamAnswers = {};
+            renderExamQuestions();
+
+            document.getElementById("examRegistrationCard").classList.add("hidden");
+            document.getElementById("examRetrySection").classList.add("hidden");
+            document.getElementById("certificateUnlockedSection").classList.add("hidden");
+            document.getElementById("examQuestionsSection").classList.remove("hidden");
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function resetToRegistration() {
+            document.getElementById("examQuestionsSection").classList.add("hidden");
+            document.getElementById("examRetrySection").classList.add("hidden");
+            document.getElementById("certificateUnlockedSection").classList.add("hidden");
+            document.getElementById("examRegistrationCard").classList.remove("hidden");
+        }
+
+        function renderExamQuestions() {
+            const container = document.getElementById("quizQuestionsContainer");
+            container.innerHTML = EXAM_QUESTIONS.map((q, qIdx) => `
+                <div class="rounded-2xl bg-white border border-[#DFCFAE] p-5 space-y-3 shadow-xs">
+                    <div class="flex items-start gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-emeraldNav text-goldTitle text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                            ${qIdx + 1}
+                        </span>
+                        <p class="text-sm font-extrabold text-emeraldNav leading-snug">${q.question}</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pl-0 sm:pl-10">
+                        ${q.options.map((opt, optIdx) => {
+                const selected = userExamAnswers[q.id] === optIdx;
+                return `
+                                <button type="button" onclick="selectExamOption('${q.id}', ${optIdx})"
+                                    class="text-left p-3 rounded-xl border text-xs font-bold transition flex items-center gap-2.5 ${selected ? 'bg-emeraldNav text-goldTitle border-emeraldNav shadow' : 'bg-[#FAF3E0]/55 hover:bg-[#FAF3E0] text-emeraldNav border-[#DFCFAE]'}">
+                                    <span class="w-5 h-5 rounded-full border flex items-center justify-center text-[10px] font-extrabold shrink-0 ${selected ? 'border-goldTitle bg-goldBtn text-emeraldNav' : 'border-emeraldNav/40'}">
+                                        ${String.fromCharCode(65 + optIdx)}
+                                    </span>
+                                    <span>${opt}</span>
+                                </button>
+                            `;
+            }).join("")}
+                    </div>
+                </div>
+            `).join("");
+
+            const answeredCount = Object.keys(userExamAnswers).length;
+            document.getElementById("answeredCounter").textContent = `${answeredCount} / ${EXAM_QUESTIONS.length}`;
+        }
+
+        function selectExamOption(qId, optIdx) {
+            userExamAnswers[qId] = optIdx;
+            renderExamQuestions();
+        }
+
+        function submitExamAnswers() {
+            const total = EXAM_QUESTIONS.length;
+            const answeredCount = Object.keys(userExamAnswers).length;
+
+            if (answeredCount < total) {
+                alert(`Masih ada ${total - answeredCount} soal yang belum dijawab. Silakan lengkapi semua 10 soal terlebih dahulu.`);
+                return;
+            }
+
+            let correctCount = 0;
+            const wrongItems = [];
+
+            EXAM_QUESTIONS.forEach((q, idx) => {
+                if (userExamAnswers[q.id] === q.correctIndex) {
+                    correctCount++;
+                } else {
+                    wrongItems.push({
+                        number: idx + 1,
+                        question: q.question,
+                        userAnswer: q.options[userExamAnswers[q.id]],
+                        explanation: q.explanation
+                    });
+                }
+            });
+
+            const scorePercent = Math.round((correctCount / total) * 100);
+            document.getElementById("heroBestScore").textContent = `${correctCount}/${total} (${scorePercent}%)`;
+
+            // JIKA BENAR SEMUA (10/10) -> TERBITKAN NOTIFIKASI & SERTIFIKAT
+            if (correctCount === total) {
+                document.getElementById("heroCertStatus").textContent = "Lulus • Sertifikat Terbit";
+                document.getElementById("navXpLabel").textContent = "500 XP • Lulus";
+
+                populateCertificateFields();
+
+                document.getElementById("examRetrySection").classList.add("hidden");
+                document.getElementById("examQuestionsSection").classList.add("hidden");
+                document.getElementById("certificateUnlockedSection").classList.remove("hidden");
+
+                document.getElementById("perfectModalDesc").innerHTML =
+                    `Selamat <strong>${participantData.name}</strong>! Seluruh <strong>10 jawaban ujianmu benar semua</strong>. Sertifikat kompetensi tertanggal <strong>${participantData.formattedDate}</strong> sudah siap diedit dan diterbitkan ke PDF.`;
+
+                const modal = document.getElementById("perfectScoreModal");
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+
+            // JIKA BELUM BENAR SEMUA (< 10/10)
+            document.getElementById("heroCertStatus").textContent = "Belum Benar Semua";
+            document.getElementById("retryScoreHeadline").textContent =
+                `Skor Kamu: ${correctCount} dari ${total} Benar (${scorePercent}%) — Belum Benar Semua`;
+
+            const reviewList = document.getElementById("wrongAnswersReviewList");
+            reviewList.innerHTML = wrongItems.map((w) => `
+                <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-1">
+                    <p class="text-xs font-extrabold text-rose-900">Soal #${w.number}: ${w.question}</p>
+                    <p class="text-[11px] text-rose-700">Jawabanmu: <strong>${w.userAnswer}</strong> (Masih keliru)</p>
+                    <p class="text-[11px] text-emeraldNav bg-white/90 p-2 rounded-lg border border-rose-100 mt-1">
+                        💡 <strong>Petunjuk Materi:</strong> ${w.explanation}
+                    </p>
+                </div>
+            `).join("");
+
+            const retrySection = document.getElementById("examRetrySection");
+            retrySection.classList.remove("hidden");
+            retrySection.scrollIntoView({ behavior: "smooth" });
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function retakeExam() {
+            userExamAnswers = {};
+            renderExamQuestions();
+            document.getElementById("examRetrySection").classList.add("hidden");
+            document.getElementById("examQuestionsSection").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function closePerfectModalAndViewCert() {
+            const modal = document.getElementById("perfectScoreModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.getElementById("certificateUnlockedSection").scrollIntoView({ behavior: "smooth" });
+        }
+
+        // =====================================================================
+        // 7. SINKRONISASI EDIT LANGSUNG DI SERTIFIKAT & PENERBITAN PDF
+        // =====================================================================
+        function formatCertNumberLabel(rawNum) {
+            const clean = (rawNum || "").trim();
+            if (!clean) return "Nomor: 800/1428/V.01/LA-LPG/XII/2026";
+            return /^nomor\s*:/i.test(clean) ? clean : `Nomor: ${clean}`;
+        }
+
+        function populateCertificateFields() {
+            document.getElementById("certOverlayName").textContent = participantData.name;
+            document.getElementById("certOverlayDate").textContent = participantData.formattedDate;
+            document.getElementById("certOverlayNumber").textContent = formatCertNumberLabel(participantData.certNumber);
+
+            document.getElementById("certQuickName").value = participantData.name;
+            document.getElementById("certQuickDate").value = participantData.formattedDate;
+            document.getElementById("certQuickNumber").value = participantData.certNumber;
+        }
+
+        function syncCertFromInputs() {
+            const nameVal = document.getElementById("certQuickName").value;
+            const dateVal = document.getElementById("certQuickDate").value;
+            const numVal = document.getElementById("certQuickNumber").value;
+
+            document.getElementById("certOverlayName").textContent = nameVal;
+            document.getElementById("certOverlayDate").textContent = dateVal;
+            document.getElementById("certOverlayNumber").textContent = formatCertNumberLabel(numVal);
+        }
+
+        function syncInputsFromCert() {
+            document.getElementById("certQuickName").value = document.getElementById("certOverlayName").textContent.trim();
+            document.getElementById("certQuickDate").value = document.getElementById("certOverlayDate").textContent.trim();
+            const rawOverlayNum = document.getElementById("certOverlayNumber").textContent.trim();
+            document.getElementById("certQuickNumber").value = rawOverlayNum.replace(/^nomor\s*:\s*/i, "");
+        }
+
+        function downloadCertificatePdf() {
+            const finalName = document.getElementById("certOverlayName").textContent.trim() || "Peserta Lampung Academy";
+            const finalDate = document.getElementById("certOverlayDate").textContent.trim() || "Bandar Lampung, 17 Desember 2026";
+            const finalNumLabel = formatCertNumberLabel(document.getElementById("certOverlayNumber").textContent.trim());
+
+            const bgImg = document.getElementById("certificateBgImg");
+
+            try {
+                if (!window.jspdf || !window.jspdf.jsPDF) {
+                    window.print();
+                    return;
+                }
+
+                const offCanvas = document.createElement("canvas");
+                offCanvas.width = 1600;
+                offCanvas.height = 1131;
+                const octx = offCanvas.getContext("2d");
+
+                octx.drawImage(bgImg, 0, 0, 1600, 1131);
+
+                // 1. Tutup teks "Nomor:" bawaan template dan gambar Nomor Sertifikat rata tengah
+                octx.fillStyle = "#FAF3E0";
+                octx.fillRect(540, 450, 520, 34);
+                octx.fillStyle = "#1A1A1A";
+                octx.font = "600 22px 'Plus Jakarta Sans', Arial, sans-serif";
+                octx.textAlign = "center";
+                octx.fillText(finalNumLabel, 800, 474);
+
+                // 2. Nama Lengkap Peserta (Besar & Tegas di atas garis emas)
+                octx.fillStyle = "#08332F";
+                octx.font = "700 56px Georgia, 'Times New Roman', serif";
+                octx.textAlign = "center";
+                octx.fillText(finalName.toUpperCase(), 800, 608, 1280);
+
+                // 3. Tanggal Ujian
+                octx.fillStyle = "#1A1A1A";
+                octx.font = "600 22px 'Plus Jakarta Sans', Arial, sans-serif";
+                octx.textAlign = "center";
+                octx.fillText(finalDate, 1162, 822, 520);
+
+                const imgData = offCanvas.toDataURL("image/jpeg", 0.96);
+
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({
+                    orientation: "landscape",
+                    unit: "mm",
+                    format: "a4"
+                });
+
+                pdf.addImage(imgData, "JPEG", 0, 0, 297, 210);
+                const safeSlug = finalName.replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "");
+                pdf.save(`Sertifikat-Lampung-Academy-${safeSlug || "Peserta"}.pdf`);
+            } catch (err) {
+                window.print();
+            }
+        }
+
+        // =====================================================================
+        // 8. MODAL INFOGRAFIS AKSARA
+        // =====================================================================
+        function openInfographicModal() {
+            const modal = document.getElementById("infographicModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeInfographicModal() {
+            const modal = document.getElementById("infographicModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // =====================================================================
+        // INISIALISASI HALAMAN
+        // =====================================================================
+        function renderPartnerMarquee() {
+            const track = document.getElementById("partnerMarqueeTrack");
+            if (!track) return;
+
+            const partners = [
+                { name: "HETIX", tag: "Ticketing & Event", logo: "images/hetix.jfif" },
+                { name: "Gabovira Batik", tag: "Wastra Autentik Lampung", logo: "images/batik_gabovira.jpg" },
+                { name: "Citra Oleh-Oleh", tag: "Roll Puff & Buah Tangan", logo: "images/citraoleholehkhaslampung.jpg" },
+                { name: "KONG-SIE", tag: "Bakmie & Bubur Halal", logo: "images/kongsielogo.jpg" },
+                { name: "CITITEX Lampung", tag: "Kaos Polos & Sablon Custom", logo: "images/cititexlogo.jpg" },
+                { name: "DIVI GENKS", tag: "Aksesoris Kalcer BDL", logo: "images/divigenkslogo.jpg" },
+                { name: "TAPS Lampung", tag: "TAPIS Fashion & Garment", logo: "images/tapislampunglogo.jpg" }
+            ];
+
+            const doubled = [...partners, ...partners];
+            track.innerHTML = doubled.map((p) => `
+                <div class="px-4 py-2.5 rounded-2xl bg-white/[0.04] border border-goldTitle/20 flex items-center gap-3 shrink-0">
+                    <img src="${p.logo}" alt="${p.name}"
+                        onerror="this.style.display='none'"
+                        class="w-9 h-9 rounded-full object-contain bg-white p-0.5 border border-goldTitle/40 shrink-0" />
+                    <div class="text-left">
+                        <p class="font-serif text-xs font-extrabold text-goldTitle whitespace-nowrap">${p.name}</p>
+                        <p class="text-[10px] text-creamSurface/65 whitespace-nowrap">${p.tag}</p>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const dateInput = document.getElementById("examDateInput");
+            if (dateInput && !dateInput.value) {
+                dateInput.value = new Date().toISOString().split("T")[0];
+            }
+
+            renderAksaraInduk();
+            renderAnakHurufTable();
+            renderVocabList();
+            drawWatermarkGuide();
+            redrawAllCanvas();
+            renderPartnerMarquee();
+
+            const mobBtn = document.getElementById("mobileMenuBtn");
+            const mobMenu = document.getElementById("mobileMenu");
+            if (mobBtn && mobMenu && !mobBtn.dataset.bound) {
+                mobBtn.dataset.bound = "1";
+                mobBtn.addEventListener("click", () => mobMenu.classList.toggle("hidden"));
+            }
+
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+
+    <script>
+        (function initLampungGalleryNavbar() {
+            const navContainer = document.getElementById("lgMainNav");
+            const activePill = document.getElementById("lgNavActivePill");
+            const desktopLinks = document.querySelectorAll("#lgMainNav .lg-nav-link");
+            const mobileLinks = document.querySelectorAll("#lgMobileNav .lg-m-link");
+
+            function getCurrentPageKey() {
+                const hash = window.location.hash.toLowerCase();
+                const pathParts = window.location.pathname.split("/");
+                const fileName = (pathParts[pathParts.length - 1] || "index.html").toLowerCase();
+
+                if (fileName === "index.html" && hash === "#history") {
+                    return "#history";
+                }
+                return fileName === "" ? "index.html" : fileName;
+            }
+
+            function movePillTo(targetEl, instant = false) {
+                if (!navContainer || !activePill || !targetEl) return;
+                if (instant) activePill.style.transition = "none";
+
+                const navRect = navContainer.getBoundingClientRect();
+                const linkRect = targetEl.getBoundingClientRect();
+                const offsetLeft = linkRect.left - navRect.left;
+
+                activePill.style.width = `${linkRect.width}px`;
+                activePill.style.transform = `translateX(${offsetLeft}px)`;
+                activePill.style.opacity = "1";
+
+                if (instant) {
+                    activePill.offsetHeight;
+                    activePill.style.transition = "";
+                }
+            }
+
+            function applyActiveNav(instant = false) {
+                const currentKey = getCurrentPageKey();
+                let activeDesktopLink = null;
+
+                desktopLinks.forEach((link) => {
+                    const keys = (link.getAttribute("data-nav-key") || "").split(",");
+                    const isMatch = keys.includes(currentKey);
+                    link.classList.toggle("is-active", isMatch);
+                    if (isMatch) activeDesktopLink = link;
+                });
+
+                mobileLinks.forEach((mlink) => {
+                    const keys = (mlink.getAttribute("data-nav-key") || "").split(",");
+                    const isMatch = keys.includes(currentKey);
+                    if (isMatch) {
+                        mlink.classList.add("bg-goldTitle", "text-emeraldDeep", "font-extrabold", "shadow");
+                        mlink.classList.remove("text-creamSurface/85");
+                        mlink.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+                    } else {
+                        mlink.classList.remove("bg-goldTitle", "text-emeraldDeep", "font-extrabold", "shadow");
+                        mlink.classList.add("text-creamSurface/85");
+                    }
+                });
+
+                if (activeDesktopLink) {
+                    movePillTo(activeDesktopLink, instant);
+                } else if (activePill) {
+                    activePill.style.opacity = "0";
+                }
+
+                desktopLinks.forEach((link) => {
+                    link.onmouseenter = () => movePillTo(link, false);
+                });
+                if (navContainer) {
+                    navContainer.onmouseleave = () => {
+                        if (activeDesktopLink) movePillTo(activeDesktopLink, false);
+                    };
+                }
+            }
+
+            window.addEventListener("DOMContentLoaded", () => applyActiveNav(true));
+            window.addEventListener("load", () => applyActiveNav(true));
+            window.addEventListener("resize", () => applyActiveNav(true));
+            window.addEventListener("hashchange", () => applyActiveNav(false));
+        })();
+    </script>
+</body>
+
+</html>

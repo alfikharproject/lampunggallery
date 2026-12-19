@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel — Lampung Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldNav: '#08332F',
+                        emeraldDeep: '#041D1A',
+                        goldBtn: '#E9C985',
+                        goldBtnHover: '#DFBA6B',
+                        goldTitle: '#F2D28B',
+                        creamSurface: '#F8F1E3',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+
+<body class="bg-creamSurface text-emeraldNav font-sans min-h-screen">
+
+    <!-- ==================== HALAMAN LOGIN ADMIN ==================== -->
+    <div id="loginScreen" class="min-h-screen bg-emeraldNav flex items-center justify-center p-4">
+        <div class="w-full max-w-md rounded-3xl bg-[#052320] border border-goldTitle/35 p-8 shadow-2xl text-[#FAF3E0]">
+            <div class="text-center mb-6">
+                <img src="images/logosiger.png" alt="Logo Siger" class="h-14 mx-auto mb-3 object-contain" />
+                <h1 class="font-serif text-2xl font-bold text-goldTitle">Admin Lampung Gallery</h1>
+                <p class="text-xs text-[#CFC4AE] mt-1">Masuk untuk mengelola Produk UMKM, Event & Tourism</p>
+            </div>
+
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-goldTitle mb-1">Email Admin</label>
+                    <input id="loginEmail" type="email" required placeholder="admin@lampunggallery.id"
+                        class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-goldTitle/30 text-sm text-white focus:outline-none focus:border-goldBtn" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-goldTitle mb-1">Password</label>
+                    <input id="loginPassword" type="password" required placeholder="••••••••"
+                        class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-goldTitle/30 text-sm text-white focus:outline-none focus:border-goldBtn" />
+                </div>
+                <p id="loginError" class="hidden text-xs text-red-400 font-semibold"></p>
+                <button type="submit"
+                    class="w-full py-3 rounded-xl bg-goldBtn hover:bg-goldBtnHover text-emeraldNav font-extrabold text-sm shadow-lg transition">
+                    Masuk ke Dashboard
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== DASHBOARD CMS ADMIN ==================== -->
+    <div id="dashboardScreen" class="hidden">
+        <header class="sticky top-0 z-40 bg-emeraldNav text-[#FAF3E0] border-b border-goldTitle/25 shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <img src="images/logosiger.png" alt="Logo" class="h-10 w-auto object-contain" />
+                    <div class="flex items-center gap-2.5">
+                        <span class="font-serif text-lg font-bold text-goldTitle">Lampung Gallery</span>
+                        <span
+                            class="px-2.5 py-0.5 rounded-md bg-white/10 border border-goldTitle/30 text-[10px] font-extrabold tracking-wider text-goldTitle">
+                            ADMIN CMS
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="index.html" target="_blank"
+                        class="text-xs font-bold text-[#FAF3E0] hover:text-goldTitle transition inline-flex items-center gap-1">
+                        Lihat Website ↗
+                    </a>
+                    <button id="logoutBtn" type="button"
+                        class="px-4 py-1.5 rounded-full bg-red-500/20 hover:bg-red-600 border border-red-400/40 text-red-200 hover:text-white text-xs font-bold transition">
+                        Keluar
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+            <!-- Navigasi 3 Tab Modul -->
+            <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" data-tab="products"
+                    class="admin-tab px-5 py-2.5 rounded-full bg-emeraldNav text-goldTitle text-xs sm:text-sm font-extrabold shadow transition">
+                    Kelola Product UMKM
+                </button>
+                <button type="button" data-tab="events"
+                    class="admin-tab px-5 py-2.5 rounded-full bg-white text-emeraldNav border border-[#D8C5A0] hover:border-emeraldNav text-xs sm:text-sm font-bold transition">
+                    Kelola Event & Festival
+                </button>
+                <button type="button" data-tab="tourism"
+                    class="admin-tab px-5 py-2.5 rounded-full bg-white text-emeraldNav border border-[#D8C5A0] hover:border-emeraldNav text-xs sm:text-sm font-bold transition">
+                    Kelola Tourism (Wisata)
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- KOLOM KIRI: FORM INPUT -->
+                <section class="lg:col-span-5 rounded-3xl bg-white border border-[#DFCFAE] p-6 shadow-sm">
+                    <h2 id="formHeading" class="font-serif text-xl font-bold text-emeraldNav mb-4">
+                        Tambah Product UMKM
+                    </h2>
+
+                    <form id="crudForm" class="space-y-3.5">
+                        <div>
+                            <label id="labelTitle" class="block text-xs font-bold text-emeraldNav mb-1">Nama Brand /
+                                Toko</label>
+                            <input id="fieldTitle" type="text" required
+                                placeholder="Masukkan nama brand / event / wisata"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8C5A0] text-sm focus:outline-none focus:border-emeraldNav" />
+                        </div>
+
+                        <!-- Khusus Tab Event: Skala Event -->
+                        <div id="eventScaleBox" class="hidden">
+                            <label class="block text-xs font-bold text-emeraldNav mb-1">Skala Event</label>
+                            <select id="fieldEventScale"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav">
+                                <option value="Event Besar">Event Besar (Konser / Festival Utama)</option>
+                                <option value="Event Kecil">Event Kecil (Seminar / Bazar / Pengumuman)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label id="labelCategory"
+                                class="block text-xs font-bold text-emeraldNav mb-1">Kategori</label>
+                            <input id="fieldCategory" type="text" required
+                                placeholder="Fashion & Wastra / Kriya & Souvenir / Kuliner & Oleh-Oleh"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8C5A0] text-sm focus:outline-none focus:border-emeraldNav" />
+                        </div>
+
+                        <!-- Khusus Tab Event: Tanggal Mulai, Tanggal Selesai & Jam -->
+                        <div id="eventDateBox" class="hidden space-y-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-emeraldNav mb-1">Tanggal Mulai (Day
+                                        1)</label>
+                                    <input id="fieldDate" type="date"
+                                        class="w-full px-3.5 py-2 rounded-xl border border-[#D8C5A0] text-sm focus:outline-none focus:border-emeraldNav" />
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-emeraldNav mb-1">Tanggal Selesai
+                                        (Opsional)</label>
+                                    <input id="fieldEndDate" type="date"
+                                        class="w-full px-3.5 py-2 rounded-xl border border-[#D8C5A0] text-sm focus:outline-none focus:border-emeraldNav" />
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-emeraldNav mb-1">Jam Pelaksanaan</label>
+                                <input id="evTimeLabel" type="text" value="19.00 – 22.00 WIB"
+                                    placeholder="19.00 – 22.00 WIB"
+                                    class="w-full px-3.5 py-2 rounded-xl border border-[#D8C5A0] text-sm focus:outline-none focus:border-emeraldNav" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label id="labelLocation" class="block text-xs font-bold text-emeraldNav mb-1">Kota /
+                                Wilayah Asal</label>
+                            <input id="fieldLocation" type="text" required placeholder="Kemiling, Bandar Lampung"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8C5A0] text-sm focus:outline-none focus:border-emeraldNav" />
+                        </div>
+
+                        <!-- Khusus Tab Event: Link Google Maps Venue -->
+                        <div id="eventMapBox" class="hidden">
+                            <label class="block text-xs font-bold text-emeraldNav mb-1">Link Google Maps Venue
+                                (Opsional)</label>
+                            <input id="evMapUrl" type="url"
+                                placeholder="https://maps.app.goo.gl/... atau https://www.google.com/maps/..."
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8C5A0] text-sm focus:outline-none focus:border-emeraldNav" />
+                        </div>
+
+                        <div id="basePriceBox">
+                            <label id="labelPrice" class="block text-xs font-bold text-emeraldNav mb-1">Estimasi Harga
+                                Mulai (Rp — opsional, isi 0 jika fleksibel)</label>
+                            <input id="fieldPrice" type="number" min="0" value="0"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8C5A0] text-sm focus:outline-none focus:border-emeraldNav" />
+                        </div>
+
+                        <!-- ==================== KOLOM LENGKAP KHUSUS PRODUCT UMKM ==================== -->
+                        <div id="productExtraFields"
+                            class="space-y-3.5 p-4 rounded-2xl bg-[#FAF4E8] border border-[#E5D6B8]">
+                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-emeraldNav">
+                                Profil Toko, Sorotan Produk & Tautan Resmi
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-emeraldNav mb-1">Tagline / Sub-judul
+                                        Brand</label>
+                                    <input id="prodSubtitle" type="text"
+                                        placeholder="Batik Lampung Autentik | SINCE 2000"
+                                        class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-emeraldNav mb-1">Badge Kartu</label>
+                                    <input id="prodBadge" type="text" placeholder="WASTRA AUTENTIK • SINCE 2000"
+                                        class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-emeraldNav mb-1">Jam Layanan</label>
+                                    <input id="prodHours" type="text" value="08.00 – 20.00 WIB"
+                                        placeholder="08.00 – 20.00 WIB"
+                                        class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-emeraldNav mb-1">Path / URL Logo
+                                        Toko</label>
+                                    <input id="prodLogoUrl" type="text" placeholder="images/batik_gabovira.jpg"
+                                        class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-emeraldNav mb-1">Alamat Lengkap Toko /
+                                    Galeri</label>
+                                <input id="prodAddress" type="text"
+                                    placeholder="Jalan Cik Ditiro A1 Nomor 1-2, Kemiling, Bandar Lampung"
+                                    class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-emeraldNav mb-1">Link Google Maps
+                                    Toko</label>
+                                <input id="prodMapUrl" type="url" placeholder="https://maps.app.goo.gl/..."
+                                    class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-emeraldNav mb-1">Galeri Foto Tambahan
+                                    (pisahkan dengan koma)</label>
+                                <input id="prodGalleryRaw" type="text"
+                                    placeholder="images/gabovira2.jpg, images/gabovira3.jpg, images/gabovira4.jpg"
+                                    class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-xs focus:outline-none focus:border-emeraldNav" />
+                            </div>
+
+                            <!-- BUILDER SOROTAN PRODUK UNGGULAN -->
+                            <div class="space-y-2.5 pt-2 border-t border-[#E5D6B8]">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div>
+                                        <label class="block text-xs font-bold text-emeraldNav">Sorotan Produk Unggulan
+                                            Toko</label>
+                                        <p class="text-[10px] text-emeraldNav/65">Tampil sebagai tombol tab interaktif
+                                            di modal profil toko.</p>
+                                    </div>
+                                    <button type="button" onclick="addProductHighlightRow()"
+                                        class="px-3 py-1.5 rounded-full bg-emeraldNav hover:bg-[#0B4640] text-goldTitle text-[11px] font-extrabold shadow inline-flex items-center gap-1 transition shrink-0">
+                                        + Tambah Produk
+                                    </button>
+                                </div>
+                                <div id="productHighlightsContainer" class="space-y-2.5"></div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-emeraldNav mb-1">Catatan Katalog
+                                    (Opsional)</label>
+                                <input id="prodCatalogNote" type="text"
+                                    placeholder="Menampilkan sebagian contoh koleksi unggulan. Tersedia pemesanan seragam..."
+                                    class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-xs focus:outline-none focus:border-emeraldNav" />
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-emeraldNav mb-1">Tips Pemesanan (Kotak
+                                    Kuning)</label>
+                                <input id="prodOrderingTips" type="text"
+                                    placeholder="Tips Pemesanan: Chat admin terlebih dahulu untuk cek motif & stok terkini."
+                                    class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-xs focus:outline-none focus:border-emeraldNav" />
+                            </div>
+
+                            <!-- TAUTAN KONTAK & MARKETPLACE -->
+                            <div class="space-y-2.5 pt-2 border-t border-[#E5D6B8]">
+                                <p class="text-[11px] font-extrabold uppercase tracking-wider text-emeraldNav">
+                                    Kontak & Marketplace Resmi
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-emeraldNav mb-1">WhatsApp
+                                            Admin</label>
+                                        <input id="prodWhatsapp" type="text" placeholder="0857-6814-7912"
+                                            class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-xs focus:outline-none focus:border-emeraldNav" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-emeraldNav mb-1">Username
+                                            Instagram</label>
+                                        <input id="prodInstagram" type="text" placeholder="batik_gabovira"
+                                            class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-xs focus:outline-none focus:border-emeraldNav" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-emeraldNav mb-1">Link
+                                            Shopee</label>
+                                        <input id="prodShopee" type="url" placeholder="https://shopee.co.id/..."
+                                            class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-xs focus:outline-none focus:border-emeraldNav" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-emeraldNav mb-1">Link
+                                            Tokopedia</label>
+                                        <input id="prodTokopedia" type="url" placeholder="https://www.tokopedia.com/..."
+                                            class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-xs focus:outline-none focus:border-emeraldNav" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-emeraldNav mb-1">Link
+                                            TikTok</label>
+                                        <input id="prodTiktok" type="url" placeholder="https://www.tiktok.com/@..."
+                                            class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-xs focus:outline-none focus:border-emeraldNav" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-emeraldNav mb-1">Link Website
+                                            Resmi</label>
+                                        <input id="prodWebsite" type="url" placeholder="https://gabovira.id"
+                                            class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-xs focus:outline-none focus:border-emeraldNav" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ==================== KOLOM LENGKAP KHUSUS EVENT ==================== -->
+                        <div id="eventExtraFields"
+                            class="hidden space-y-3.5 p-4 rounded-2xl bg-[#FAF4E8] border border-[#E5D6B8]">
+                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-emeraldNav">
+                                Detail Penyelenggara, Aset & Kategori Tiket
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-emeraldNav mb-1">Penyelenggara /
+                                        EO</label>
+                                    <input id="evOrganizer" type="text"
+                                        placeholder="Sound Of Downtown x Lampung Gallery"
+                                        class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-emeraldNav mb-1">Instagram Artis /
+                                        Panitia</label>
+                                    <input id="evSocialHandle" type="text" placeholder="juicyluicyband"
+                                        class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                                </div>
+                            </div>
+
+                            <!-- KHUSUS EVENT BESAR -->
+                            <div id="bigEventOnlyFields" class="space-y-3.5 pt-2 border-t border-[#E5D6B8]">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-emeraldNav mb-1">Path Banner
+                                            Slider</label>
+                                        <input id="evBannerUrl" type="text" placeholder="images/bannerjuicyluicy.jpg"
+                                            class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-emeraldNav mb-1">Path Denah
+                                            Stage</label>
+                                        <input id="evStageUrl" type="text" placeholder="images/stagejuicyluicy.jpeg"
+                                            class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-emeraldNav mb-1">Judul Preview
+                                            Lagu</label>
+                                        <input id="evAudioTitle" type="text" placeholder="Juicy Luicy — Lantas"
+                                            class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-emeraldNav mb-1">Path File Audio
+                                            (.mp3)</label>
+                                        <input id="evAudioUrl" type="text" placeholder="audio/juicy-luicy.mp3"
+                                            class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2.5 pt-2 border-t border-[#E5D6B8]">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <div>
+                                            <label class="block text-xs font-bold text-emeraldNav">
+                                                Kategori Tiket & Zona Seat
+                                            </label>
+                                            <p class="text-[10px] text-emeraldNav/65">
+                                                Atur nama seat, warna zona, harga, kuota, dan keterangan per kategori.
+                                            </p>
+                                        </div>
+                                        <button type="button" onclick="addSeatTierRow()"
+                                            class="px-3 py-1.5 rounded-full bg-emeraldNav hover:bg-[#0B4640] text-goldTitle text-[11px] font-extrabold shadow inline-flex items-center gap-1 transition shrink-0">
+                                            + Tambah Seat
+                                        </button>
+                                    </div>
+
+                                    <div id="seatTiersContainer" class="space-y-2.5"></div>
+                                </div>
+                            </div>
+
+                            <!-- KHUSUS EVENT KECIL -->
+                            <div id="smallEventOnlyFields" class="hidden space-y-3 pt-2 border-t border-[#E5D6B8]">
+                                <div>
+                                    <label class="block text-xs font-bold text-emeraldNav mb-1">Pengisi Acara / Pemateri
+                                        (pisahkan koma)</label>
+                                    <input id="evSpeakers" type="text" placeholder="Seni Musik, Seni Tari, Seni Teater"
+                                        class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-emeraldNav mb-1">Narahubung
+                                            Panitia</label>
+                                        <input id="evContactPerson" type="text" placeholder="Andi (0812-3456-7890)"
+                                            class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-emeraldNav mb-1">No. WhatsApp Panitia
+                                            (628xx)</label>
+                                        <input id="evWhatsapp" type="text" placeholder="6281234567890"
+                                            class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ==================== KOLOM LENGKAP KHUSUS TOURISM (PANTAI) ==================== -->
+                        <div id="tourismExtraFields"
+                            class="hidden space-y-3.5 p-4 rounded-2xl bg-[#FAF4E8] border border-[#E5D6B8]">
+                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-emeraldNav">
+                                Detail Tarif Parkir, Akses & Fasilitas Pantai
+                            </p>
+
+                            <div>
+                                <label class="block text-xs font-bold text-emeraldNav mb-1">Alamat Lengkap (Desa &
+                                    Kecamatan)</label>
+                                <input id="tourLocationDetail" type="text"
+                                    placeholder="Contoh: Way Urang, Kec. Kalianda, Kab. Lampung Selatan"
+                                    class="w-full px-3.5 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-emeraldNav mb-1">Badge Kartu</label>
+                                    <input id="tourBadge" type="text" value="Favorit Wisata"
+                                        placeholder="Favorit Kalianda / Hidden Gem"
+                                        class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-emeraldNav mb-1">Koordinat Google
+                                        Maps</label>
+                                    <input id="tourCoords" type="text" placeholder="-5.722807, 105.58097"
+                                        class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-emeraldNav mb-1">Rating Google
+                                        Maps</label>
+                                    <input id="tourRating" type="number" step="0.1" min="1" max="5" value="4.5"
+                                        placeholder="4.6"
+                                        class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-emeraldNav mb-1">Jumlah Ulasan</label>
+                                    <input id="tourReviewCount" type="text" value="Baru"
+                                        placeholder="Contoh: 1.250 atau Baru"
+                                        class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2.5">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-emeraldNav mb-1">Motor R2
+                                        (Rp)</label>
+                                    <input id="tourParkingMotor" type="number" min="0" value="5000"
+                                        class="w-full px-2.5 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-emeraldNav mb-1">Mobil R4
+                                        (Rp)</label>
+                                    <input id="tourParkingCar" type="number" min="0" value="10000"
+                                        class="w-full px-2.5 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-emeraldNav mb-1">Gazebo (Rp)</label>
+                                    <input id="tourGazeboPrice" type="number" min="0" value="25000"
+                                        class="w-full px-2.5 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav" />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-emeraldNav mb-1">Kondisi Akses Jalan</label>
+                                <select id="tourRoadCondition"
+                                    class="w-full px-3 py-2 rounded-xl border border-[#D8C5A0] bg-white text-sm focus:outline-none focus:border-emeraldNav">
+                                    <option value="Aspal Mulus">Aspal Mulus</option>
+                                    <option value="Campuran Rabat Beton">Campuran Rabat Beton</option>
+                                    <option value="Aspal Bergelombang">Aspal Bergelombang</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-emeraldNav mb-1.5">Kendaraan yang Bisa
+                                    Masuk</label>
+                                <div class="flex flex-wrap gap-3 text-xs font-semibold text-emeraldNav">
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" value="Motor" checked
+                                            class="tour-vehicle-cb accent-emeraldNav" />
+                                        Motor
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" value="Mobil" checked
+                                            class="tour-vehicle-cb accent-emeraldNav" />
+                                        Mobil
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" value="Bus Pariwisata"
+                                            class="tour-vehicle-cb accent-emeraldNav" />
+                                        Bus Pariwisata
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-emeraldNav mb-1.5">Fasilitas Lokasi (Centang
+                                    yang Tersedia)</label>
+                                <div class="grid grid-cols-2 gap-2 text-xs font-medium text-emeraldNav">
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" data-fac="Toilet Umum" checked
+                                            class="tour-fac-cb accent-emeraldNav" />
+                                        Toilet Umum
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" data-fac="Air Bilas / Air Tawar" checked
+                                            class="tour-fac-cb accent-emeraldNav" />
+                                        Air Bilas / Tawar
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" data-fac="Area Parkir" checked
+                                            class="tour-fac-cb accent-emeraldNav" />
+                                        Area Parkir
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" data-fac="Warung Makan / Kuliner" checked
+                                            class="tour-fac-cb accent-emeraldNav" />
+                                        Warung Kuliner
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" data-fac="Mushola"
+                                            class="tour-fac-cb accent-emeraldNav" />
+                                        Mushola
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" data-fac="Lifeguard Tetap"
+                                            class="tour-fac-cb accent-emeraldNav" />
+                                        Lifeguard Tetap
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label id="labelImage" class="block text-xs font-bold text-emeraldNav mb-1">Path / URL Foto
+                                Utama Brand</label>
+                            <input id="fieldImage" type="text" placeholder="images/gabovira1.jpg"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8C5A0] text-sm focus:outline-none focus:border-emeraldNav" />
+                        </div>
+
+                        <div>
+                            <label id="labelDesc" class="block text-xs font-bold text-emeraldNav mb-1">Tentang Toko /
+                                Deskripsi Singkat</label>
+                            <textarea id="fieldDesc" rows="3" placeholder="Keterangan singkat..."
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8C5A0] text-sm focus:outline-none focus:border-emeraldNav"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full py-3 rounded-xl bg-emeraldNav hover:bg-[#0B4640] text-goldTitle font-extrabold text-xs tracking-wider uppercase shadow transition">
+                            + SIMPAN KE DATABASE
+                        </button>
+                    </form>
+                </section>
+
+                <!-- KOLOM KANAN: TABEL DAFTAR DATA -->
+                <section class="lg:col-span-7 rounded-3xl bg-white border border-[#DFCFAE] p-6 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <h2 id="tableHeading" class="font-serif text-xl font-bold text-emeraldNav">
+                            Daftar Product UMKM
+                        </h2>
+
+                        <div class="flex items-center gap-2">
+                            <select id="eventScaleFilter"
+                                class="hidden px-3 py-1 rounded-full border border-[#D8C5A0] text-xs font-bold text-emeraldNav bg-[#FAF4E8]">
+                                <option value="all">Semua Skala Event</option>
+                                <option value="Event Besar">Event Besar</option>
+                                <option value="Event Kecil">Event Kecil</option>
+                            </select>
+                            <span id="dataCountBadge"
+                                class="px-3 py-1 rounded-full bg-[#F5EBDC] text-emeraldNav text-xs font-extrabold">
+                                0 Data
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr
+                                    class="border-b border-[#E6D8BC] text-[11px] font-extrabold uppercase text-emeraldNav/70">
+                                    <th class="py-2.5 px-2">Nama / Judul</th>
+                                    <th class="py-2.5 px-2">Kategori</th>
+                                    <th class="py-2.5 px-2">Lokasi</th>
+                                    <th class="py-2.5 px-2">Harga</th>
+                                    <th class="py-2.5 px-2 text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody" class="divide-y divide-[#F0E6D2] text-xs sm:text-sm"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/supabase-client.js"></script>
+    <script>
+        let activeTab = 'products';
+        let cachedRows = [];
+        const DEFAULT_SEAT_COLORS = ['#EAB308', '#EF4444', '#F97316', '#38BDF8', '#10B981', '#8B5CF6'];
+
+        const TAB_META = {
+            products: {
+                form: 'Tambah Product UMKM',
+                table: 'Daftar Product UMKM',
+                titleLabel: 'Nama Brand / Toko',
+                locLabel: 'Kota / Wilayah Asal (misal: Kemiling, Bandar Lampung)',
+                priceLabel: 'Estimasi Harga Mulai (Rp — opsional, isi 0 jika fleksibel)',
+                imgLabel: 'Path / URL Foto Utama Brand',
+                descLabel: 'Tentang Toko / Profil Singkat'
+            },
+            events: {
+                form: 'Tambah Event & Festival',
+                table: 'Daftar Event & Festival',
+                titleLabel: 'Nama / Judul Event',
+                locLabel: 'Venue / Lokasi Acara',
+                priceLabel: 'Harga Tiket (Rp — isi 0 jika Gratis)',
+                imgLabel: 'Path / URL Poster Event',
+                descLabel: 'Informasi Acara / Deskripsi Singkat'
+            },
+            tourism: {
+                form: 'Tambah Tourism (Wisata)',
+                table: 'Daftar Tourism (Wisata)',
+                titleLabel: 'Nama Destinasi Wisata',
+                locLabel: 'Kabupaten (Lampung Selatan / Pesawaran / Tanggamus / Pesisir Barat)',
+                priceLabel: 'Tiket Masuk / Orang (Rp)',
+                imgLabel: 'Path / URL Foto Pantai',
+                descLabel: 'Deskripsi Singkat Destinasi'
+            }
+        };
+
+        // ==================== REPEATER SOROTAN PRODUK UNGGULAN ====================
+        function addProductHighlightRow(preset = {}) {
+            const container = document.getElementById('productHighlightsContainer');
+            const rowEl = document.createElement('div');
+            rowEl.className = 'prod-highlight-row p-3 rounded-xl bg-white border border-[#D8C5A0] space-y-2 shadow-2xs';
+            rowEl.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <input type="text" value="${preset.name || ''}" placeholder="Nama Produk Unggulan (misal: Busana Couple Batik Lampung)"
+                        class="hl-name w-full px-2.5 py-1.5 rounded-lg border border-[#D8C5A0] text-xs font-bold text-emeraldNav focus:outline-none focus:border-emeraldNav" />
+                    <button type="button" onclick="removeProductHighlightRow(this)"
+                        class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-[11px] font-bold transition shrink-0">
+                        Hapus
+                    </button>
+                </div>
+                <input type="text" value="${preset.imageUrl || ''}" placeholder="Path Foto Produk ini (opsional, misal: images/gabovira2.jpg)"
+                    class="hl-img w-full px-2.5 py-1.5 rounded-lg border border-[#D8C5A0] text-[11px] focus:outline-none focus:border-emeraldNav" />
+                <input type="text" value="${preset.summary || ''}" placeholder="Deskripsi singkat varian (misal: Inspirasi jahit kemeja pria & blouse wanita motif Siger)"
+                    class="hl-summary w-full px-2.5 py-1.5 rounded-lg border border-[#D8C5A0] text-[11px] text-emeraldNav/85 focus:outline-none focus:border-emeraldNav" />
+            `;
+            container.appendChild(rowEl);
+        }
+
+        function removeProductHighlightRow(btn) {
+            const container = document.getElementById('productHighlightsContainer');
+            if (container.children.length <= 1) {
+                btn.closest('.prod-highlight-row').querySelectorAll('input').forEach((i) => (i.value = ''));
+                return;
+            }
+            btn.closest('.prod-highlight-row').remove();
+        }
+
+        function resetProductHighlightRows() {
+            const container = document.getElementById('productHighlightsContainer');
+            container.innerHTML = '';
+            addProductHighlightRow();
+        }
+
+        function collectProductHighlightsFromForm() {
+            const rows = Array.from(document.querySelectorAll('#productHighlightsContainer .prod-highlight-row'));
+            const list = [];
+            rows.forEach((row, idx) => {
+                const name = row.querySelector('.hl-name').value.trim();
+                const imageUrl = row.querySelector('.hl-img').value.trim();
+                const summary = row.querySelector('.hl-summary').value.trim();
+                if (!name) return;
+                list.push({
+                    id: `hl-${idx + 1}`,
+                    name: name,
+                    imageUrl: imageUrl,
+                    summary: summary || `Produk unggulan ${name}.`
+                });
+            });
+            return list;
+        }
+
+        // ==================== REPEATER SEAT / KATEGORI TIKET DINAMIS ====================
+        function addSeatTierRow(preset = {}) {
+            const container = document.getElementById('seatTiersContainer');
+            const idx = container.children.length;
+            const defaultColor = preset.color || DEFAULT_SEAT_COLORS[idx % DEFAULT_SEAT_COLORS.length];
+            const defaultName = preset.name || (idx === 0 ? 'VIP (SEATED)' : '');
+            const defaultPrice = preset.price ?? '';
+            const defaultQuota = preset.quota ?? 250;
+            const defaultDesc = preset.desc || (idx === 0 ? 'Area duduk terbaik dekat panggung utama + jalur masuk Fast-Track.' : '');
+
+            const rowEl = document.createElement('div');
+            rowEl.className = 'seat-tier-row p-3 rounded-xl bg-white border border-[#D8C5A0] space-y-2 shadow-2xs';
+            rowEl.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 flex-1 min-w-0">
+                        <input type="color" value="${defaultColor}" title="Warna Zona Stage"
+                            class="seat-color w-7 h-7 rounded-lg border border-[#D8C5A0] cursor-pointer shrink-0 p-0.5 bg-white" />
+                        <input type="text" value="${defaultName}" placeholder="Nama Seat (misal: VIP SEATED / FESTIVAL A1)"
+                            class="seat-name w-full px-2.5 py-1.5 rounded-lg border border-[#D8C5A0] text-xs font-bold text-emeraldNav focus:outline-none focus:border-emeraldNav" />
+                    </div>
+                    <button type="button" onclick="removeSeatTierRow(this)" title="Hapus Kategori Seat"
+                        class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-[11px] font-bold transition shrink-0">
+                        Hapus
+                    </button>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[10px] font-bold text-emeraldNav/70 mb-0.5">Harga Tiket (Rp)</label>
+                        <input type="number" min="0" value="${defaultPrice}" placeholder="500000"
+                            class="seat-price w-full px-2.5 py-1.5 rounded-lg border border-[#D8C5A0] text-xs font-semibold focus:outline-none focus:border-emeraldNav" />
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-emeraldNav/70 mb-0.5">Kuota Tiket</label>
+                        <input type="number" min="1" value="${defaultQuota}" placeholder="250"
+                            class="seat-quota w-full px-2.5 py-1.5 rounded-lg border border-[#D8C5A0] text-xs font-semibold focus:outline-none focus:border-emeraldNav" />
+                    </div>
+                </div>
+                <div>
+                    <input type="text" value="${defaultDesc}" placeholder="Keterangan zona (misal: Area berdiri paling depan dekat panggung utama)"
+                        class="seat-desc w-full px-2.5 py-1.5 rounded-lg border border-[#D8C5A0] text-[11px] text-emeraldNav/85 focus:outline-none focus:border-emeraldNav" />
+                </div>
+            `;
+            container.appendChild(rowEl);
+        }
+
+        function removeSeatTierRow(btn) {
+            const container = document.getElementById('seatTiersContainer');
+            if (container.children.length <= 1) {
+                alert('Minimal harus ada 1 kategori seat untuk Event Besar.');
+                return;
+            }
+            btn.closest('.seat-tier-row').remove();
+        }
+
+        function resetSeatTierRows() {
+            const container = document.getElementById('seatTiersContainer');
+            container.innerHTML = '';
+            addSeatTierRow({
+                color: '#EAB308',
+                name: 'VIP (SEATED)',
+                price: '',
+                quota: 200,
+                desc: 'Area duduk paling depan dekat panggung utama + jalur masuk Fast-Track.'
+            });
+        }
+
+        function collectSeatTiersFromForm() {
+            const rows = Array.from(document.querySelectorAll('#seatTiersContainer .seat-tier-row'));
+            const tiers = [];
+            rows.forEach((row, idx) => {
+                const name = row.querySelector('.seat-name').value.trim();
+                const priceRaw = row.querySelector('.seat-price').value;
+                const quotaRaw = row.querySelector('.seat-quota').value;
+                const color = row.querySelector('.seat-color').value || DEFAULT_SEAT_COLORS[idx % DEFAULT_SEAT_COLORS.length];
+                const desc = row.querySelector('.seat-desc').value.trim();
+
+                if (!name) return;
+                const price = Number(priceRaw || 0);
+                const quota = Math.max(1, Number(quotaRaw || 200));
+                const isVip = name.toLowerCase().includes('vip') || idx === 0;
+
+                tiers.push({
+                    id: `tier-${idx + 1}`,
+                    zoneKey: isVip ? 'vip' : 'reguler',
+                    color: color,
+                    name: name,
+                    price: price,
+                    quota: quota,
+                    desc: desc || `Akses resmi kategori ${name}.`
+                });
+            });
+            return tiers;
+        }
+
+        // ==================== AUTH & NAVIGASI TAB ====================
+        async function checkSession() {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (session) {
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('dashboardScreen').classList.remove('hidden');
+                switchTab('products');
+            } else {
+                document.getElementById('loginScreen').classList.remove('hidden');
+                document.getElementById('dashboardScreen').classList.add('hidden');
+            }
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const errEl = document.getElementById('loginError');
+            errEl.classList.add('hidden');
+
+            const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+            if (error) {
+                errEl.textContent = 'Login gagal: ' + error.message;
+                errEl.classList.remove('hidden');
+            } else {
+                checkSession();
+            }
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            await supabaseClient.auth.signOut();
+            checkSession();
+        });
+
+        function toggleEventScaleFields() {
+            const isSmall = document.getElementById('fieldEventScale').value === 'Event Kecil';
+            document.getElementById('bigEventOnlyFields').classList.toggle('hidden', isSmall);
+            document.getElementById('smallEventOnlyFields').classList.toggle('hidden', !isSmall);
+            document.getElementById('basePriceBox').classList.toggle('hidden', activeTab === 'events' && !isSmall);
+        }
+
+        document.getElementById('fieldEventScale').addEventListener('change', toggleEventScaleFields);
+
+        function switchTab(tab) {
+            activeTab = tab;
+            document.querySelectorAll('.admin-tab').forEach((btn) => {
+                const active = btn.dataset.tab === tab;
+                btn.className = active
+                    ? 'admin-tab px-5 py-2.5 rounded-full bg-emeraldNav text-goldTitle text-xs sm:text-sm font-extrabold shadow transition'
+                    : 'admin-tab px-5 py-2.5 rounded-full bg-white text-emeraldNav border border-[#D8C5A0] hover:border-emeraldNav text-xs sm:text-sm font-bold transition';
+            });
+
+            document.getElementById('formHeading').textContent = TAB_META[tab].form;
+            document.getElementById('tableHeading').textContent = TAB_META[tab].table;
+            document.getElementById('labelTitle').textContent = TAB_META[tab].titleLabel;
+            document.getElementById('labelLocation').textContent = TAB_META[tab].locLabel;
+            document.getElementById('labelPrice').textContent = TAB_META[tab].priceLabel;
+            document.getElementById('labelImage').textContent = TAB_META[tab].imgLabel;
+            document.getElementById('labelDesc').textContent = TAB_META[tab].descLabel;
+
+            document.getElementById('productExtraFields').classList.toggle('hidden', tab !== 'products');
+            document.getElementById('eventScaleBox').classList.toggle('hidden', tab !== 'events');
+            document.getElementById('eventDateBox').classList.toggle('hidden', tab !== 'events');
+            document.getElementById('eventMapBox').classList.toggle('hidden', tab !== 'events');
+            document.getElementById('eventExtraFields').classList.toggle('hidden', tab !== 'events');
+            document.getElementById('eventScaleFilter').classList.toggle('hidden', tab !== 'events');
+            document.getElementById('tourismExtraFields').classList.toggle('hidden', tab !== 'tourism');
+            document.getElementById('basePriceBox').classList.remove('hidden');
+
+            if (tab === 'products' && document.getElementById('productHighlightsContainer').children.length === 0) {
+                resetProductHighlightRows();
+            }
+            if (tab === 'events') {
+                if (document.getElementById('seatTiersContainer').children.length === 0) {
+                    resetSeatTierRows();
+                }
+                toggleEventScaleFields();
+            }
+            loadTableData();
+        }
+
+        document.querySelectorAll('.admin-tab').forEach((btn) => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        document.getElementById('eventScaleFilter').addEventListener('change', renderRows);
+
+        async function loadTableData() {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-emeraldNav/60">Memuat data...</td></tr>`;
+
+            const { data, error } = await supabaseClient
+                .from(activeTab)
+                .select('*')
+                .order('id', { ascending: false });
+
+            if (error) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-red-600 font-bold">Error: ${error.message}</td></tr>`;
+                return;
+            }
+
+            cachedRows = data || [];
+            renderRows();
+        }
+
+        function renderRows() {
+            const tbody = document.getElementById('tableBody');
+            const scaleFilter = document.getElementById('eventScaleFilter').value;
+            let rows = cachedRows;
+
+            if (activeTab === 'events' && scaleFilter !== 'all') {
+                rows = rows.filter((r) => (r.event_scale || 'Event Besar') === scaleFilter);
+            }
+
+            document.getElementById('dataCountBadge').textContent = `${rows.length} Data`;
+
+            if (!rows.length) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-xs text-emeraldNav/55">Belum ada data untuk ditampilkan.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = rows.map((row) => {
+                const title = row.name || row.title || '-';
+                const loc = row.location || row.venue || row.regency || '-';
+                const rawPrice = Number(row.price ?? row.ticket_price ?? 0);
+                const priceText = rawPrice === 0 ? (activeTab === 'products' ? 'Fleksibel' : 'Gratis') : `Mulai Rp ${rawPrice.toLocaleString('id-ID')}`;
+                const scaleBadge = activeTab === 'events'
+                    ? `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold ${row.event_scale === 'Event Kecil' ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900'}">${row.event_scale || 'Event Besar'}</span>`
+                    : '';
+
+                let subInfo = '';
+                if (activeTab === 'products') {
+                    const hlCount = Array.isArray(row.highlights) && row.highlights.length ? `${row.highlights.length} Produk Unggulan` : '';
+                    const igInfo = row.instagram_handle ? `@${row.instagram_handle.replace(/^@+/, '')}` : '';
+                    const metaParts = [igInfo, hlCount].filter(Boolean).join(' • ');
+                    if (metaParts) subInfo = `<span class="block text-[11px] text-emeraldNav/65">${metaParts}</span>`;
+                } else if (activeTab === 'tourism') {
+                    subInfo = `<span class="block text-[11px] text-emeraldNav/65">Rating ${row.rating || 4.5} • R2: Rp ${Number(row.parking_motor || 0).toLocaleString('id-ID')} • R4: Rp ${Number(row.parking_car || 0).toLocaleString('id-ID')}</span>`;
+                } else if (activeTab === 'events') {
+                    const dateInfo = row.event_date
+                        ? (row.event_end_date && row.event_end_date !== row.event_date ? `${row.event_date} s.d. ${row.event_end_date}` : row.event_date)
+                        : 'Jadwal menyusul';
+                    const tierCount = Array.isArray(row.tiers) && row.tiers.length ? ` • ${row.tiers.length} Kategori Seat` : '';
+                    subInfo = `<span class="block text-[11px] text-emeraldNav/65">${dateInfo} • ${row.time_label || ''}${tierCount}</span>`;
+                }
+
+                return `
+                <tr>
+                    <td class="py-3 px-2 font-bold text-emeraldNav">${title}${scaleBadge}${subInfo}</td>
+                    <td class="py-3 px-2 text-emeraldNav/80">${row.category || '-'}</td>
+                    <td class="py-3 px-2 text-emeraldNav/80">${loc}</td>
+                    <td class="py-3 px-2 font-semibold text-emeraldNav">${priceText}</td>
+                    <td class="py-3 px-2 text-right">
+                        <button type="button" onclick="deleteRow(${row.id})"
+                            class="px-3 py-1 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-xs font-bold transition">
+                            Hapus
+                        </button>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        document.getElementById('crudForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const titleVal = document.getElementById('fieldTitle').value.trim();
+            const catVal = document.getElementById('fieldCategory').value.trim();
+            const locVal = document.getElementById('fieldLocation').value.trim();
+            const priceVal = Number(document.getElementById('fieldPrice').value || 0);
+            const imgVal = document.getElementById('fieldImage').value.trim();
+            const descVal = document.getElementById('fieldDesc').value.trim();
+
+            let payload = {};
+            if (activeTab === 'products') {
+                const galleryArr = document.getElementById('prodGalleryRaw').value
+                    .split(',')
+                    .map((s) => s.trim())
+                    .filter(Boolean);
+                const igClean = document.getElementById('prodInstagram').value
+                    .trim()
+                    .replace(/^https?:\/\/(www\.)?instagram\.com\//i, '')
+                    .replace(/^@+/, '')
+                    .replace(/\/.*$/, '');
+
+                payload = {
+                    name: titleVal,
+                    category: catVal,
+                    location: locVal,
+                    price: priceVal,
+                    image_url: imgVal,
+                    description: descVal,
+                    subtitle: document.getElementById('prodSubtitle').value.trim() || null,
+                    badge: document.getElementById('prodBadge').value.trim() || null,
+                    operating_hours: document.getElementById('prodHours').value.trim() || '08.00 – 20.00 WIB',
+                    logo_url: document.getElementById('prodLogoUrl').value.trim() || null,
+                    address: document.getElementById('prodAddress').value.trim() || null,
+                    map_url: document.getElementById('prodMapUrl').value.trim() || null,
+                    gallery_images: galleryArr,
+                    highlights: collectProductHighlightsFromForm(),
+                    catalog_note: document.getElementById('prodCatalogNote').value.trim() || null,
+                    ordering_tips: document.getElementById('prodOrderingTips').value.trim() || null,
+                    whatsapp_number: document.getElementById('prodWhatsapp').value.trim() || null,
+                    instagram_handle: igClean || null,
+                    shopee_url: document.getElementById('prodShopee').value.trim() || null,
+                    tokopedia_url: document.getElementById('prodTokopedia').value.trim() || null,
+                    tiktok_url: document.getElementById('prodTiktok').value.trim() || null,
+                    website_url: document.getElementById('prodWebsite').value.trim() || null
+                };
+            } else if (activeTab === 'events') {
+                const scaleVal = document.getElementById('fieldEventScale').value;
+                const isSmall = scaleVal === 'Event Kecil';
+                const waDigits = document.getElementById('evWhatsapp').value.replace(/\D/g, '');
+                const igClean = document.getElementById('evSocialHandle').value
+                    .trim()
+                    .replace(/^https?:\/\/(www\.)?instagram\.com\//i, '')
+                    .replace(/^@+/, '')
+                    .replace(/\/.*$/, '');
+
+                let finalTiers = [];
+                let minTierPrice = priceVal;
+
+                if (isSmall) {
+                    finalTiers = [{
+                        id: 'reguler',
+                        zoneKey: 'reguler',
+                        color: '#EAB308',
+                        name: priceVal === 0 ? 'TIKET GRATIS (RSVP)' : 'TIKET REGULER',
+                        price: priceVal,
+                        quota: 250,
+                        desc: 'Pendaftaran resmi melalui Lampung Gallery.'
+                    }];
+                } else {
+                    finalTiers = collectSeatTiersFromForm();
+                    if (!finalTiers.length) {
+                        alert('Mohon isi minimal 1 nama kategori seat (misal: VIP SEATED).');
+                        return;
+                    }
+                    minTierPrice = Math.min(...finalTiers.map((t) => t.price));
+                }
+
+                payload = {
+                    title: titleVal,
+                    event_scale: scaleVal,
+                    category: catVal,
+                    event_date: document.getElementById('fieldDate').value || null,
+                    event_end_date: document.getElementById('fieldEndDate').value || null,
+                    time_label: document.getElementById('evTimeLabel').value.trim() || '19.00 – 22.00 WIB',
+                    venue: locVal,
+                    map_url: document.getElementById('evMapUrl').value.trim() || null,
+                    ticket_price: minTierPrice,
+                    organizer: document.getElementById('evOrganizer').value.trim() || 'Lampung Gallery Official',
+                    social_handle: igClean || null,
+                    image_url: imgVal,
+                    banner_url: document.getElementById('evBannerUrl').value.trim() || imgVal,
+                    stage_image_url: document.getElementById('evStageUrl').value.trim() || null,
+                    audio_title: document.getElementById('evAudioTitle').value.trim() || null,
+                    audio_url: document.getElementById('evAudioUrl').value.trim() || null,
+                    speakers: document.getElementById('evSpeakers').value.trim() || null,
+                    contact_person: document.getElementById('evContactPerson').value.trim() || null,
+                    whatsapp_url: waDigits ? `https://wa.me/${waDigits}` : null,
+                    tiers: finalTiers,
+                    description: descVal
+                };
+            } else if (activeTab === 'tourism') {
+                const vehicles = Array.from(document.querySelectorAll('.tour-vehicle-cb:checked')).map((cb) => cb.value);
+                const facilities = Array.from(document.querySelectorAll('.tour-fac-cb')).map((cb) => {
+                    const label = cb.dataset.fac;
+                    if (label === 'Lifeguard Tetap') {
+                        return cb.checked
+                            ? { label: 'Lifeguard Tetap', status: 'available' }
+                            : { label: 'Tanpa Lifeguard Tetap', status: 'warning' };
+                    }
+                    return cb.checked
+                        ? { label, status: 'available' }
+                        : { label: `${label} (Belum ada)`, status: 'unavailable' };
+                });
+
+                payload = {
+                    name: titleVal,
+                    category: catVal,
+                    regency: locVal,
+                    location_detail: document.getElementById('tourLocationDetail').value.trim() || locVal,
+                    coords: document.getElementById('tourCoords').value.trim() || '-5.450000, 105.266670',
+                    badge: document.getElementById('tourBadge').value.trim() || 'Wisata Lampung',
+                    rating: Number(document.getElementById('tourRating').value || 4.5),
+                    review_count: document.getElementById('tourReviewCount').value.trim() || 'Baru',
+                    ticket_price: priceVal,
+                    parking_motor: Number(document.getElementById('tourParkingMotor').value || 0),
+                    parking_car: Number(document.getElementById('tourParkingCar').value || 0),
+                    gazebo_price: Number(document.getElementById('tourGazeboPrice').value || 0),
+                    road_condition: document.getElementById('tourRoadCondition').value,
+                    accessible_vehicles: vehicles.length ? vehicles.join(', ') : 'Motor, Mobil',
+                    facilities: facilities,
+                    image_url: imgVal,
+                    description: descVal
+                };
+            }
+
+            const { error } = await supabaseClient.from(activeTab).insert([payload]);
+            if (error) {
+                alert('Gagal menyimpan: ' + error.message);
+            } else {
+                e.target.reset();
+                if (activeTab === 'products') resetProductHighlightRows();
+                if (activeTab === 'events') {
+                    resetSeatTierRows();
+                    toggleEventScaleFields();
+                }
+                loadTableData();
+            }
+        });
+
+        window.deleteRow = async function (id) {
+            if (!confirm('Yakin ingin menghapus data ini?')) return;
+            const { error } = await supabaseClient.from(activeTab).delete().eq('id', id);
+            if (!error) loadTableData();
+        };
+
+        checkSession();
+    </script>
+</body>
+
+</html>

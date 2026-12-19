@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event & Konser Lampung — Lampung Gallery</title>
+
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldNav: '#08332F',
+                        goldBtn: '#E9C985',
+                        goldBtnHover: '#DFBA6B',
+                        goldTitle: '#F2D28B',
+                        creamSurface: '#F8F1E3',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Supabase JS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        .mandala-bg {
+            background-color: #F8F1E3;
+            background-image:
+                linear-gradient(to bottom, rgba(248, 241, 227, 0.90), rgba(248, 241, 227, 0.96)),
+                url('images/bg-mandala.jfif');
+            background-repeat: repeat;
+            background-size: 420px;
+        }
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        @keyframes partnerMarquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .partner-track {
+            display: flex;
+            width: max-content;
+            animation: partnerMarquee 32s linear infinite;
+        }
+
+        .partner-marquee:hover .partner-track {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+
+<body class="bg-creamSurface text-emeraldNav font-sans antialiased overflow-x-clip">
+
+    <!-- ==================== NAVBAR KONSISTEN ==================== -->
+    <!-- ==================== NAVBAR KONSISTEN ==================== -->
+    <header class="sticky top-0 z-50 bg-emeraldNav/95 backdrop-blur-md border-b border-goldTitle/20 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-3">
+
+            <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+                <img src="images/logosiger.png" alt="Logo Siger Lampung Gallery"
+                    class="h-9 sm:h-11 w-auto object-contain drop-shadow-md group-hover:scale-105 transition" />
+                <div class="leading-tight">
+                    <span
+                        class="block font-serif text-base sm:text-xl font-bold text-[#FAF3E0] tracking-wide">Lampung</span>
+                    <span
+                        class="block font-serif text-xs sm:text-base font-semibold text-goldTitle -mt-1">Gallery</span>
+                </div>
+            </a>
+
+            <!-- NAVIGASI DESKTOP DENGAN SLIDING GOLD PILL -->
+            <nav id="lgMainNav" class="hidden md:flex lg-nav-shell text-sm lg:text-[15px]">
+                <span id="lgNavActivePill" class="lg-nav-pill"></span>
+                <a href="index.html" data-nav-key="index.html" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>Beranda</span>
+                </a>
+                <a href="product.html" data-nav-key="product.html" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>Product</span>
+                </a>
+                <a href="event.html" data-nav-key="event.html,event-detail.html" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>Event</span>
+                </a>
+                <a href="tourism.html" data-nav-key="tourism.html" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>Tourism</span>
+                </a>
+                <a href="academy.html" data-nav-key="academy.html" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>Akademi</span>
+                </a>
+                <a href="index.html#history" data-nav-key="#history" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>History</span>
+                </a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <button id="openSavedTicketsBtn" type="button"
+                    class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-goldBtn border border-goldTitle/35 text-[#FAF3E0] hover:text-emeraldNav text-xs font-bold transition">
+                    <i data-lucide="ticket" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Tiket Saya</span>
+                    <span id="savedTicketBadge"
+                        class="hidden min-w-[20px] h-5 px-1 rounded-full bg-goldBtn text-emeraldNav text-[11px] font-extrabold flex items-center justify-center shadow border border-emeraldNav">0</span>
+                </button>
+
+                <button id="mobileMenuBtn" type="button" aria-label="Buka Menu"
+                    class="md:hidden w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-goldTitle/35 text-goldTitle flex items-center justify-center transition">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- DRAWER MENU MOBILE (MUNCUL SAAT GARIS 3 DIKLIK) -->
+        <div id="mobileMenu"
+            class="hidden md:hidden border-t border-goldTitle/20 bg-emeraldDeep/98 backdrop-blur-md px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
+            <div id="lgMobileNav" class="flex flex-col space-y-1">
+                <a href="index.html" data-nav-key="index.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Beranda</a>
+                <a href="product.html" data-nav-key="product.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Product
+                    UMKM</a>
+                <a href="event.html" data-nav-key="event.html,event-detail.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Event
+                    & Festival</a>
+                <a href="tourism.html" data-nav-key="tourism.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Tourism
+                    & Pantai</a>
+                <a href="academy.html" data-nav-key="academy.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Lampung
+                    Academy</a>
+                <a href="index.html#history" data-nav-key="#history"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">History
+                    Lampung</a>
+            </div>
+            <div class="pt-2 mt-2 border-t border-white/10">
+                <a href="gabung-mitra.html"
+                    class="block w-full py-2.5 rounded-xl bg-goldBtn text-emeraldNav text-center text-xs font-extrabold uppercase tracking-wider shadow">
+                    Daftarkan Event / Mitra
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== ZONA 1: SEARCH + BANNER IKLAN GESER ==================== -->
+    <section class="relative bg-[#052320] text-[#FAF3E0] pt-6 pb-9 border-b border-goldTitle/25 overflow-hidden">
+        <div class="pointer-events-none absolute -top-20 left-1/4 w-96 h-72 rounded-full bg-goldBtn/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute bottom-0 right-1/4 w-80 h-60 rounded-full bg-emerald-400/10 blur-3xl">
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-5">
+            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span
+                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-goldBtn/15 border border-goldTitle/40 text-goldTitle text-[11px] font-extrabold uppercase tracking-widest">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        Event Terdekat & Highlight Konser
+                    </span>
+                </div>
+
+                <div
+                    class="relative flex items-center bg-white/10 backdrop-blur-md rounded-full p-1 border border-goldTitle/35 w-full md:max-w-md shadow-lg focus-within:border-goldBtn">
+                    <i data-lucide="search" class="w-4 h-4 text-goldTitle ml-3.5 shrink-0"></i>
+                    <input id="searchInput" type="text"
+                        placeholder="Cari konser, artis, bazar, tabligh akbar, atau kota..."
+                        class="w-full bg-transparent px-3 py-1.5 text-xs sm:text-sm text-[#FAF3E0] placeholder:text-[#CFC4AE] focus:outline-none" />
+                    <button id="clearSearchBtn" type="button"
+                        class="hidden mr-1 p-1 rounded-full hover:bg-white/15 text-goldTitle" title="Hapus pencarian">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <a href="#semua-event"
+                        class="px-4 py-1.5 rounded-full bg-goldBtn hover:bg-goldBtnHover text-emeraldNav text-xs font-extrabold transition shrink-0">
+                        Cari
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="heroSliderWrapper" class="relative z-10 w-full select-none">
+            <button id="sliderPrevBtn" type="button" aria-label="Banner Sebelumnya"
+                class="hidden sm:flex absolute left-3 lg:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-emeraldNav/90 hover:bg-goldBtn text-goldTitle hover:text-emeraldNav border border-goldTitle/50 shadow-2xl items-center justify-center transition">
+                <i data-lucide="chevron-left" class="w-6 h-6"></i>
+            </button>
+
+            <button id="sliderNextBtn" type="button" aria-label="Banner Berikutnya"
+                class="hidden sm:flex absolute right-3 lg:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-emeraldNav/90 hover:bg-goldBtn text-goldTitle hover:text-emeraldNav border border-goldTitle/50 shadow-2xl items-center justify-center transition">
+                <i data-lucide="chevron-right" class="w-6 h-6"></i>
+            </button>
+
+            <div id="sliderViewport" class="overflow-hidden w-full cursor-grab active:cursor-grabbing">
+                <div id="heroSliderTrack" class="slider-track items-stretch"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-5 flex items-center justify-between gap-4">
+                <div id="sliderDots" class="flex items-center gap-2"></div>
+                <p class="text-[11px] text-[#CFC4AE] hidden sm:flex items-center gap-1.5">
+                    <i data-lucide="hand" class="w-3.5 h-3.5 text-goldTitle"></i>
+                    Geser banner atau klik untuk langsung pilih zona stage & tiket
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ZONA 2: UNGGULAN KONSER ==================== -->
+    <section id="unggulan-konser" class="bg-[#072B27] text-[#FAF3E0] py-10 sm:py-12 border-b border-goldTitle/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-goldTitle">
+                        Panggung Utama Lampung
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#FAF3E0] mt-0.5">
+                        Unggulan • Konser & Festival Musik
+                    </h2>
+                </div>
+                <button type="button" onclick="setActiveCategory('Konser & Musik', true)"
+                    class="px-4 py-2 rounded-full bg-white/10 hover:bg-goldBtn border border-goldTitle/40 text-[#FAF3E0] hover:text-emeraldNav text-xs font-bold transition inline-flex items-center gap-1.5">
+                    Lihat Semua Konser
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+
+            <div id="featuredEventsGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5"></div>
+        </div>
+    </section>
+
+    <!-- ==================== FILTER BAR STICKY ==================== -->
+    <section id="semua-event"
+        class="sticky top-16 md:top-20 z-30 bg-[#F8F1E3]/95 backdrop-blur-md border-y border-[#DCCAA8] shadow-sm">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row items-center justify-between gap-3">
+            <div id="categoryTabs" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+                <button type="button" data-category="Semua"
+                    class="cat-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap bg-emeraldNav text-goldTitle shadow-sm transition">
+                    Semua Event
+                </button>
+                <button type="button" data-category="Konser & Musik"
+                    class="cat-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-white border border-[#D8C5A0] text-emeraldNav hover:border-emeraldNav transition">
+                    Konser & Musik
+                </button>
+                <button type="button" data-category="Bazar & Kuliner"
+                    class="cat-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-white border border-[#D8C5A0] text-emeraldNav hover:border-emeraldNav transition">
+                    Bazar & Kuliner
+                </button>
+                <button type="button" data-category="Budaya & Seni"
+                    class="cat-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-white border border-[#D8C5A0] text-emeraldNav hover:border-emeraldNav transition">
+                    Budaya & Seni
+                </button>
+                <button type="button" data-category="Seminar & Literasi"
+                    class="cat-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-white border border-[#D8C5A0] text-emeraldNav hover:border-emeraldNav transition">
+                    Seminar & Literasi
+                </button>
+                <button type="button" data-category="Religi & Tabligh Akbar"
+                    class="cat-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-white border border-[#D8C5A0] text-emeraldNav hover:border-emeraldNav transition">
+                    Religi & Tabligh Akbar
+                </button>
+            </div>
+
+            <div class="inline-flex items-center rounded-full bg-white border border-[#D8C5A0] p-1 shrink-0">
+                <button type="button" data-price-filter="all" onclick="setPriceFilter('all')"
+                    class="price-tab px-3 py-1 rounded-full text-[11px] font-bold bg-emeraldNav text-goldTitle transition">
+                    Semua
+                </button>
+                <button type="button" data-price-filter="paid" onclick="setPriceFilter('paid')"
+                    class="price-tab px-3 py-1 rounded-full text-[11px] font-semibold text-emeraldNav hover:bg-emeraldNav/10 transition">
+                    Berbayar
+                </button>
+                <button type="button" data-price-filter="free" onclick="setPriceFilter('free')"
+                    class="price-tab px-3 py-1 rounded-full text-[11px] font-semibold text-emeraldNav hover:bg-emeraldNav/10 transition">
+                    Gratis
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ZONA 3: SEDANG TAYANG & SEMUA EVENT ==================== -->
+    <main class="mandala-bg py-10 sm:py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex flex-wrap items-end justify-between gap-3 mb-7">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-emeraldNav/65">
+                        Kalender Acara Bumi Ruwa Jurai
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-emeraldNav mt-0.5">
+                        Sedang Tayang & Event Lampung
+                    </h2>
+                    <p class="text-xs sm:text-sm text-emeraldNav/75 mt-1">
+                        Menampilkan <strong id="resultCount" class="text-emeraldNav">0</strong> acara terverifikasi
+                        <span id="activeFilterLabel" class="font-semibold text-emeraldNav"></span>
+                    </p>
+                </div>
+
+                <button id="resetAllFiltersBtn" type="button"
+                    class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emeraldNav/10 hover:bg-emeraldNav text-emeraldNav hover:text-goldTitle text-xs font-bold transition">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    Reset Filter
+                </button>
+            </div>
+
+            <div id="eventsGridContainer" class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 items-stretch">
+            </div>
+
+            <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl bg-white/85 border border-[#D8C5A0]">
+                <div
+                    class="w-16 h-16 rounded-full bg-emeraldNav/10 text-emeraldNav mx-auto flex items-center justify-center mb-4">
+                    <i data-lucide="calendar-x-2" class="w-8 h-8"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-emeraldNav">Event Tidak Ditemukan</h3>
+                <p class="text-sm text-emeraldNav/70 mt-1.5 max-w-md mx-auto">
+                    Coba ubah kata kunci pencarian atau pilih kategori lain untuk melihat seluruh jadwal acara di
+                    Lampung.
+                </p>
+                <button type="button" onclick="resetAllFilters()"
+                    class="mt-5 px-6 py-2.5 rounded-full bg-emeraldNav text-goldTitle text-sm font-bold hover:bg-[#0B4640] transition">
+                    Tampilkan Semua Event
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER KONSISTEN LAMPUNG GALLERY ==================== -->
+    <footer class="relative bg-[#041D1A] text-[#E8DFCE] border-t border-goldTitle/25 overflow-hidden">
+        <div class="h-1 w-full bg-gradient-to-r from-transparent via-goldBtn/80 to-transparent"></div>
+
+        <div
+            class="relative z-10 pt-14 pb-12 border-b border-goldTitle/15 bg-gradient-to-b from-[#072B27]/60 to-transparent">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-8">
+                <span
+                    class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-goldBtn/10 border border-goldTitle/30 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-goldTitle mb-3">
+                    <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                    Mitra & Kolaborator Resmi
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#FAF3E0]">Dipercaya Ekosistem Lokal Lampung
+                </h2>
+            </div>
+
+            <div class="partner-marquee relative w-full overflow-hidden py-2">
+                <div
+                    class="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-[#041D1A] to-transparent z-10">
+                </div>
+                <div
+                    class="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-[#041D1A] to-transparent z-10">
+                </div>
+                <div id="partnerMarqueeTrack" class="partner-track gap-4"></div>
+            </div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-goldTitle/15">
+                <div class="lg:col-span-4 space-y-4">
+                    <a href="index.html" class="inline-flex items-center gap-3">
+                        <img src="images/logosiger.png" alt="Logo Siger Lampung Gallery"
+                            class="h-12 w-auto object-contain" />
+                        <div class="leading-[1.05]">
+                            <span class="block font-serif text-xl font-bold text-[#F5E6C8]">Lampung</span>
+                            <span class="block font-serif text-lg font-semibold text-goldTitle">Gallery</span>
+                        </div>
+                    </a>
+                    <p class="text-sm text-[#CFC4AE] leading-relaxed">
+                        Portal resmi konser, bazar UMKM, festival budaya, seminar, dan agenda masyarakat Provinsi
+                        Lampung dengan ticketing digital transparan.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-3">
+                    <h3 class="font-serif text-base font-bold text-goldTitle mb-4">Pilar Ekosistem</h3>
+                    <ul class="space-y-2 text-sm text-[#D6CBB4]">
+                        <li><a href="product.html" class="hover:text-goldTitle transition">Product & Kuliner</a></li>
+                        <li><a href="event.html" class="text-goldTitle font-semibold">Event & Konser</a></li>
+                        <li><a href="tourism.html" class="hover:text-goldTitle transition">Tourism & Pantai</a></li>
+                        <li><a href="academy.html" class="hover:text-goldTitle transition">Lampung Academy</a></li>
+                        <li><a href="index.html#history" class="hover:text-goldTitle transition">History Lampung</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-2">
+                    <h3 class="font-serif text-base font-bold text-goldTitle mb-4">Informasi</h3>
+                    <ul class="space-y-2 text-sm text-[#D6CBB4]">
+                        <li><a href="index.html" class="hover:text-goldTitle transition">Beranda</a></li>
+                        <li><a href="#unggulan-konser" class="hover:text-goldTitle transition">Konser Unggulan</a></li>
+                        <li><a href="#semua-event" class="hover:text-goldTitle transition">Semua Event</a></li>
+                        <li><a href="gabung-mitra.html" class="hover:text-goldTitle transition">Buat Event</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-3">
+                    <h3 class="font-serif text-base font-bold text-goldTitle mb-4">Hubungi Kami</h3>
+                    <div
+                        class="p-4 rounded-2xl bg-white/[0.04] border border-goldTitle/20 space-y-2.5 text-sm text-[#D6CBB4]">
+                        <p class="flex items-center gap-2.5"><i data-lucide="map-pin"
+                                class="w-4 h-4 text-goldTitle"></i> Provinsi Lampung, Indonesia</p>
+                        <p class="flex items-center gap-2.5"><i data-lucide="mail" class="w-4 h-4 text-goldTitle"></i>
+                            halo@lampunggallery.id</p>
+                        <p class="flex items-center gap-2.5"><i data-lucide="phone" class="w-4 h-4 text-goldTitle"></i>
+                            +62 812-3456-7890</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#A89E8A]">
+                <p>© 2026 <strong class="text-goldTitle">Lampung Gallery</strong>. Hak Cipta Dilindungi.</p>
+                <p>Ekosistem Digital Pariwisata, Event & Ekonomi Kreatif Lampung</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== DRAWER TIKET SAYA ==================== -->
+    <div id="savedTicketsOverlay" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm">
+        <aside
+            class="ml-auto h-full w-full max-w-md bg-[#FAF3E0] text-emeraldNav shadow-2xl flex flex-col border-l-2 border-goldBtn">
+            <div class="px-6 py-5 bg-emeraldNav text-[#FAF3E0] flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="ticket" class="w-5 h-5 text-goldTitle"></i>
+                    <h3 class="font-serif text-xl font-bold">Tiket Event Saya</h3>
+                </div>
+                <button id="closeSavedTicketsBtn" type="button"
+                    class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="savedTicketsContainer" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
+
+            <div class="p-4 bg-white border-t border-[#D8C5A0] space-y-2.5 text-center">
+                <button id="clearAllTicketsBtn" type="button" onclick="clearAllMyTickets()"
+                    class="hidden w-full py-2 px-4 rounded-full bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 text-xs font-bold transition inline-flex items-center justify-center gap-1.5">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    Hapus Semua Riwayat Tiket
+                </button>
+                <p class="text-[11px] text-emeraldNav/65">Klik salah satu tiket untuk menampilkan barcode E-Ticket atau
+                    mengunduh PNG.</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ==================== MODAL PREVIEW BARCODE TIKET TERSIMPAN ==================== -->
+    <div id="ticketPreviewModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3">
+        <div
+            class="relative bg-[#FAF3E0] text-emeraldNav rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto border-2 border-goldBtn shadow-2xl">
+            <button type="button" onclick="closeTicketPreview()"
+                class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-goldTitle flex items-center justify-center transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="bg-emeraldNav text-[#FAF3E0] px-6 pt-6 pb-5 text-center">
+                <span id="prevStatusBadge"
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-goldBtn text-emeraldNav text-[10px] font-extrabold uppercase tracking-widest mb-2">
+                    E-Ticket Aktif
+                </span>
+                <h3 id="prevEventTitle" class="font-serif text-xl font-bold pr-4"></h3>
+                <p id="prevEventMeta" class="text-xs text-[#D8CEB8] mt-1"></p>
+                <div class="mt-4 p-3.5 rounded-2xl bg-[#05221F] border-2 border-goldBtn">
+                    <p id="prevGiantZone" class="text-xl font-extrabold text-[#FAF3E0]"></p>
+                    <p id="prevBuyerName" class="text-xs text-goldTitle mt-1"></p>
+                </div>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="rounded-2xl bg-white border-2 border-[#DFCFAE] p-4 text-center">
+                    <canvas id="prevBarcodeCanvas" width="440" height="105"
+                        class="w-full h-auto mx-auto block"></canvas>
+                    <p id="prevBookingCode"
+                        class="font-mono text-sm font-extrabold tracking-[0.2em] text-emeraldNav mt-2"></p>
+                </div>
+                <div
+                    class="flex items-center justify-between text-sm bg-white p-3.5 rounded-xl border border-[#DFCFAE]">
+                    <span class="text-emeraldNav/75 font-semibold">Total Pembayaran</span>
+                    <span id="prevTotalAmount" class="font-serif text-lg font-extrabold text-emeraldNav"></span>
+                </div>
+                <button id="prevDownloadBtn" type="button"
+                    class="w-full py-3 px-5 rounded-full bg-emeraldNav hover:bg-[#0B4640] text-goldTitle text-sm font-bold shadow-lg transition inline-flex items-center justify-center gap-2">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    Unduh E-Ticket (PNG)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL POP-UP PENGUMUMAN / EVENT KECIL ==================== -->
+    <div id="announcementModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div
+            class="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#041D1A] text-[#FAF3E0] border-2 border-goldTitle/45 shadow-2xl">
+            <button type="button" onclick="closeAnnouncementModal()"
+                class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/50 hover:bg-goldBtn text-goldTitle hover:text-emeraldNav border border-goldTitle/40 flex items-center justify-center transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div id="annHeaderBox"
+                class="relative bg-gradient-to-br from-[#08332F] via-[#0B463F] to-[#031917] p-6 sm:p-7 border-b border-goldTitle/25">
+                <img id="annPosterImg" src="" alt="" onerror="this.classList.add('hidden')"
+                    class="hidden w-full max-h-64 object-cover rounded-2xl border border-goldTitle/35 mb-4" />
+                <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                    <span id="annBadge"
+                        class="px-3 py-1 rounded-full bg-goldBtn text-emeraldNav text-[11px] font-extrabold uppercase tracking-wider"></span>
+                    <span id="annCategory"
+                        class="px-3 py-1 rounded-full bg-white/10 border border-goldTitle/30 text-goldTitle text-[11px] font-bold"></span>
+                </div>
+                <h3 id="annTitle"
+                    class="font-serif text-xl sm:text-2xl font-extrabold text-[#FAF3E0] leading-snug pr-6"></h3>
+                <p id="annOrganizer" class="text-xs text-goldTitle font-semibold mt-1.5"></p>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-[#E5DCC8]">
+                    <div class="p-3 rounded-2xl bg-white/[0.04] border border-goldTitle/20 flex items-center gap-2.5">
+                        <i data-lucide="calendar" class="w-4 h-4 text-goldTitle shrink-0"></i>
+                        <span id="annDate"></span>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-white/[0.04] border border-goldTitle/20 flex items-center gap-2.5">
+                        <i data-lucide="clock" class="w-4 h-4 text-goldTitle shrink-0"></i>
+                        <span id="annTime"></span>
+                    </div>
+                    <div
+                        class="sm:col-span-2 p-3 rounded-2xl bg-white/[0.04] border border-goldTitle/20 flex items-center gap-2.5">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-goldTitle shrink-0"></i>
+                        <span id="annVenue"></span>
+                    </div>
+                </div>
+
+                <div id="annSpeakersBox" class="hidden space-y-2">
+                    <p class="text-[11px] font-extrabold uppercase tracking-widest text-goldTitle">Bakal ada siapa saja
+                        sih disana?</p>
+                    <div id="annSpeakersList" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <p class="text-[11px] font-extrabold uppercase tracking-widest text-goldTitle">Informasi Acara</p>
+                    <p id="annDescription" class="text-xs sm:text-sm text-[#DFD5C2] leading-relaxed"></p>
+                </div>
+
+                <div id="annContactBox"
+                    class="hidden p-3.5 rounded-2xl bg-white/[0.05] border border-goldTitle/25 flex items-center justify-between gap-3">
+                    <div>
+                        <p class="text-[10px] font-extrabold uppercase tracking-widest text-goldTitle">Narahubung
+                            Panitia</p>
+                        <p id="annContactText" class="text-xs sm:text-sm font-bold text-[#FAF3E0] mt-0.5"></p>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex flex-wrap gap-2.5">
+                    <a id="annWaBtn" href="#" target="_blank" rel="noopener noreferrer"
+                        class="hidden flex-1 min-w-[160px] py-3 px-4 rounded-full bg-[#25D366] hover:brightness-105 text-[#031917] text-xs font-extrabold shadow-lg transition inline-flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Chat WhatsApp Panitia
+                    </a>
+
+                    <a id="annIgBtn" href="#" target="_blank" rel="noopener noreferrer"
+                        class="hidden py-3 px-4 rounded-full bg-goldBtn hover:bg-goldBtnHover text-emeraldNav text-xs font-extrabold shadow transition inline-flex items-center justify-center gap-1.5">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                        </svg>
+                        <span id="annIgLabel">Instagram</span>
+                    </a>
+
+                    <a id="annWebBtn" href="#" target="_blank" rel="noopener noreferrer"
+                        class="hidden py-3 px-4 rounded-full bg-white/10 hover:bg-white/20 border border-goldTitle/35 text-[#FAF3E0] text-xs font-bold transition inline-flex items-center justify-center gap-1.5">
+                        <i data-lucide="globe" class="w-4 h-4 text-goldTitle"></i>
+                        Website
+                    </a>
+
+                    <a id="annMapBtn" href="#" target="_blank" rel="noopener noreferrer"
+                        class="py-3 px-4 rounded-full bg-white/10 hover:bg-white/20 border border-goldTitle/35 text-[#FAF3E0] text-xs font-bold transition inline-flex items-center justify-center gap-1.5">
+                        <i data-lucide="navigation" class="w-4 h-4 text-goldTitle"></i>
+                        Lokasi Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT DATA & INTERAKSI EVENT (TERINTEGRASI SUPABASE) ==================== -->
+    <script src="js/supabase-client.js"></script>
+    <script src="js/events-data.js"></script>
+    <script>
+        const H = window.LGEventHelpers;
+        let EVENTS = [...(window.LG_EVENTS || [])];
+
+        // Konversi baris tabel Supabase `events` agar cocok dengan struktur LG_EVENTS
+        function normalizeSupabaseEvent(row) {
+            const isSmallEvent = row.event_scale === 'Event Kecil';
+            const price = Number(row.ticket_price || 0);
+            const dateStr = row.event_date
+                ? new Date(row.event_date + 'T00:00:00').toLocaleDateString('id-ID', {
+                    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+                })
+                : 'Segera Diumumkan';
+
+            const speakersList = (row.speakers || '')
+                .split(',')
+                .map((s) => s.trim())
+                .filter(Boolean);
+
+            const parsedTiers = Array.isArray(row.tiers) && row.tiers.length > 0
+                ? row.tiers
+                : [
+                    {
+                        id: 'reguler',
+                        zoneKey: 'reguler',
+                        color: '#EAB308',
+                        name: price === 0 ? 'TIKET GRATIS (RSVP)' : 'TIKET REGULER',
+                        price: price,
+                        quota: 250,
+                        desc: 'Tiket masuk resmi melalui Lampung Gallery.'
+                    }
+                ];
+
+            const minPrice = parsedTiers.length
+                ? Math.min(...parsedTiers.map((t) => Number(t.price || 0)))
+                : price;
+
+            return {
+                id: `sb-${row.id}`,
+                codePrefix: 'LGE',
+                title: row.title,
+                category: row.category || 'Konser & Musik',
+                eventScale: row.event_scale || 'Event Besar',
+                isBannerSlider: !isSmallEvent,
+                isFeatured: !isSmallEvent,
+                hasStageMap: Boolean(row.stage_image_url),
+                stageImageUrl: row.stage_image_url || null,
+                isAnnouncement: isSmallEvent,
+                isFree: minPrice === 0,
+                badge: row.badge || `${row.event_scale || 'Event'} • Baru`,
+                dateLabel: dateStr,
+                dateIso: row.event_date || '',
+                timeLabel: row.time_label || '19.00 – 22.00 WIB',
+                venue: row.venue || 'Bandar Lampung',
+                city: 'Lampung',
+                mapUrl: `https://www.google.com/maps/search/${encodeURIComponent(row.venue || 'Lampung')}`,
+                organizer: row.organizer || 'Lampung Gallery Official',
+                socialHandle: (row.social_handle || '').replace(/^@+/, ''),
+                socialUrl: row.social_handle ? `https://www.instagram.com/${row.social_handle.replace(/^@+/, '')}/` : '',
+                whatsappUrl: row.whatsapp_url || '',
+                contactPerson: row.contact_person || '',
+                speakers: speakersList,
+                audioTitle: row.audio_title || '',
+                audioUrl: row.audio_url || '',
+                posterUrl: row.image_url || 'images/bglanding1.jfif',
+                bannerUrl: row.banner_url || row.image_url || 'images/bglanding1.jfif',
+                description: row.description || 'Agenda resmi Lampung Gallery.',
+                lineup: speakersList.length ? speakersList : [row.title],
+                tiers: parsedTiers
+            };
+        }
+
+        // Ambil data event dinamis dari Supabase lalu gabungkan dengan data bawaan
+        async function syncEventsFromSupabase() {
+            if (typeof supabaseClient === 'undefined') return;
+            try {
+                const { data, error } = await supabaseClient
+                    .from('events')
+                    .select('*')
+                    .order('id', { ascending: false });
+
+                if (!error && Array.isArray(data) && data.length > 0) {
+                    const dynamicEvents = data.map(normalizeSupabaseEvent);
+                    window.LG_EVENTS = [...dynamicEvents, ...(window.LG_EVENTS || [])];
+                    EVENTS = window.LG_EVENTS;
+                    initBannerSlider();
+                    renderFeaturedEvents();
+                    renderEventsGrid();
+                }
+            } catch (err) {
+                console.warn('Supabase events fallback ke data lokal:', err);
+            }
+        }
+
+        let filterState = { category: "Semua", price: "all", search: "" };
+        let sliderEvents = [];
+        const CLONE_COUNT = 2;
+        let trackIndex = CLONE_COUNT;
+        let isSliderTransitioning = false;
+        let sliderAutoTimer = null;
+        let didDragSlider = false;
+
+        // ==================== 1. BANNER IKLAN INFINITE LOOPING ====================
+        function buildSlideMarkup(ev) {
+            return `
+            <div class="slider-slide shrink-0 w-[88vw] sm:w-[76vw] lg:w-[68vw] max-w-[940px] px-2 sm:px-3">
+                <a href="event-detail.html?id=${ev.id}" onclick="if(didDragSlider){ event.preventDefault(); }"
+                    draggable="false"
+                    class="group relative block h-[200px] sm:h-[270px] lg:h-[310px] rounded-3xl overflow-hidden border-2 border-goldTitle/40 hover:border-goldBtn shadow-2xl bg-[#041D1A]">
+
+                    ${ev.bannerUrl ? `
+                    <img src="${ev.bannerUrl}" alt="${ev.title}" draggable="false"
+                        onerror="this.remove()"
+                        class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500" />
+                    ` : ''}
+
+                    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#041D1A]/65 via-transparent to-transparent"></div>
+
+                    <span class="absolute bottom-3 right-3 z-20 px-4 py-2 rounded-full bg-goldBtn/95 group-hover:bg-goldBtnHover text-emeraldNav text-[11px] sm:text-xs font-extrabold shadow-xl transition inline-flex items-center gap-1.5">
+                        Beli Tiket
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                </a>
+            </div>`;
+        }
+
+        function initBannerSlider() {
+            sliderEvents = EVENTS.filter((e) => e.isBannerSlider);
+            if (sliderEvents.length === 0) sliderEvents = EVENTS.slice(0, 3);
+            const N = sliderEvents.length;
+
+            const track = document.getElementById("heroSliderTrack");
+            const dots = document.getElementById("sliderDots");
+
+            const leftClones = [];
+            for (let i = 0; i < CLONE_COUNT; i++) {
+                leftClones.push(sliderEvents[((N - CLONE_COUNT + i) % N + N) % N]);
+            }
+            const rightClones = [];
+            for (let i = 0; i < CLONE_COUNT; i++) {
+                rightClones.push(sliderEvents[i % N]);
+            }
+
+            const allSlides = [...leftClones, ...sliderEvents, ...rightClones];
+            track.innerHTML = allSlides.map(buildSlideMarkup).join("");
+
+            dots.innerHTML = sliderEvents.map((_, i) => `
+                <button type="button" onclick="goToRealSlide(${i})" aria-label="Slide ${i + 1}"
+                    class="slider-dot h-2.5 rounded-full transition-all duration-300 ${i === 0 ? 'w-8 bg-goldBtn' : 'w-2.5 bg-white/30 hover:bg-white/60'}"></button>
+            `).join("");
+
+            trackIndex = CLONE_COUNT;
+            positionTrack(false);
+            updateDots();
+            startSliderAuto();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function positionTrack(animate = true) {
+            const track = document.getElementById("heroSliderTrack");
+            const viewport = document.getElementById("sliderViewport");
+            const slides = track.querySelectorAll(".slider-slide");
+            if (!slides.length) return;
+
+            track.style.transition = animate ? "transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+            const slideW = slides[0].offsetWidth;
+            const vpW = viewport.offsetWidth;
+            const centerOffset = (vpW - slideW) / 2;
+            const translateX = centerOffset - (trackIndex * slideW);
+            track.style.transform = `translateX(${translateX}px)`;
+        }
+
+        function updateDots() {
+            const N = sliderEvents.length;
+            if (!N) return;
+            const realIdx = ((trackIndex - CLONE_COUNT) % N + N) % N;
+            document.querySelectorAll(".slider-dot").forEach((dot, i) => {
+                dot.classList.toggle("w-8", i === realIdx);
+                dot.classList.toggle("bg-goldBtn", i === realIdx);
+                dot.classList.toggle("w-2.5", i !== realIdx);
+                dot.classList.toggle("bg-white/30", i !== realIdx);
+            });
+        }
+
+        function stepSlide(delta) {
+            if (!sliderEvents.length || isSliderTransitioning) return;
+            isSliderTransitioning = true;
+            trackIndex += delta;
+            positionTrack(true);
+            updateDots();
+            resetSliderAuto();
+
+            setTimeout(() => {
+                if (isSliderTransitioning) handleLoopSnap();
+            }, 680);
+        }
+
+        function goToRealSlide(realIdx) {
+            if (!sliderEvents.length || isSliderTransitioning) return;
+            trackIndex = CLONE_COUNT + realIdx;
+            positionTrack(true);
+            updateDots();
+            resetSliderAuto();
+        }
+
+        function handleLoopSnap() {
+            const N = sliderEvents.length;
+            const track = document.getElementById("heroSliderTrack");
+            let snapped = false;
+
+            if (trackIndex >= CLONE_COUNT + N) {
+                trackIndex -= N;
+                snapped = true;
+            } else if (trackIndex < CLONE_COUNT) {
+                trackIndex += N;
+                snapped = true;
+            }
+
+            if (snapped) {
+                positionTrack(false);
+                void track.offsetHeight;
+            }
+            isSliderTransitioning = false;
+        }
+
+        document.getElementById("heroSliderTrack").addEventListener("transitionend", handleLoopSnap);
+
+        function startSliderAuto() {
+            clearInterval(sliderAutoTimer);
+            sliderAutoTimer = setInterval(() => stepSlide(1), 4500);
+        }
+
+        function resetSliderAuto() {
+            clearInterval(sliderAutoTimer);
+            startSliderAuto();
+        }
+
+        (function setupSliderSwipe() {
+            const vp = document.getElementById("sliderViewport");
+            let startX = 0;
+            let isDown = false;
+
+            vp.addEventListener("touchstart", (e) => {
+                startX = e.touches[0].clientX;
+                didDragSlider = false;
+                clearInterval(sliderAutoTimer);
+            }, { passive: true });
+
+            vp.addEventListener("touchend", (e) => {
+                const diff = e.changedTouches[0].clientX - startX;
+                if (Math.abs(diff) > 40) {
+                    didDragSlider = true;
+                    stepSlide(diff < 0 ? 1 : -1);
+                } else {
+                    startSliderAuto();
+                }
+            });
+
+            vp.addEventListener("mousedown", (e) => {
+                isDown = true;
+                startX = e.clientX;
+                didDragSlider = false;
+                clearInterval(sliderAutoTimer);
+            });
+
+            window.addEventListener("mouseup", (e) => {
+                if (!isDown) return;
+                isDown = false;
+                const diff = e.clientX - startX;
+                if (Math.abs(diff) > 50) {
+                    didDragSlider = true;
+                    stepSlide(diff < 0 ? 1 : -1);
+                } else {
+                    startSliderAuto();
+                }
+            });
+
+            vp.addEventListener("mouseenter", () => clearInterval(sliderAutoTimer));
+            vp.addEventListener("mouseleave", () => startSliderAuto());
+        })();
+
+        document.getElementById("sliderPrevBtn").addEventListener("click", () => stepSlide(-1));
+        document.getElementById("sliderNextBtn").addEventListener("click", () => stepSlide(1));
+        window.addEventListener("resize", () => positionTrack(false));
+        window.addEventListener("load", () => positionTrack(false));
+
+        if (window.ResizeObserver) {
+            const ro = new ResizeObserver(() => {
+                if (!isSliderTransitioning) positionTrack(false);
+            });
+            ro.observe(document.getElementById("sliderViewport"));
+            ro.observe(document.getElementById("heroSliderTrack"));
+        }
+
+        // ==================== 2. RENDER KARTU UNGGULAN ====================
+        function renderFeaturedEvents() {
+            const grid = document.getElementById("featuredEventsGrid");
+            const featured = EVENTS.filter((e) => e.isFeatured);
+            grid.innerHTML = featured.map((ev) => {
+                const minPrice = H.getMinPrice(ev);
+                return `
+                <article class="rounded-2xl sm:rounded-3xl bg-[#05201D] border border-goldTitle/30 hover:border-goldBtn shadow-xl overflow-hidden flex flex-col transition duration-300 group">
+                    <a href="event-detail.html?id=${ev.id}" class="relative h-28 sm:h-48 overflow-hidden block bg-[#041816]">
+                        <img src="${ev.featuredUrl || ev.bannerUrl || ev.posterUrl}" alt="${ev.title}"
+                            onerror="this.style.display='none'"
+                            class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500" />
+                        <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#041D1A]/85 backdrop-blur-xs border border-goldTitle/40 text-goldTitle text-[8.5px] sm:text-[10px] font-extrabold uppercase tracking-wider max-w-[88%] truncate">
+                            ${ev.badge}
+                        </span>
+                    </a>
+
+                    <div class="p-2.5 sm:p-4 flex-1 flex flex-col space-y-1.5 sm:space-y-2">
+                        ${ev.hasStageMap ? `<span class="text-[9.5px] sm:text-[10px] font-semibold text-emerald-300 inline-flex items-center gap-1"><i data-lucide="layout-grid" class="w-3 h-3 shrink-0"></i> Stage Interaktif</span>` : ''}
+                        <a href="event-detail.html?id=${ev.id}" class="block font-serif text-xs sm:text-xl font-bold text-[#FAF3E0] hover:text-goldTitle transition leading-snug line-clamp-2">
+                            ${ev.title}
+                        </a>
+                        <div class="space-y-0.5 sm:space-y-1 text-[10px] sm:text-xs text-[#CFC4AE] pt-0.5">
+                            <p class="flex items-center gap-1 truncate"><i data-lucide="calendar" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-goldTitle shrink-0"></i> <span class="truncate">${ev.dateLabel}</span></p>
+                            <p class="flex items-center gap-1 truncate"><i data-lucide="map-pin" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-goldTitle shrink-0"></i> <span class="truncate">${ev.venue}</span></p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-goldTitle/20 bg-[#041816]">
+                        <div class="px-2.5 py-2 sm:px-4 sm:py-3 flex flex-col justify-center">
+                            <span class="text-[9px] sm:text-[10px] uppercase tracking-wider text-[#B8AE9A] font-semibold">Mulai Dari</span>
+                            <span class="font-serif text-xs sm:text-lg font-extrabold text-goldTitle leading-tight">${H.formatRp(minPrice)}</span>
+                        </div>
+                        <a href="event-detail.html?id=${ev.id}"
+                            class="py-2 sm:py-0 bg-goldBtn hover:bg-goldBtnHover text-emeraldNav font-extrabold text-[10px] sm:text-sm tracking-wider uppercase flex items-center justify-center gap-1 sm:gap-1.5 transition">
+                            <i data-lucide="ticket" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                            Beli Tiket
+                        </a>
+                    </div>
+                </article>`;
+            }).join("");
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // ==================== 3. RENDER GRID SEMUA EVENT ====================
+        function renderEventsGrid() {
+            const container = document.getElementById("eventsGridContainer");
+            const emptyState = document.getElementById("emptyState");
+            const resultCount = document.getElementById("resultCount");
+            const activeLabel = document.getElementById("activeFilterLabel");
+            const resetBtn = document.getElementById("resetAllFiltersBtn");
+
+            const filtered = EVENTS.filter((ev) => {
+                const matchCat = filterState.category === "Semua" || ev.category === filterState.category;
+                const matchPrice = filterState.price === "all" ||
+                    (filterState.price === "free" && ev.isFree) ||
+                    (filterState.price === "paid" && !ev.isFree);
+                const q = filterState.search.trim().toLowerCase();
+                const searchable = [ev.title, ev.category, ev.city, ev.venue, ev.organizer, (ev.lineup || []).join(" ")].join(" ").toLowerCase();
+                return matchCat && matchPrice && (!q || searchable.includes(q));
+            });
+
+            resultCount.textContent = filtered.length;
+            const labels = [];
+            if (filterState.category !== "Semua") labels.push(filterState.category);
+            if (filterState.price === "free") labels.push("Gratis");
+            if (filterState.price === "paid") labels.push("Berbayar");
+            if (filterState.search.trim()) labels.push(`"${filterState.search.trim()}"`);
+            activeLabel.textContent = labels.length ? `— Filter: ${labels.join(" • ")}` : "";
+            resetBtn.classList.toggle("hidden", labels.length === 0);
+
+            if (!filtered.length) {
+                container.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            container.innerHTML = filtered.map((ev) => {
+                const minPrice = H.getMinPrice(ev);
+                const ctaLabel = ev.isAnnouncement
+                    ? "Info & Kontak"
+                    : (ev.isFree ? "Daftar Gratis" : "Beli Tiket");
+                const targetAttr = ev.isAnnouncement
+                    ? `href="javascript:void(0)" onclick="openAnnouncementModal('${ev.id}')"`
+                    : `href="event-detail.html?id=${ev.id}"`;
+                return `
+                <article class="group rounded-xl sm:rounded-2xl bg-white/95 border border-[#DFCFAE] hover:border-emeraldNav/65 shadow-sm hover:shadow-xl transition duration-300 overflow-hidden flex flex-col">
+                    <a ${targetAttr} class="relative h-44 sm:h-80 bg-[#052320] overflow-hidden block">
+                        <img src="${ev.posterUrl}" alt="" aria-hidden="true"
+                            class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-45" />
+                        <img src="${ev.posterUrl}" alt="${ev.title}"
+                            onerror="this.style.display='none'"
+                            class="relative z-10 w-full h-full object-contain group-hover:scale-[1.03] transition duration-500" />
+
+                        <div class="absolute top-2 left-2 right-2 z-20 flex flex-wrap items-center justify-between gap-1">
+                            <span class="px-2 py-0.5 rounded-full bg-goldBtn text-emeraldNav text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider shadow truncate max-w-[62%]">
+                                ${ev.category}
+                            </span>
+                            <span class="px-2 py-0.5 rounded-full ${ev.isFree ? 'bg-emerald-600 text-white' : 'bg-emeraldNav/90 text-goldTitle border border-goldTitle/45'} text-[8.5px] sm:text-[10px] font-extrabold shadow">
+                                ${ev.isFree ? 'GRATIS' : H.formatRp(minPrice)}
+                            </span>
+                        </div>
+                    </a>
+
+                    <div class="p-2.5 sm:p-4 flex-1 flex flex-col justify-between space-y-2">
+                        <div class="space-y-1.5">
+                            <p class="text-[9.5px] sm:text-[11px] font-bold text-[#9E711E] flex items-center gap-1 truncate">
+                                <i data-lucide="calendar" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"></i>
+                                <span class="truncate">${ev.dateLabel}</span>
+                            </p>
+
+                            <a ${targetAttr} class="block font-serif text-xs sm:text-lg font-bold text-emeraldNav hover:text-[#9E711E] leading-snug line-clamp-2 transition">
+                                ${ev.title}
+                            </a>
+
+                            <div class="space-y-0.5 sm:space-y-1 text-[10px] sm:text-xs text-emeraldNav/75">
+                                <p class="flex items-center gap-1 truncate">
+                                    <i data-lucide="map-pin" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#B68934] shrink-0"></i>
+                                    <span class="truncate">${ev.venue}</span>
+                                </p>
+                                <p class="hidden sm:flex items-center gap-1.5">
+                                    <i data-lucide="music" class="w-3.5 h-3.5 text-[#B68934] shrink-0"></i>
+                                    <span class="truncate">${(ev.lineup || []).slice(0, 3).join(", ")}</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="pt-1.5 sm:pt-2 mt-auto flex items-center gap-1.5 sm:gap-2">
+                            <a ${targetAttr}
+                                class="flex-1 py-2 sm:py-2.5 px-2.5 sm:px-4 rounded-lg sm:rounded-xl bg-emeraldNav hover:bg-[#0B463F] text-goldTitle text-[10px] sm:text-xs font-extrabold transition inline-flex items-center justify-center gap-1 shadow truncate">
+                                <i data-lucide="${ev.isAnnouncement ? 'info' : 'ticket'}" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"></i>
+                                <span class="truncate">${ctaLabel}</span>
+                            </a>
+                            <a href="${ev.mapUrl}" target="_blank" rel="noopener noreferrer" title="Lihat Peta"
+                                class="px-2.5 py-2 sm:px-3 sm:py-2.5 rounded-lg sm:rounded-xl bg-[#F5EBDC] hover:bg-goldBtn/40 text-emeraldNav text-[10px] sm:text-xs font-bold transition inline-flex items-center justify-center gap-1 shrink-0">
+                                <i data-lucide="navigation" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
+                                <span class="hidden sm:inline">Arah</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>`;
+            }).join("");
+
+            lucide.createIcons();
+        }
+
+        // ==================== FILTER HANDLERS ====================
+        function setActiveCategory(cat, scroll = false) {
+            filterState.category = cat;
+            document.querySelectorAll(".cat-tab").forEach((btn) => {
+                const active = btn.dataset.category === cat;
+                btn.classList.toggle("bg-emeraldNav", active);
+                btn.classList.toggle("text-goldTitle", active);
+                btn.classList.toggle("font-bold", active);
+                btn.classList.toggle("bg-white", !active);
+                btn.classList.toggle("border", !active);
+                btn.classList.toggle("border-[#D8C5A0]", !active);
+                btn.classList.toggle("text-emeraldNav", !active);
+                btn.classList.toggle("font-semibold", !active);
+            });
+            renderEventsGrid();
+            if (scroll) document.getElementById("semua-event").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function setPriceFilter(val) {
+            filterState.price = val;
+            document.querySelectorAll(".price-tab").forEach((btn) => {
+                const active = btn.dataset.priceFilter === val;
+                btn.classList.toggle("bg-emeraldNav", active);
+                btn.classList.toggle("text-goldTitle", active);
+                btn.classList.toggle("font-bold", active);
+                btn.classList.toggle("text-emeraldNav", !active);
+                btn.classList.toggle("font-semibold", !active);
+            });
+            renderEventsGrid();
+        }
+
+        function resetAllFilters() {
+            filterState = { category: "Semua", price: "all", search: "" };
+            document.getElementById("searchInput").value = "";
+            document.getElementById("clearSearchBtn").classList.add("hidden");
+            setPriceFilter("all");
+            setActiveCategory("Semua");
+        }
+
+        // ==================== DRAWER TIKET SAYA ====================
+        function updateTicketBadge() {
+            const list = H.getSavedTickets();
+            const badge = document.getElementById("savedTicketBadge");
+            badge.textContent = list.length;
+            badge.classList.toggle("hidden", list.length === 0);
+        }
+
+        function renderSavedTicketsDrawer() {
+            const list = H.getSavedTickets();
+            const container = document.getElementById("savedTicketsContainer");
+            const clearBtn = document.getElementById("clearAllTicketsBtn");
+            clearBtn.classList.toggle("hidden", list.length === 0);
+
+            if (!list.length) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="w-14 h-14 rounded-full bg-emeraldNav/10 text-emeraldNav/60 flex items-center justify-center mb-3">
+                            <i data-lucide="ticket" class="w-7 h-7"></i>
+                        </div>
+                        <p class="font-serif text-lg font-bold text-emeraldNav">Belum Ada Tiket Event</p>
+                        <p class="text-xs text-emeraldNav/65 mt-1">Pilih salah satu konser atau acara di halaman ini untuk memesan E-Ticket Barcode Anda.</p>
+                    </div>`;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = list.map((t, idx) => `
+                <div onclick="openTicketPreview(${idx})"
+                    class="p-4 rounded-2xl bg-white border border-[#DFCFAE] hover:border-emeraldNav shadow-sm cursor-pointer transition space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="font-mono text-[11px] font-bold text-[#9E711E]">${t.bookingCode}</span>
+                            <p class="font-serif text-sm font-bold text-emeraldNav leading-snug">${t.eventTitle}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="px-2 py-0.5 rounded-full bg-emeraldNav text-goldTitle text-[10px] font-bold">Barcode</span>
+                            <button type="button" onclick="event.stopPropagation(); deleteMyTicket(${idx})" title="Hapus tiket"
+                                class="w-7 h-7 rounded-full bg-red-50 hover:bg-red-600 text-red-600 hover:text-white flex items-center justify-center transition">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-xs font-bold text-emeraldNav/80">${t.qty} Tiket • ${t.tierName}</p>
+                    <div class="flex items-center justify-between text-xs text-emeraldNav/65 pt-1 border-t border-[#F0E6D2]">
+                        <span>${t.paymentMethod}</span>
+                        <span class="font-bold text-emeraldNav">${H.formatRp(t.totalAmount)}</span>
+                    </div>
+                </div>`).join("");
+            lucide.createIcons();
+        }
+
+        function openTicketPreview(idx) {
+            const t = H.getSavedTickets()[idx];
+            if (!t) return;
+            document.getElementById("savedTicketsOverlay").classList.add("hidden");
+            document.getElementById("prevStatusBadge").textContent = t.totalAmount === 0 ? "Terdaftar • RSVP Gratis" : `Lunas • ${t.paymentMethod}`;
+            document.getElementById("prevEventTitle").textContent = t.eventTitle;
+            document.getElementById("prevEventMeta").textContent = `${t.eventDate} • ${t.eventVenue}`;
+            document.getElementById("prevGiantZone").textContent = `${t.qty} TIKET • ${t.tierName.toUpperCase()}`;
+            document.getElementById("prevBuyerName").textContent = `Pemegang Tiket: ${t.buyerName}`;
+            document.getElementById("prevBookingCode").textContent = t.bookingCode;
+            document.getElementById("prevTotalAmount").textContent = H.formatRp(t.totalAmount);
+            H.drawCode39Barcode(document.getElementById("prevBarcodeCanvas"), t.bookingCode);
+            document.getElementById("prevDownloadBtn").onclick = () => H.downloadTicketPNG(t);
+
+            const modal = document.getElementById("ticketPreviewModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            lucide.createIcons();
+        }
+
+        function closeTicketPreview() {
+            const modal = document.getElementById("ticketPreviewModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function deleteMyTicket(idx) {
+            H.deleteTicket(idx);
+            updateTicketBadge();
+            renderSavedTicketsDrawer();
+        }
+
+        function clearAllMyTickets() {
+            H.clearAllTickets();
+            updateTicketBadge();
+            renderSavedTicketsDrawer();
+        }
+
+        // ==================== EVENT LISTENERS ====================
+        document.querySelectorAll(".cat-tab").forEach((b) => b.addEventListener("click", () => setActiveCategory(b.dataset.category)));
+        document.getElementById("resetAllFiltersBtn").addEventListener("click", resetAllFilters);
+
+        const searchInput = document.getElementById("searchInput");
+        const clearSearchBtn = document.getElementById("clearSearchBtn");
+        searchInput.addEventListener("input", (e) => {
+            filterState.search = e.target.value;
+            clearSearchBtn.classList.toggle("hidden", !filterState.search);
+            renderEventsGrid();
+        });
+        clearSearchBtn.addEventListener("click", () => {
+            searchInput.value = "";
+            filterState.search = "";
+            clearSearchBtn.classList.add("hidden");
+            renderEventsGrid();
+        });
+
+        const overlay = document.getElementById("savedTicketsOverlay");
+        document.getElementById("openSavedTicketsBtn").addEventListener("click", () => {
+            overlay.classList.remove("hidden");
+            renderSavedTicketsDrawer();
+        });
+        document.getElementById("closeSavedTicketsBtn").addEventListener("click", () => overlay.classList.add("hidden"));
+        overlay.addEventListener("click", (e) => { if (e.target === overlay) overlay.classList.add("hidden"); });
+        document.getElementById("ticketPreviewModal").addEventListener("click", (e) => { if (e.target.id === "ticketPreviewModal") closeTicketPreview(); });
+        const mobBtn = document.getElementById("mobileMenuBtn");
+        const mobMenu = document.getElementById("mobileMenu");
+        if (mobBtn && mobMenu) {
+            mobBtn.addEventListener("click", () => mobMenu.classList.toggle("hidden"));
+        }
+
+        // INISIALISASI
+        H.renderPartnerMarquee("partnerMarqueeTrack");
+        initBannerSlider();
+        renderFeaturedEvents();
+        renderEventsGrid();
+        updateTicketBadge();
+        lucide.createIcons();
+        syncEventsFromSupabase();
+
+        function openAnnouncementModal(eventId) {
+            const ev = (window.LG_EVENTS || []).find((item) => item.id === eventId);
+            if (!ev) return;
+
+            document.getElementById("annBadge").textContent = ev.badge || "Pengumuman Event";
+            document.getElementById("annCategory").textContent = ev.category;
+            document.getElementById("annTitle").textContent = ev.title;
+            document.getElementById("annOrganizer").textContent = `Penyelenggara: ${ev.organizer}`;
+            document.getElementById("annDate").textContent = ev.dateLabel;
+            document.getElementById("annTime").textContent = ev.timeLabel;
+            document.getElementById("annVenue").textContent = ev.venue;
+            document.getElementById("annDescription").textContent = ev.description;
+            document.getElementById("annMapBtn").href = ev.mapUrl || "#";
+
+            const posterEl = document.getElementById("annPosterImg");
+            if (ev.posterUrl) {
+                posterEl.src = ev.posterUrl;
+                posterEl.classList.remove("hidden");
+            } else {
+                posterEl.classList.add("hidden");
+            }
+
+            const speakersBox = document.getElementById("annSpeakersBox");
+            if (ev.speakers && ev.speakers.length) {
+                speakersBox.classList.remove("hidden");
+                document.getElementById("annSpeakersList").innerHTML = ev.speakers.map((s) =>
+                    `<span class="px-3 py-1 rounded-full bg-white/[0.06] border border-goldTitle/30 text-goldTitle text-xs font-semibold">${s}</span>`
+                ).join("");
+            } else {
+                speakersBox.classList.add("hidden");
+            }
+
+            const contactBox = document.getElementById("annContactBox");
+            if (ev.contactPerson) {
+                contactBox.classList.remove("hidden");
+                document.getElementById("annContactText").textContent = ev.contactPerson;
+            } else {
+                contactBox.classList.add("hidden");
+            }
+
+            const waBtn = document.getElementById("annWaBtn");
+            if (ev.whatsappUrl) {
+                waBtn.href = ev.whatsappUrl;
+                waBtn.classList.remove("hidden");
+            } else {
+                waBtn.classList.add("hidden");
+            }
+
+            const igBtn = document.getElementById("annIgBtn");
+            if (ev.socialUrl || ev.socialHandle) {
+                const cleanIg = (ev.socialHandle || "").replace(/^@+/, "");
+                igBtn.href = ev.socialUrl || `https://www.instagram.com/${cleanIg}/`;
+                document.getElementById("annIgLabel").textContent = cleanIg ? `@${cleanIg}` : "Instagram";
+                igBtn.classList.remove("hidden");
+            } else {
+                igBtn.classList.add("hidden");
+            }
+
+            const webBtn = document.getElementById("annWebBtn");
+            if (ev.websiteUrl) {
+                webBtn.href = ev.websiteUrl;
+                webBtn.classList.remove("hidden");
+            } else {
+                webBtn.classList.add("hidden");
+            }
+
+            const modal = document.getElementById("announcementModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeAnnouncementModal() {
+            const modal = document.getElementById("announcementModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        const annModalEl = document.getElementById("announcementModal");
+        if (annModalEl) {
+            annModalEl.addEventListener("click", (e) => {
+                if (e.target.id === "announcementModal") closeAnnouncementModal();
+            });
+        }
+    </script>
+    <script>
+        (function initLampungGalleryNavbar() {
+            const navContainer = document.getElementById("lgMainNav");
+            const activePill = document.getElementById("lgNavActivePill");
+            const desktopLinks = document.querySelectorAll("#lgMainNav .lg-nav-link");
+            const mobileLinks = document.querySelectorAll("#lgMobileNav .lg-m-link");
+
+            function getCurrentPageKey() {
+                const hash = window.location.hash.toLowerCase();
+                const pathParts = window.location.pathname.split("/");
+                const fileName = (pathParts[pathParts.length - 1] || "index.html").toLowerCase();
+
+                if (fileName === "index.html" && hash === "#history") {
+                    return "#history";
+                }
+                return fileName === "" ? "index.html" : fileName;
+            }
+
+            function movePillTo(targetEl, instant = false) {
+                if (!navContainer || !activePill || !targetEl) return;
+                if (instant) activePill.style.transition = "none";
+
+                const navRect = navContainer.getBoundingClientRect();
+                const linkRect = targetEl.getBoundingClientRect();
+                const offsetLeft = linkRect.left - navRect.left;
+
+                activePill.style.width = `${linkRect.width}px`;
+                activePill.style.transform = `translateX(${offsetLeft}px)`;
+                activePill.style.opacity = "1";
+
+                if (instant) {
+                    activePill.offsetHeight;
+                    activePill.style.transition = "";
+                }
+            }
+
+            function applyActiveNav(instant = false) {
+                const currentKey = getCurrentPageKey();
+                let activeDesktopLink = null;
+
+                desktopLinks.forEach((link) => {
+                    const keys = (link.getAttribute("data-nav-key") || "").split(",");
+                    const isMatch = keys.includes(currentKey);
+                    link.classList.toggle("is-active", isMatch);
+                    if (isMatch) activeDesktopLink = link;
+                });
+
+                mobileLinks.forEach((mlink) => {
+                    const keys = (mlink.getAttribute("data-nav-key") || "").split(",");
+                    const isMatch = keys.includes(currentKey);
+                    if (isMatch) {
+                        mlink.classList.add("bg-goldTitle", "text-emeraldDeep", "font-extrabold", "shadow");
+                        mlink.classList.remove("text-creamSurface/85");
+                        mlink.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+                    } else {
+                        mlink.classList.remove("bg-goldTitle", "text-emeraldDeep", "font-extrabold", "shadow");
+                        mlink.classList.add("text-creamSurface/85");
+                    }
+                });
+
+                if (activeDesktopLink) {
+                    movePillTo(activeDesktopLink, instant);
+                } else if (activePill) {
+                    activePill.style.opacity = "0";
+                }
+
+                desktopLinks.forEach((link) => {
+                    link.onmouseenter = () => movePillTo(link, false);
+                });
+                if (navContainer) {
+                    navContainer.onmouseleave = () => {
+                        if (activeDesktopLink) movePillTo(activeDesktopLink, false);
+                    };
+                }
+            }
+
+            window.addEventListener("DOMContentLoaded", () => applyActiveNav(true));
+            window.addEventListener("load", () => applyActiveNav(true));
+            window.addEventListener("resize", () => applyActiveNav(true));
+            window.addEventListener("hashchange", () => applyActiveNav(false));
+        })();
+    </script>
+
+</body>
+
+</html>

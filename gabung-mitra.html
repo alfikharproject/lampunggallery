@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gabung Mitra — Lampung Gallery</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldNav: '#08332F',
+                        goldBtn: '#E9C985',
+                        goldBtnHover: '#DFBA6B',
+                        goldTitle: '#F2D28B',
+                        creamSurface: '#F8F1E3',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .mandala-bg {
+            background-color: #F8F1E3;
+            background-image:
+                linear-gradient(to bottom, rgba(248, 241, 227, 0.90), rgba(248, 241, 227, 0.94)),
+                url('images/bg-mandala.jfif');
+            background-repeat: repeat;
+            background-size: 420px;
+        }
+    </style>
+</head>
+
+<body class="bg-creamSurface text-emeraldNav font-sans antialiased overflow-x-clip">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="sticky top-0 z-50 bg-emeraldNav/95 backdrop-blur-md border-b border-goldTitle/20 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+
+            <!-- Kiri: Logo -->
+            <a href="index.html" class="flex items-center gap-3 group">
+                <img src="images/logosiger.png" alt="Logo Siger Lampung Gallery"
+                    class="h-11 w-auto object-contain drop-shadow-md group-hover:scale-105 transition" />
+                <div class="leading-tight">
+                    <span class="block font-serif text-lg sm:text-xl font-bold text-[#FAF3E0] tracking-wide">
+                        Lampung
+                    </span>
+                    <span class="block font-serif text-sm sm:text-base font-semibold text-goldTitle -mt-1">
+                        Gallery
+                    </span>
+                </div>
+            </a>
+
+            <!-- Tengah: 5 Menu Utama (Netral, Hover Kuning) -->
+            <nav class="hidden lg:flex items-center gap-1.5">
+                <a href="product.html"
+                    class="px-4 py-2 rounded-full text-sm font-medium text-[#F5EFE2] hover:bg-goldBtn hover:text-emeraldNav hover:font-bold transition">
+                    Product
+                </a>
+                <a href="event.html"
+                    class="px-4 py-2 rounded-full text-sm font-medium text-[#F5EFE2] hover:bg-goldBtn hover:text-emeraldNav hover:font-bold transition">
+                    Event
+                </a>
+                <a href="tourism.html"
+                    class="px-4 py-2 rounded-full text-sm font-medium text-[#F5EFE2] hover:bg-goldBtn hover:text-emeraldNav hover:font-bold transition">
+                    Tourism
+                </a>
+                <a href="academy.html"
+                    class="px-4 py-2 rounded-full text-sm font-medium text-[#F5EFE2] hover:bg-goldBtn hover:text-emeraldNav hover:font-bold transition">
+                    Akademi
+                </a>
+                <a href="index.html#history"
+                    class="px-4 py-2 rounded-full text-sm font-medium text-[#F5EFE2] hover:bg-goldBtn hover:text-emeraldNav hover:font-bold transition">
+                    History
+                </a>
+            </nav>
+
+            <!-- Kanan: Tombol Kembali + Gabung Mitra (Aktif) -->
+            <div class="flex items-center gap-3">
+                <a href="index.html"
+                    class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium text-[#FAF3E0] hover:text-goldTitle hover:bg-white/10 transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    Beranda
+                </a>
+                <span class="px-5 py-2 rounded-full bg-goldBtn text-emeraldNav text-sm font-bold shadow-sm">
+                    Gabung Mitra
+                </span>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- ==================== HERO BANNER PENDAFTARAN ==================== -->
+    <section class="relative bg-emeraldNav text-[#FAF3E0] py-14 sm:py-16 overflow-hidden">
+        <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-goldBtn/15 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-goldBtn/10 blur-3xl">
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-goldBtn/15 border border-goldTitle/35 text-xs font-bold uppercase tracking-[0.18em] text-goldTitle mb-4">
+                <i data-lucide="handshake" class="w-4 h-4"></i>
+                Kemitraan Ekosistem Lampung Gallery
+            </span>
+
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold text-[#FAF3E0] leading-tight">
+                Tumbuh Bersama <span class="text-goldTitle">Bumi Ruwa Jurai</span>
+            </h1>
+
+            <p class="mt-4 text-sm sm:text-base text-[#D6CBB4] max-w-2xl mx-auto leading-relaxed">
+                Daftarkan UMKM, kuliner khas, event seni & musik, destinasi wisata, atau komunitas budaya Anda untuk
+                menjangkau audiens lebih luas dalam satu etalase digital Provinsi Lampung.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== KONTEN UTAMA: INFO + FORMULIR ==================== -->
+    <main class="mandala-bg py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+                <!-- KOLOM KIRI: KEUNTUNGAN & ALUR KEMITRAAN -->
+                <aside class="lg:col-span-5 space-y-6">
+
+                    <!-- Kartu Keuntungan -->
+                    <div
+                        class="rounded-3xl bg-emeraldNav text-[#FAF3E0] p-7 sm:p-8 shadow-xl border border-goldTitle/25">
+                        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-goldTitle mb-2">
+                            Mengapa Bergabung?
+                        </p>
+                        <h2 class="font-serif text-2xl font-bold mb-6">
+                            Manfaat Menjadi Mitra Resmi
+                        </h2>
+
+                        <ul class="space-y-5 text-sm">
+                            <li class="flex items-start gap-3.5">
+                                <span
+                                    class="w-9 h-9 rounded-xl bg-goldBtn/15 border border-goldTitle/30 text-goldTitle flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="store" class="w-4 h-4"></i>
+                                </span>
+                                <div>
+                                    <h3 class="font-bold text-[#FAF3E0]">Etalase Produk & Event Terkurasi</h3>
+                                    <p class="text-xs text-[#D6CBB4] mt-1 leading-relaxed">
+                                        Karya UMKM (Tapis, kerajinan, kuliner khas) maupun jadwal konser & pameran seni
+                                        tampil profesional di hadapan wisatawan dan pembeli nasional.
+                                    </p>
+                                </div>
+                            </li>
+
+                            <li class="flex items-start gap-3.5">
+                                <span
+                                    class="w-9 h-9 rounded-xl bg-goldBtn/15 border border-goldTitle/30 text-goldTitle flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                </span>
+                                <div>
+                                    <h3 class="font-bold text-[#FAF3E0]">Lencana Mitra Terverifikasi</h3>
+                                    <p class="text-xs text-[#D6CBB4] mt-1 leading-relaxed">
+                                        Meningkatkan kepercayaan pelanggan dengan verifikasi keaslian usaha lokal dan
+                                        penyelenggara resmi di 15 Kabupaten/Kota.
+                                    </p>
+                                </div>
+                            </li>
+
+                            <li class="flex items-start gap-3.5">
+                                <span
+                                    class="w-9 h-9 rounded-xl bg-goldBtn/15 border border-goldTitle/30 text-goldTitle flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="megaphone" class="w-4 h-4"></i>
+                                </span>
+                                <div>
+                                    <h3 class="font-bold text-[#FAF3E0]">Promosi Lintas Pilar</h3>
+                                    <p class="text-xs text-[#D6CBB4] mt-1 leading-relaxed">
+                                        Terhubung langsung dengan konten Tourism, Event, dan History sehingga menarik
+                                        pengunjung yang tepat sasaran.
+                                    </p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Kartu Alur Verifikasi -->
+                    <div class="rounded-3xl bg-white/90 backdrop-blur-sm p-7 border border-[#D8C5A0] shadow-md">
+                        <h3 class="font-serif text-xl font-bold text-emeraldNav mb-4">
+                            Alur Pendaftaran (3 Langkah)
+                        </h3>
+                        <ol class="space-y-3.5 text-sm text-emeraldNav/85">
+                            <li class="flex items-center gap-3">
+                                <span
+                                    class="w-7 h-7 rounded-full bg-emeraldNav text-goldTitle font-bold text-xs flex items-center justify-center shrink-0">1</span>
+                                <span>Isi formulir pendaftaran mitra di samping dengan data usaha/event yang
+                                    valid.</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span
+                                    class="w-7 h-7 rounded-full bg-emeraldNav text-goldTitle font-bold text-xs flex items-center justify-center shrink-0">2</span>
+                                <span>Tim kurasi Lampung Gallery meninjau profil maksimal <strong>2×24 jam
+                                        kerja</strong>.</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span
+                                    class="w-7 h-7 rounded-full bg-emeraldNav text-goldTitle font-bold text-xs flex items-center justify-center shrink-0">3</span>
+                                <span>Produk, event, atau destinasi Anda tayang resmi di portal Lampung Gallery.</span>
+                            </li>
+                        </ol>
+                    </div>
+
+                </aside>
+
+                <!-- KOLOM KANAN: FORMULIR PENDAFTARAN MITRA -->
+                <section class="lg:col-span-7">
+                    <div class="rounded-3xl bg-white/95 backdrop-blur-md p-6 sm:p-9 border border-[#D8C5A0] shadow-xl">
+
+                        <div class="border-b border-[#E5D7BC] pb-5 mb-6">
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-emeraldNav">
+                                Formulir Pendaftaran Mitra
+                            </h2>
+                            <p class="text-xs sm:text-sm text-emeraldNav/70 mt-1">
+                                Lengkapi informasi di bawah ini. Tanda (<span class="text-red-600 font-bold">*</span>)
+                                wajib diisi.
+                            </p>
+                        </div>
+
+                        <form id="mitraForm" class="space-y-6">
+
+                            <!-- 1. Kategori Mitra (Radio Card) -->
+                            <div>
+                                <label class="block text-sm font-bold text-emeraldNav mb-2.5">
+                                    Pilih Kategori Kemitraan <span class="text-red-600">*</span>
+                                </label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="kategori" value="UMKM, Kuliner & Produk Lokal"
+                                            class="peer sr-only" checked />
+                                        <div
+                                            class="p-3.5 rounded-2xl border-2 border-[#E2D4B7] bg-[#FCF9F2] peer-checked:border-emeraldNav peer-checked:bg-emeraldNav/5 transition flex items-center gap-3">
+                                            <span
+                                                class="w-9 h-9 rounded-xl bg-emeraldNav text-goldTitle flex items-center justify-center shrink-0">
+                                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                            </span>
+                                            <div>
+                                                <span class="block text-sm font-bold text-emeraldNav">Product &
+                                                    Kuliner</span>
+                                                <span class="block text-[11px] text-emeraldNav/70">Tapis, kerajinan,
+                                                    kopi, kuliner khas</span>
+                                            </div>
+                                        </div>
+                                    </label>
+
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="kategori" value="Event & Festival"
+                                            class="peer sr-only" />
+                                        <div
+                                            class="p-3.5 rounded-2xl border-2 border-[#E2D4B7] bg-[#FCF9F2] peer-checked:border-emeraldNav peer-checked:bg-emeraldNav/5 transition flex items-center gap-3">
+                                            <span
+                                                class="w-9 h-9 rounded-xl bg-emeraldNav text-goldTitle flex items-center justify-center shrink-0">
+                                                <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                                            </span>
+                                            <div>
+                                                <span class="block text-sm font-bold text-emeraldNav">Event &
+                                                    Festival</span>
+                                                <span class="block text-[11px] text-emeraldNav/70">Konser musik, pameran
+                                                    seni, bazar</span>
+                                            </div>
+                                        </div>
+                                    </label>
+
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="kategori" value="Tourism & Penginapan"
+                                            class="peer sr-only" />
+                                        <div
+                                            class="p-3.5 rounded-2xl border-2 border-[#E2D4B7] bg-[#FCF9F2] peer-checked:border-emeraldNav peer-checked:bg-emeraldNav/5 transition flex items-center gap-3">
+                                            <span
+                                                class="w-9 h-9 rounded-xl bg-emeraldNav text-goldTitle flex items-center justify-center shrink-0">
+                                                <i data-lucide="map-pinned" class="w-4 h-4"></i>
+                                            </span>
+                                            <div>
+                                                <span class="block text-sm font-bold text-emeraldNav">Tourism &
+                                                    Wisata</span>
+                                                <span class="block text-[11px] text-emeraldNav/70">Destinasi, tur lokal,
+                                                    homestay</span>
+                                            </div>
+                                        </div>
+                                    </label>
+
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="kategori" value="Komunitas & Akademi Budaya"
+                                            class="peer sr-only" />
+                                        <div
+                                            class="p-3.5 rounded-2xl border-2 border-[#E2D4B7] bg-[#FCF9F2] peer-checked:border-emeraldNav peer-checked:bg-emeraldNav/5 transition flex items-center gap-3">
+                                            <span
+                                                class="w-9 h-9 rounded-xl bg-emeraldNav text-goldTitle flex items-center justify-center shrink-0">
+                                                <i data-lucide="book-open-text" class="w-4 h-4"></i>
+                                            </span>
+                                            <div>
+                                                <span class="block text-sm font-bold text-emeraldNav">Budaya &
+                                                    Akademi</span>
+                                                <span class="block text-[11px] text-emeraldNav/70">Sanggar seni,
+                                                    pengajar aksara</span>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- 2. Nama Usaha & Penanggung Jawab -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="namaUsaha" class="block text-sm font-semibold text-emeraldNav mb-1.5">
+                                        Nama Usaha / EO / Instansi <span class="text-red-600">*</span>
+                                    </label>
+                                    <input id="namaUsaha" type="text" required
+                                        placeholder="Contoh: Galeri Tapis Inuh Pringsewu"
+                                        class="w-full px-4 py-2.5 rounded-xl border border-[#D8C5A0] bg-[#FCF9F2] text-sm text-emeraldNav focus:outline-none focus:ring-2 focus:ring-emeraldNav/30 focus:border-emeraldNav transition" />
+                                </div>
+
+                                <div>
+                                    <label for="namaPic" class="block text-sm font-semibold text-emeraldNav mb-1.5">
+                                        Nama Penanggung Jawab (PIC) <span class="text-red-600">*</span>
+                                    </label>
+                                    <input id="namaPic" type="text" required
+                                        placeholder="Nama lengkap pemilik / koordinator"
+                                        class="w-full px-4 py-2.5 rounded-xl border border-[#D8C5A0] bg-[#FCF9F2] text-sm text-emeraldNav focus:outline-none focus:ring-2 focus:ring-emeraldNav/30 focus:border-emeraldNav transition" />
+                                </div>
+                            </div>
+
+                            <!-- 3. WhatsApp & Email -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="whatsapp" class="block text-sm font-semibold text-emeraldNav mb-1.5">
+                                        Nomor WhatsApp Aktif <span class="text-red-600">*</span>
+                                    </label>
+                                    <input id="whatsapp" type="tel" required placeholder="0812-xxxx-xxxx"
+                                        class="w-full px-4 py-2.5 rounded-xl border border-[#D8C5A0] bg-[#FCF9F2] text-sm text-emeraldNav focus:outline-none focus:ring-2 focus:ring-emeraldNav/30 focus:border-emeraldNav transition" />
+                                </div>
+
+                                <div>
+                                    <label for="email" class="block text-sm font-semibold text-emeraldNav mb-1.5">
+                                        Alamat Email <span class="text-red-600">*</span>
+                                    </label>
+                                    <input id="email" type="email" required placeholder="nama@usaha.com"
+                                        class="w-full px-4 py-2.5 rounded-xl border border-[#D8C5A0] bg-[#FCF9F2] text-sm text-emeraldNav focus:outline-none focus:ring-2 focus:ring-emeraldNav/30 focus:border-emeraldNav transition" />
+                                </div>
+                            </div>
+
+                            <!-- 4. Kabupaten / Kota & Media Sosial -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="kabupaten" class="block text-sm font-semibold text-emeraldNav mb-1.5">
+                                        Kabupaten / Kota <span class="text-red-600">*</span>
+                                    </label>
+                                    <select id="kabupaten" required
+                                        class="w-full px-4 py-2.5 rounded-xl border border-[#D8C5A0] bg-[#FCF9F2] text-sm text-emeraldNav focus:outline-none focus:ring-2 focus:ring-emeraldNav/30 focus:border-emeraldNav transition">
+                                        <option value="" disabled selected>-- Pilih Wilayah di Lampung --</option>
+                                        <option>Kota Bandar Lampung</option>
+                                        <option>Kota Metro</option>
+                                        <option>Kabupaten Lampung Selatan</option>
+                                        <option>Kabupaten Lampung Tengah</option>
+                                        <option>Kabupaten Lampung Utara</option>
+                                        <option>Kabupaten Lampung Barat</option>
+                                        <option>Kabupaten Lampung Timur</option>
+                                        <option>Kabupaten Pesawaran</option>
+                                        <option>Kabupaten Pringsewu</option>
+                                        <option>Kabupaten Tanggamus</option>
+                                        <option>Kabupaten Pesisir Barat</option>
+                                        <option>Kabupaten Tulang Bawang</option>
+                                        <option>Kabupaten Tulang Bawang Barat</option>
+                                        <option>Kabupaten Way Kanan</option>
+                                        <option>Kabupaten Mesuji</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="sosmed" class="block text-sm font-semibold text-emeraldNav mb-1.5">
+                                        Instagram / Website / Katalog
+                                    </label>
+                                    <input id="sosmed" type="text" placeholder="Contoh: @tapisinuh_lampung"
+                                        class="w-full px-4 py-2.5 rounded-xl border border-[#D8C5A0] bg-[#FCF9F2] text-sm text-emeraldNav focus:outline-none focus:ring-2 focus:ring-emeraldNav/30 focus:border-emeraldNav transition" />
+                                </div>
+                            </div>
+
+                            <!-- 5. Alamat Lengkap -->
+                            <div>
+                                <label for="alamat" class="block text-sm font-semibold text-emeraldNav mb-1.5">
+                                    Alamat Lengkap Usaha / Lokasi Event <span class="text-red-600">*</span>
+                                </label>
+                                <input id="alamat" type="text" required placeholder="Jalan, Kecamatan, Desa/Kelurahan"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-[#D8C5A0] bg-[#FCF9F2] text-sm text-emeraldNav focus:outline-none focus:ring-2 focus:ring-emeraldNav/30 focus:border-emeraldNav transition" />
+                            </div>
+
+                            <!-- 6. Deskripsi Singkat -->
+                            <div>
+                                <label for="deskripsi" class="block text-sm font-semibold text-emeraldNav mb-1.5">
+                                    Deskripsi Singkat Produk / Event / Wisata <span class="text-red-600">*</span>
+                                </label>
+                                <textarea id="deskripsi" rows="4" required
+                                    placeholder="Ceritakan keunggulan produk, jadwal acara, kisaran harga, atau daya tarik utama Anda..."
+                                    class="w-full px-4 py-2.5 rounded-xl border border-[#D8C5A0] bg-[#FCF9F2] text-sm text-emeraldNav focus:outline-none focus:ring-2 focus:ring-emeraldNav/30 focus:border-emeraldNav transition"></textarea>
+                            </div>
+
+                            <!-- 7. Unggah Logo / Foto Sampel -->
+                            <div>
+                                <label class="block text-sm font-semibold text-emeraldNav mb-1.5">
+                                    Unggah Logo atau Foto Sampel (Opsional)
+                                </label>
+                                <label for="fotoSampel"
+                                    class="flex flex-col items-center justify-center w-full h-28 rounded-2xl border-2 border-dashed border-[#CBB489] bg-[#FCF9F2] hover:bg-goldBtn/10 cursor-pointer transition px-4 text-center">
+                                    <i data-lucide="upload-cloud" class="w-6 h-6 text-emeraldNav/70 mb-1.5"></i>
+                                    <span id="fileNameLabel" class="text-xs font-medium text-emeraldNav/80">
+                                        Klik untuk memilih file gambar (JPG, PNG — Maks. 5 MB)
+                                    </span>
+                                    <input id="fotoSampel" type="file" accept="image/*" class="hidden" />
+                                </label>
+                            </div>
+
+                            <!-- 8. Persetujuan -->
+                            <div class="flex items-start gap-2.5 pt-1">
+                                <input id="setuju" type="checkbox" required
+                                    class="mt-1 w-4 h-4 rounded border-[#CBB489] accent-emeraldNav cursor-pointer" />
+                                <label for="setuju" class="text-xs text-emeraldNav/80 leading-relaxed cursor-pointer">
+                                    Saya menyatakan bahwa data yang diisikan adalah benar dan bersedia mengikuti proses
+                                    kurasi serta ketentuan kemitraan <strong>Lampung Gallery</strong>.
+                                </label>
+                            </div>
+
+                            <!-- Tombol Submit -->
+                            <div class="pt-2">
+                                <button type="submit"
+                                    class="w-full py-3.5 px-6 rounded-full bg-emeraldNav hover:bg-[#0B4640] text-goldTitle font-bold text-sm sm:text-base shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                    Kirim Pendaftaran Mitra
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER RINGKAS ==================== -->
+    <footer class="bg-emeraldNav text-[#D6CBB4] border-t border-goldTitle/20 py-8">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <p>© 2026 <strong class="text-goldTitle">Lampung Gallery</strong> — Ekosistem Digital Bumi Ruwa Jurai.</p>
+            <a href="index.html" class="hover:text-goldTitle transition inline-flex items-center gap-1.5">
+                <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                Kembali ke Halaman Utama
+            </a>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL KONFIRMASI SUKSES ==================== -->
+    <div id="successModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div
+            class="bg-[#FAF3E0] text-emeraldNav rounded-3xl max-w-md w-full p-7 sm:p-8 border-2 border-goldBtn shadow-2xl text-center">
+            <div
+                class="w-16 h-16 rounded-full bg-emeraldNav text-goldTitle mx-auto flex items-center justify-center mb-4 shadow-lg">
+                <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold">Pendaftaran Diterima!</h3>
+            <p id="modalSummaryText" class="text-sm text-emeraldNav/80 mt-2 leading-relaxed">
+                Terima kasih telah mendaftar sebagai mitra Lampung Gallery. Tim kurasi kami akan segera menghubungi
+                Anda.
+            </p>
+
+            <div class="mt-6 flex flex-col gap-2.5">
+                <a id="waConfirmBtn" href="#" target="_blank"
+                    class="w-full py-3 px-5 rounded-full bg-emeraldNav hover:bg-[#0B4640] text-goldTitle font-bold text-sm transition inline-flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    Konfirmasi via WhatsApp Admin
+                </a>
+                <button id="closeModalBtn" type="button"
+                    class="w-full py-2.5 px-5 rounded-full border border-emeraldNav/25 hover:bg-emeraldNav/10 text-emeraldNav font-semibold text-sm transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Preview nama file yang diunggah
+        const fotoInput = document.getElementById('fotoSampel');
+        const fileNameLabel = document.getElementById('fileNameLabel');
+        fotoInput.addEventListener('change', () => {
+            if (fotoInput.files.length > 0) {
+                fileNameLabel.textContent = `File terpilih: ${fotoInput.files[0].name}`;
+                fileNameLabel.classList.add('text-emeraldNav', 'font-bold');
+            }
+        });
+
+        // Handle Submit Formulir + Integrasi Link WhatsApp Admin
+        const mitraForm = document.getElementById('mitraForm');
+        const successModal = document.getElementById('successModal');
+        const modalSummaryText = document.getElementById('modalSummaryText');
+        const waConfirmBtn = document.getElementById('waConfirmBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        // Ganti nomor WA Admin di sini (format 628xxx tanpa tanda +)
+        const ADMIN_WA = "6281234567890";
+
+        mitraForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const kategori = document.querySelector('input[name="kategori"]:checked').value;
+            const namaUsaha = document.getElementById('namaUsaha').value.trim();
+            const namaPic = document.getElementById('namaPic').value.trim();
+            const whatsapp = document.getElementById('whatsapp').value.trim();
+            const kabupaten = document.getElementById('kabupaten').value;
+            const deskripsi = document.getElementById('deskripsi').value.trim();
+
+            modalSummaryText.innerHTML =
+                `Data <strong>${namaUsaha}</strong> (${kategori} — ${kabupaten}) telah tercatat. Anda juga dapat langsung mengirim ringkasan ini ke WhatsApp Admin agar lebih cepat diverifikasi.`;
+
+            const pesanWA = encodeURIComponent(
+                `Halo Admin Lampung Gallery,\nSaya ingin mendaftar sebagai Mitra:\n\n` +
+                `• Kategori: ${kategori}\n` +
+                `• Nama Usaha/Event: ${namaUsaha}\n` +
+                `• PIC: ${namaPic}\n` +
+                `• Wilayah: ${kabupaten}\n` +
+                `• No. WA: ${whatsapp}\n` +
+                `• Deskripsi: ${deskripsi}`
+            );
+
+            waConfirmBtn.href = `https://wa.me/${ADMIN_WA}?text=${pesanWA}`;
+
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            successModal.classList.add('hidden');
+            successModal.classList.remove('flex');
+            mitraForm.reset();
+            fileNameLabel.textContent = 'Klik untuk memilih file gambar (JPG, PNG — Maks. 5 MB)';
+        });
+    </script>
+</body>
+
+</html>

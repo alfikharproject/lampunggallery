@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Direktori Brand & Karya UMKM — Lampung Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Supabase JS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldNav: "#08332F",
+                        emeraldDeep: "#031917",
+                        creamSurface: "#FAF3E0",
+                        goldTitle: "#E9C985",
+                        goldBtn: "#D4AF37",
+                    },
+                    fontFamily: {
+                        serif: ["Cinzel", "serif"],
+                        sans: ["Plus Jakarta Sans", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+
+<body class="bg-creamSurface text-emeraldNav font-sans antialiased overflow-x-clip">
+    <!-- NAVBAR -->
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-40 bg-emeraldNav/95 backdrop-blur-md border-b border-goldTitle/20 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+                <img src="images/logosiger.png" alt="Logo Siger Lampung Gallery"
+                    class="h-9 sm:h-11 w-auto object-contain drop-shadow-md group-hover:scale-105 transition" />
+                <div class="leading-tight">
+                    <span
+                        class="block font-serif text-base sm:text-xl font-bold text-[#FAF3E0] tracking-wide">Lampung</span>
+                    <span
+                        class="block font-serif text-xs sm:text-base font-semibold text-goldTitle -mt-1">Gallery</span>
+                </div>
+            </a>
+
+            <!-- NAVIGASI DESKTOP DENGAN SLIDING GOLD PILL -->
+            <nav id="lgMainNav" class="hidden md:flex lg-nav-shell text-sm lg:text-[15px]">
+                <span id="lgNavActivePill" class="lg-nav-pill"></span>
+                <a href="index.html" data-nav-key="index.html" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>Beranda</span>
+                </a>
+                <a href="product.html" data-nav-key="product.html" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>Product</span>
+                </a>
+                <a href="event.html" data-nav-key="event.html,event-detail.html" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>Event</span>
+                </a>
+                <a href="tourism.html" data-nav-key="tourism.html" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>Tourism</span>
+                </a>
+                <a href="academy.html" data-nav-key="academy.html" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>Akademi</span>
+                </a>
+                <a href="index.html#history" data-nav-key="#history" class="lg-nav-link">
+                    <span class="lg-nav-dot"></span><span>History</span>
+                </a>
+            </nav>
+
+            <!-- KANAN: TOMBOL PRODUK KAMU + HAMBURGER MOBILE -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="openFavoritesModal()"
+                    class="px-3 py-2 rounded-xl bg-goldBtn hover:bg-goldTitle text-emeraldNav text-xs font-extrabold inline-flex items-center gap-1.5 shadow transition">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 fill-current"></i>
+                    <span>Favorit</span>
+                    <span id="favCountBadge"
+                        class="px-1.5 py-0.5 rounded-full bg-emeraldNav text-goldTitle text-[10px] font-extrabold leading-none">0</span>
+                </button>
+
+                <button id="prodMobileMenuBtn" type="button" aria-label="Buka Menu Navigasi"
+                    class="md:hidden w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-goldTitle/35 text-goldTitle flex items-center justify-center transition">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- DRAWER MENU MOBILE -->
+        <div id="prodMobileDrawer"
+            class="hidden md:hidden border-t border-goldTitle/20 bg-emeraldDeep/98 backdrop-blur-md px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
+            <div id="lgMobileNav" class="flex flex-col space-y-1">
+                <a href="index.html" data-nav-key="index.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Beranda</a>
+                <a href="product.html" data-nav-key="product.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Product
+                    UMKM</a>
+                <a href="event.html" data-nav-key="event.html,event-detail.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Event
+                    & Festival</a>
+                <a href="tourism.html" data-nav-key="tourism.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Tourism
+                    & Pantai</a>
+                <a href="academy.html" data-nav-key="academy.html"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">Lampung
+                    Academy</a>
+                <a href="index.html#history" data-nav-key="#history"
+                    class="lg-m-link block px-4 py-2.5 rounded-xl text-sm font-bold text-creamSurface/90 transition">History
+                    Lampung</a>
+            </div>
+            <div class="pt-2 mt-2 border-t border-white/10">
+                <a href="gabung-mitra.html"
+                    class="block w-full py-2.5 rounded-xl bg-goldBtn text-emeraldNav text-center text-xs font-extrabold uppercase tracking-wider shadow">
+                    Daftarkan Brand / UMKM
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER DIREKTORI BRAND (PADAT DI HP, MEGAH DI DESKTOP) -->
+    <section
+        class="relative bg-emeraldDeep text-creamSurface border-b border-goldTitle/25 overflow-hidden min-h-[190px] sm:min-h-[380px] flex items-center">
+        <img src="images/productbanner.jpeg" alt="Banner Produk Wastra, Kriya, dan Kopi Lampung"
+            class="absolute inset-0 w-full h-full object-cover object-right sm:object-center" />
+
+        <div
+            class="absolute inset-0 bg-gradient-to-r from-emeraldDeep/95 via-emeraldDeep/80 to-emeraldDeep/35 sm:to-transparent">
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-12 w-full">
+            <div class="max-w-xl space-y-2 sm:space-y-3.5">
+                <div
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-goldBtn/20 border border-goldTitle/40 text-goldTitle text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest backdrop-blur-xs">
+                    <i data-lucide="sparkles" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
+                    Etalase Brand & Direktori UMKM
+                </div>
+
+                <h1 class="font-serif text-xl sm:text-5xl font-extrabold text-goldTitle leading-snug sm:leading-tight">
+                    Kenali Kreator & Karya Unggulan UMKM Lampung
+                </h1>
+
+                <p class="text-xs sm:text-base text-creamSurface/85 leading-relaxed line-clamp-2 sm:line-clamp-none">
+                    Mengenalkan profil toko terkurasi beserta cuplikan produk unggulannya—mulai dari wastra batik
+                    autentik, kriya, hingga kuliner khas yang terhubung langsung ke akun resmi masing-masing brand.
+                </p>
+
+                <!-- 3 Pill Fitur hanya muncul di Tablet/Desktop agar layar HP langsung tampilkan katalog -->
+                <div
+                    class="hidden sm:flex flex-wrap items-center gap-2 pt-1.5 text-xs font-semibold text-creamSurface/95">
+                    <span
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emeraldDeep/75 border border-goldTitle/25 backdrop-blur-xs">
+                        <i data-lucide="store" class="w-3.5 h-3.5 text-goldTitle"></i> Profil Toko & Sorotan Karya
+                    </span>
+                    <span
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emeraldDeep/75 border border-goldTitle/25 backdrop-blur-xs">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5 text-goldTitle"></i> Katalog Lengkap di
+                        Shopee, IG & TikTok
+                    </span>
+                    <span
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emeraldDeep/75 border border-goldTitle/25 backdrop-blur-xs">
+                        <i data-lucide="heart" class="w-3.5 h-3.5 text-goldTitle"></i> Simpan ke Toko Favorit
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTER & PENCARIAN TOKO (STICKY ALA MARKETPLACE MOBILE) -->
+    <section id="katalog"
+        class="sticky top-16 z-30 bg-creamSurface/95 backdrop-blur-md border-b border-[#DFCFAE]/70 md:static md:bg-transparent md:backdrop-blur-none md:border-none">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 md:pt-7 md:pb-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 md:gap-4">
+                <!-- Search di atas pada Mobile agar mudah dijangkau -->
+                <div class="relative w-full md:w-80 md:order-2">
+                    <i data-lucide="search"
+                        class="w-4 h-4 text-emeraldNav/50 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="searchInput" type="text" placeholder="Cari toko, batik, kopi, oleh-oleh..."
+                        class="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-[#DFCFAE] focus:border-emeraldNav focus:outline-none text-xs font-medium shadow-2xs" />
+                </div>
+
+                <!-- Tab Kategori Horizontal Scroll -->
+                <div id="categoryTabs"
+                    class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-0.5 md:order-1 no-scrollbar">
+                    <button type="button" data-cat="Semua"
+                        class="cat-tab px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-emeraldNav text-goldTitle text-[11px] sm:text-xs font-extrabold whitespace-nowrap shadow">Semua
+                        Brand</button>
+                    <button type="button" data-cat="Fashion & Wastra"
+                        class="cat-tab px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white text-emeraldNav border border-[#DFCFAE] hover:border-emeraldNav text-[11px] sm:text-xs font-bold whitespace-nowrap transition">Fashion
+                        & Wastra</button>
+                    <button type="button" data-cat="Kriya & Souvenir"
+                        class="cat-tab px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white text-emeraldNav border border-[#DFCFAE] hover:border-emeraldNav text-[11px] sm:text-xs font-bold whitespace-nowrap transition">Kriya
+                        & Souvenir</button>
+                    <button type="button" data-cat="Kuliner & Oleh-Oleh"
+                        class="cat-tab px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white text-emeraldNav border border-[#DFCFAE] hover:border-emeraldNav text-[11px] sm:text-xs font-bold whitespace-nowrap transition">Kuliner
+                        & Oleh-Oleh</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- GRID ETALASE TOKO & SOROTAN KARYA -->
+    <!-- GRID ETALASE TOKO & SOROTAN KARYA (2 KOLOM KIRI-KANAN DI HP ALA SHOPEE) -->
+    <main class="max-w-7xl mx-auto px-2.5 sm:px-6 pt-3 pb-16">
+        <div id="vendorsGrid" class="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-5"></div>
+    </main>
+
+    <!-- ==================== FOOTER KONSISTEN LAMPUNG GALLERY ==================== -->
+    <footer class="relative bg-[#041D1A] text-[#E8DFCE] border-t border-goldTitle/25 overflow-hidden">
+        <div class="border-b border-goldTitle/15 py-10 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto text-center">
+                <span
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-goldTitle/25 text-goldTitle text-[10px] font-extrabold uppercase tracking-widest">
+                    <i data-lucide="award" class="w-3.5 h-3.5"></i> MITRA & KOLABORATOR RESMI
+                </span>
+                <h2 class="font-serif text-xl sm:text-2xl font-extrabold text-creamSurface mt-3 tracking-wide">
+                    DIPERCAYA EKOSISTEM LOKAL LAMPUNG
+                </h2>
+
+                <div class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+                    <button type="button" onclick="openVendorModal('gabovira-batik-lampung')"
+                        class="group p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-goldTitle/20 hover:border-goldTitle/60 flex flex-col items-center justify-center text-center transition">
+                        <img src="images/batik_gabovira.jpg" alt="Gabovira Batik Lampung"
+                            class="w-11 h-11 rounded-full object-contain bg-white p-1 border border-goldTitle/40 mb-2 group-hover:scale-105 transition" />
+                        <span class="font-serif text-xs font-extrabold text-goldTitle tracking-wide">GABOVIRA</span>
+                        <span class="text-[10px] text-creamSurface/65 mt-0.5">Wastra & Batik Lampung</span>
+                    </button>
+
+                    <button type="button" onclick="openVendorModal('citra-oleh-oleh-lampung')"
+                        class="group p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-goldTitle/20 hover:border-goldTitle/60 flex flex-col items-center justify-center text-center transition">
+                        <img src="images/citraoleholehkhaslampung.jpg" alt="Citra Oleh Oleh Lampung"
+                            class="w-11 h-11 rounded-full object-contain bg-white p-1 border border-goldTitle/40 mb-2 group-hover:scale-105 transition" />
+                        <span class="font-serif text-xs font-extrabold text-goldTitle tracking-wide">CITRA
+                            OLEH-OLEH</span>
+                        <span class="text-[10px] text-creamSurface/65 mt-0.5">Kuliner & Buah Tangan</span>
+                    </button>
+
+                    <button type="button" onclick="openVendorModal('kongsie-bakmie-lampung')"
+                        class="group p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-goldTitle/20 hover:border-goldTitle/60 flex flex-col items-center justify-center text-center transition">
+                        <img src="images/kongsielogo.jpg" alt="KONG-SIE"
+                            class="w-11 h-11 rounded-full object-contain bg-white p-1 border border-goldTitle/40 mb-2 group-hover:scale-105 transition" />
+                        <span class="font-serif text-xs font-extrabold text-goldTitle tracking-wide">KONG-SIE</span>
+                        <span class="text-[10px] text-creamSurface/65 mt-0.5">Kuliner Halal Lampung</span>
+                    </button>
+
+                    <button type="button" onclick="openVendorModal('cititex-lampung')"
+                        class="group p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-goldTitle/20 hover:border-goldTitle/60 flex flex-col items-center justify-center text-center transition">
+                        <img src="images/cititexlogo.jpg" alt="CITITEX Lampung"
+                            class="w-11 h-11 rounded-full object-contain bg-black p-1 border border-goldTitle/40 mb-2 group-hover:scale-105 transition" />
+                        <span class="font-serif text-xs font-extrabold text-goldTitle tracking-wide">CITITEX
+                            LAMPUNG</span>
+                        <span class="text-[10px] text-creamSurface/65 mt-0.5">Apparel & Custom Garment</span>
+                    </button>
+
+                    <button type="button" onclick="openVendorModal('divigenks-bandar-lampung')"
+                        class="group p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-goldTitle/20 hover:border-goldTitle/60 flex flex-col items-center justify-center text-center transition">
+                        <img src="images/divigenkslogo.jpg" alt="DIVI GENKS"
+                            class="w-11 h-11 rounded-full object-contain bg-black p-1 border border-goldTitle/40 mb-2 group-hover:scale-105 transition" />
+                        <span class="font-serif text-xs font-extrabold text-goldTitle tracking-wide">DIVI GENKS</span>
+                        <span class="text-[10px] text-creamSurface/65 mt-0.5">Aksesoris Kalcer BDL</span>
+                    </button>
+
+                    <button type="button" onclick="openVendorModal('taps-lampung')"
+                        class="group p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-goldTitle/20 hover:border-goldTitle/60 flex flex-col items-center justify-center text-center transition">
+                        <img src="images/tapislampunglogo.jpg" alt="TAPS Lampung"
+                            class="w-11 h-11 rounded-full object-contain bg-black p-1 border border-goldTitle/40 mb-2 group-hover:scale-105 transition" />
+                        <span class="font-serif text-xs font-extrabold text-goldTitle tracking-wide">TAPS LAMPUNG</span>
+                        <span class="text-[10px] text-creamSurface/65 mt-0.5">Tapis Fashion & Garment</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-goldTitle/15">
+                <div class="lg:col-span-4 space-y-3.5">
+                    <a href="index.html" class="inline-flex items-center gap-3 group">
+                        <img src="images/logosiger.png" alt="Logo Siger Lampung Gallery"
+                            class="h-11 w-auto object-contain drop-shadow-md group-hover:scale-105 transition" />
+                        <div class="leading-tight">
+                            <span class="block font-serif text-lg font-bold text-[#FAF3E0] tracking-wide">LAMPUNG</span>
+                            <span class="block font-serif text-sm font-semibold text-goldTitle -mt-1">GALLERY</span>
+                        </div>
+                    </a>
+                    <p class="text-xs text-[#C7D3C0] leading-relaxed">
+                        Etalase kurasi brand, wastra tapis dan batik, kriya kreatif, serta kuliner unggulan Provinsi
+                        Lampung yang menghubungkan pengunjung langsung ke toko resmi kreator lokal.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-3 space-y-2.5">
+                    <h3 class="font-serif text-xs font-extrabold uppercase tracking-wider text-goldTitle">Pilar
+                        Ekosistem</h3>
+                    <ul class="space-y-2 text-xs text-[#C7D3C0]">
+                        <li><a href="product.html" class="text-goldTitle font-bold">Product & Kuliner</a></li>
+                        <li><a href="event.html" class="hover:text-goldTitle transition">Event & Konser</a></li>
+                        <li><a href="tourism.html" class="hover:text-goldTitle transition">Tourism & Pantai</a></li>
+                        <li><a href="academy.html" class="hover:text-goldTitle transition">Lampung Academy</a></li>
+                        <li><a href="index.html#history" class="hover:text-goldTitle transition">History Lampung</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-2 space-y-2.5">
+                    <h3 class="font-serif text-xs font-extrabold uppercase tracking-wider text-goldTitle">Informasi</h3>
+                    <ul class="space-y-2 text-xs text-[#C7D3C0]">
+                        <li><a href="index.html" class="hover:text-goldTitle transition">Beranda</a></li>
+                        <li><a href="#katalog" class="hover:text-goldTitle transition">Semua Brand</a></li>
+                        <li>
+                            <button type="button" onclick="openFavoritesModal()"
+                                class="hover:text-goldTitle transition text-left">
+                                Produk Kamu (Favorit)
+                            </button>
+                        </li>
+                        <li><a href="gabung-mitra.html" class="hover:text-goldTitle transition">Gabung Mitra UMKM</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-3 space-y-2.5">
+                    <h3 class="font-serif text-xs font-extrabold uppercase tracking-wider text-goldTitle">Hubungi Kami
+                    </h3>
+                    <div
+                        class="p-4 rounded-2xl bg-white/[0.04] border border-goldTitle/20 space-y-2.5 text-xs text-[#C7D3C0]">
+                        <p class="flex items-center gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-goldTitle shrink-0"></i>
+                            <span>Provinsi Lampung, Indonesia</span>
+                        </p>
+                        <p class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-goldTitle shrink-0"></i>
+                            <span>halo@lampunggallery.id</span>
+                        </p>
+                        <p class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-goldTitle shrink-0"></i>
+                            <span>+62 812-3456-7890</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#A89E8A]">
+                <p>© 2026 <strong class="text-goldTitle">Lampung Gallery</strong>. Hak Cipta Dilindungi.</p>
+                <p>Ekosistem Digital Pariwisata, Event & Ekonomi Kreatif Lampung</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL PROFIL TOKO & SOROTAN PRODUK UNGGULAN -->
+    <div id="vendorModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div
+            class="bg-emeraldDeep border border-goldTitle/35 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl text-creamSurface my-auto">
+            <div class="grid md:grid-cols-12">
+                <div
+                    class="md:col-span-5 relative bg-[#052320] min-h-[340px] flex flex-col justify-between overflow-hidden">
+                    <div class="relative flex-1 flex items-center justify-center min-h-[300px]">
+                        <img id="vmBlurBg" src="" alt="" aria-hidden="true"
+                            class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-40" />
+                        <img id="vmImage" src="" alt=""
+                            class="relative z-10 w-full h-full max-h-[480px] object-contain p-2" />
+                        <video id="vmVideo" src="" controls playsinline loop muted
+                            class="hidden relative z-10 w-full h-full max-h-[480px] object-contain p-2"></video>
+                        <span id="vmBadgePill"
+                            class="absolute top-3 left-3 z-20 px-3 py-1 rounded-full bg-goldBtn text-emeraldNav text-[10px] font-extrabold uppercase tracking-wider shadow"></span>
+                    </div>
+                    <div id="vmGalleryThumbs"
+                        class="relative z-20 hidden items-center justify-center gap-2 p-2.5 bg-black/45 border-t border-white/10">
+                    </div>
+                </div>
+
+                <div class="md:col-span-7 p-6 space-y-4 max-h-[88vh] overflow-y-auto">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img id="vmVendorLogo" src="" alt="Logo Toko"
+                                class="hidden w-14 h-14 rounded-full object-contain bg-white p-1 border-2 border-goldTitle/60 shrink-0" />
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <h2 id="vmVendorName"
+                                        class="font-serif text-xl font-extrabold text-goldTitle leading-snug"></h2>
+                                    <span id="vmVendorVerified"
+                                        class="hidden inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold">
+                                        <i data-lucide="badge-check" class="w-3 h-3"></i> Official
+                                    </span>
+                                </div>
+                                <p id="vmVendorTagline" class="text-xs text-creamSurface/85 font-semibold mt-0.5"></p>
+                                <p id="vmVendorMeta" class="text-[11px] text-creamSurface/65 mt-0.5"></p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" id="vmFavToggleBtn" onclick="toggleCurrentModalFavorite()"
+                                class="px-3 py-1.5 rounded-full border text-xs font-extrabold inline-flex items-center gap-1 transition">
+                                <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+                                <span id="vmFavToggleLabel">Favoritkan</span>
+                            </button>
+                            <button type="button" onclick="closeVendorModal()"
+                                class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-white/[0.05] border border-goldTitle/25 space-y-2.5">
+                        <p id="vmAboutStore" class="text-xs text-creamSurface/85 leading-relaxed"></p>
+
+                        <div id="vmVendorAddressRow"
+                            class="hidden pt-2 border-t border-white/10 flex items-start justify-between gap-2 text-[11px] text-creamSurface/80">
+                            <div class="flex items-start gap-1.5">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-goldTitle shrink-0 mt-0.5"></i>
+                                <span id="vmVendorAddress"></span>
+                            </div>
+                            <a id="vmVendorMapsBtn" href="#" target="_blank" rel="noopener noreferrer"
+                                class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-goldBtn hover:text-emeraldNav text-goldTitle font-bold shrink-0 inline-flex items-center gap-1 transition">
+                                <i data-lucide="navigation" class="w-3 h-3"></i> Maps
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="text-xs font-extrabold text-goldTitle">Sorotan Produk Unggulan Toko:</p>
+                            <span class="text-[10px] text-creamSurface/60">Klik untuk pratinjau foto</span>
+                        </div>
+                        <div id="vmFeaturedTabs" class="flex flex-wrap gap-1.5"></div>
+                        <div id="vmFeaturedDetailBox"
+                            class="p-3 rounded-xl bg-white/[0.04] border border-white/10 space-y-1">
+                            <p id="vmFeaturedTitle" class="text-xs font-extrabold text-goldTitle"></p>
+                            <p id="vmFeaturedSummary" class="text-[11px] text-creamSurface/80 leading-relaxed"></p>
+                        </div>
+                        <p id="vmCatalogNote" class="text-[11px] text-creamSurface/65 italic"></p>
+                    </div>
+
+                    <div id="vmConsultationNoteBox"></div>
+
+                    <div class="space-y-2 pt-2 border-t border-white/10">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-goldTitle">
+                            Lihat Katalog Lengkap & Hubungi Toko Resmi:
+                        </p>
+                        <div id="vmPlatformLinks" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PRODUK KAMU (DAFTAR TOKO FAVORIT) -->
+    <div id="favoritesModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div
+            class="bg-emeraldDeep border border-goldTitle/35 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl text-creamSurface my-auto">
+            <div class="p-5 sm:p-6 border-b border-white/10 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <div
+                        class="w-9 h-9 rounded-xl bg-goldBtn/20 border border-goldTitle/40 flex items-center justify-center text-goldTitle">
+                        <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-serif text-lg font-extrabold text-goldTitle">Produk Kamu — Toko Favorit</h2>
+                        <p class="text-[11px] text-creamSurface/70">Daftar brand & toko UMKM Lampung yang kamu simpan
+                        </p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeFavoritesModal()"
+                    class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div id="favoritesListContainer" class="p-5 sm:p-6 space-y-3 max-h-[70vh] overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT DATA & SUPABASE INTEGRATION ==================== -->
+    <script src="js/supabase-client.js"></script>
+    <script src="js/products-data.js"></script>
+    <script>
+        let VENDORS = [...(window.LG_VENDORS || [])];
+        const VHelper = {
+            getVendorById(id) { return VENDORS.find((v) => v.id === id) || null; }
+        };
+
+        // Pemetaan kategori input admin agar cocok dengan tab filter halaman Product
+        function normalizeProductCategory(rawCat) {
+            const c = (rawCat || "").toLowerCase();
+            if (c.includes("kriya") || c.includes("souvenir") || c.includes("kerajinan")) {
+                return "Kriya & Souvenir";
+            }
+            if (c.includes("kuliner") || c.includes("kopi") || c.includes("oleh") || c.includes("makanan")) {
+                return "Kuliner & Oleh-Oleh";
+            }
+            return "Fashion & Wastra";
+        }
+
+        // Konversi baris tabel Supabase `products` agar menyatu penuh dengan etalase & modal VENDORS
+        function normalizeSupabaseProduct(row) {
+            const coverImg = (row.image_url || "").trim() || "images/fashion.jfif";
+            const logoImg = (row.logo_url || "").trim() || coverImg;
+            const priceNum = Number(row.price || 0);
+            const priceLabel = priceNum > 0 ? `Mulai Rp ${priceNum.toLocaleString("id-ID")}` : "";
+            const mappedCategory = normalizeProductCategory(row.category);
+
+            // Gabungkan foto utama + galeri tambahan (hilangkan duplikat)
+            const extraGallery = Array.isArray(row.gallery_images)
+                ? row.gallery_images
+                : String(row.gallery_images || "").split(",").map((s) => s.trim()).filter(Boolean);
+            const galleryList = Array.from(new Set([coverImg, ...extraGallery].filter(Boolean)));
+
+            // Bersihkan format WhatsApp (otomatis ubah 08xx -> 628xx)
+            let waDigits = String(row.whatsapp_number || "").replace(/\D/g, "");
+            if (waDigits.startsWith("0")) waDigits = "62" + waDigits.slice(1);
+
+            // Bersihkan username Instagram (aman meski admin menempel URL penuh atau @)
+            const igClean = String(row.instagram_handle || "")
+                .trim()
+                .replace(/^https?:\/\/(www\.)?instagram\.com\//i, "")
+                .replace(/^@+/, "")
+                .replace(/\/.*$/, "");
+
+            // Mapping Sorotan Produk Unggulan Toko
+            const rawHighlights = Array.isArray(row.highlights) ? row.highlights : [];
+            const featuredProducts = rawHighlights.length > 0
+                ? rawHighlights.map((h, idx) => ({
+                    id: h.id || `fp-sb-${row.id}-${idx + 1}`,
+                    name: h.name || `Produk Unggulan ${idx + 1}`,
+                    summary: h.summary || h.desc || "Produk unggulan pilihan dari toko ini.",
+                    imageUrl: (h.imageUrl || h.image_url || "").trim() || galleryList[idx] || coverImg
+                }))
+                : [
+                    {
+                        id: `fp-sb-${row.id}-1`,
+                        name: row.name,
+                        summary: `${row.description || "Produk kurasi resmi Lampung Gallery."}${priceLabel ? ` (${priceLabel})` : ""}`,
+                        imageUrl: coverImg
+                    }
+                ];
+
+            // Pastikan foto dari sorotan produk juga masuk ke galeri thumbnail
+            const finalGallery = Array.from(
+                new Set([...galleryList, ...featuredProducts.map((fp) => fp.imageUrl)].filter(Boolean))
+            );
+
+            return {
+                id: `sb-prod-${row.id}`,
+                badge: (row.badge || "").trim() || `UMKM Pilihan • ${row.category || "Lampung"}`,
+                category: mappedCategory,
+                coverImage: coverImg,
+                gallery: finalGallery,
+                aboutStore: row.description || `Karya dan produk unggulan UMKM lokal dari ${row.location || "Lampung"}.`,
+                catalogNote: (row.catalog_note || "").trim() || (priceLabel ? `Estimasi harga katalog: ${priceLabel}.` : ""),
+                consultationNote: (row.ordering_tips || "").trim() || "",
+                vendor: {
+                    name: row.name,
+                    tagline: (row.subtitle || "").trim() || `${row.category || "Produk UMKM"}${priceLabel ? ` • ${priceLabel}` : ""}`,
+                    origin: row.location || "Lampung",
+                    address: (row.address || "").trim() || "",
+                    operatingHours: (row.operating_hours || "").trim() || "08.00 – 20.00 WIB",
+                    verified: true,
+                    logoUrl: logoImg,
+                    whatsapp: waDigits,
+                    phoneDisplay: (row.whatsapp_number || "").trim(),
+                    handle: igClean ? `@${igClean}` : "",
+                    instagramUrl: igClean ? `https://www.instagram.com/${igClean}/` : "",
+                    tiktokUrl: (row.tiktok_url || "").trim(),
+                    shopeeUrl: (row.shopee_url || "").trim(),
+                    tokopediaUrl: (row.tokopedia_url || "").trim(),
+                    websiteUrl: (row.website_url || "").trim(),
+                    websiteLabel: "Website Resmi",
+                    mapsUrl: (row.map_url || "").trim() ||
+                        `https://www.google.com/maps/search/${encodeURIComponent(row.address || row.location || row.name || "Lampung")}`
+                },
+                featuredProducts: featuredProducts
+            };
+        }
+
+        // Ambil produk terbaru dari Supabase lalu gabungkan di bagian atas katalog
+        async function syncProductsFromSupabase() {
+            if (typeof supabaseClient === "undefined") return;
+            try {
+                const { data, error } = await supabaseClient
+                    .from("products")
+                    .select("*")
+                    .order("id", { ascending: false });
+
+                if (!error && Array.isArray(data) && data.length > 0) {
+                    const dynamicVendors = data.map(normalizeSupabaseProduct);
+                    window.LG_VENDORS = [...dynamicVendors, ...(window.LG_VENDORS || [])];
+                    VENDORS = window.LG_VENDORS;
+                    renderVendorsGrid();
+                }
+            } catch (err) {
+                console.warn("Supabase products fallback ke data lokal:", err);
+            }
+        }
+
+        const IG_SVG_SM = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`;
+        const IG_SVG_MD = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 shrink-0" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`;
+
+        const CLICK_STATS_KEY = "lg_vendor_clicks_v1";
+        const FAVORITE_VENDORS_KEY = "lg_favorite_vendors_v1";
+
+        let activeCategory = "Semua";
+        let activeModalItem = null;
+        let selectedFeaturedId = null;
+
+        function getFavoriteIds() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(FAVORITE_VENDORS_KEY) || "[]");
+                return Array.isArray(raw) ? raw : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function isVendorFavorite(vendorId) {
+            return getFavoriteIds().includes(vendorId);
+        }
+
+        function updateFavoriteBadge() {
+            const badge = document.getElementById("favCountBadge");
+            if (badge) badge.textContent = String(getFavoriteIds().length);
+        }
+
+        function toggleFavoriteVendor(vendorId, event) {
+            if (event) event.stopPropagation();
+            const current = getFavoriteIds();
+            const exists = current.includes(vendorId);
+            const updated = exists ? current.filter((id) => id !== vendorId) : [...current, vendorId];
+            try {
+                localStorage.setItem(FAVORITE_VENDORS_KEY, JSON.stringify(updated));
+            } catch { }
+            updateFavoriteBadge();
+            renderVendorsGrid();
+            if (activeModalItem && activeModalItem.id === vendorId) {
+                syncModalFavoriteButton();
+            }
+        }
+
+        function trackVendorClick(vendorId, platform) {
+            try {
+                const stats = JSON.parse(localStorage.getItem(CLICK_STATS_KEY) || "{}");
+                const key = `${vendorId}__${platform}`;
+                stats[key] = (stats[key] || 0) + 1;
+                localStorage.setItem(CLICK_STATS_KEY, JSON.stringify(stats));
+            } catch { }
+        }
+
+        function buildWaLink(item) {
+            const v = item.vendor || {};
+            if (!v.whatsapp) return "";
+            const text = encodeURIComponent(
+                `Halo Admin ${v.name}, saya mengenal toko ini melalui Lampung Gallery dan ingin menanyakan katalog produk serta ketersediaan stok.`
+            );
+            return `https://wa.me/${v.whatsapp}?text=${text}`;
+        }
+
+        function handleImgFallback(img, fallbackUrl) {
+            if (!img.dataset.triedJpeg && img.src.endsWith(".jpg")) {
+                img.dataset.triedJpeg = "1";
+                img.src = img.src.replace(/\.jpg$/, ".jpeg");
+                return;
+            }
+            if (fallbackUrl && !img.dataset.triedFallback) {
+                img.dataset.triedFallback = "1";
+                img.src = fallbackUrl;
+            }
+        }
+
+        function renderVendorsGrid() {
+            const grid = document.getElementById("vendorsGrid");
+            const keyword = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+
+            const filtered = VENDORS.filter((item) => {
+                const v = item.vendor || {};
+                const featuredText = (item.featuredProducts || []).map((fp) => `${fp.name} ${fp.summary}`).join(" ").toLowerCase();
+                const matchCat = activeCategory === "Semua" || item.category === activeCategory;
+                const matchKey = !keyword ||
+                    (v.name || "").toLowerCase().includes(keyword) ||
+                    (v.origin || "").toLowerCase().includes(keyword) ||
+                    (item.aboutStore || "").toLowerCase().includes(keyword) ||
+                    featuredText.includes(keyword);
+                return matchCat && matchKey;
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-14 text-sm text-emeraldNav/70">Belum ada toko yang sesuai dengan pencarian ini.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((item) => {
+                const v = item.vendor || {};
+                const waUrl = buildWaLink(item);
+                const backupImg = (item.gallery && item.gallery[1]) || "";
+                const isFav = isVendorFavorite(item.id);
+
+                const allFeatured = item.featuredProducts || [];
+                const visibleFeatured = allFeatured.slice(0, 3);
+                const extraCount = allFeatured.length - visibleFeatured.length;
+
+                const featuredChips = visibleFeatured.map((fp) =>
+                    `<span class="px-2 py-0.5 rounded-md bg-[#F5EBDC] border border-[#DFCFAE] text-[10px] font-bold text-emeraldNav">✦ ${fp.name}</span>`
+                ).join("") + (extraCount > 0
+                    ? `<span class="px-2 py-0.5 rounded-md bg-emeraldNav/10 text-[10px] font-bold text-emeraldNav">+${extraCount} lainnya</span>`
+                    : "");
+
+                const quickLinks = [];
+                if (v.shopeeUrl) {
+                    quickLinks.push(`
+                        <a href="${v.shopeeUrl}" target="_blank" rel="noopener noreferrer"
+                            onclick="trackVendorClick('${item.id}', 'shopee')"
+                            class="py-1.5 px-2 rounded-lg bg-[#EE4D2D] hover:bg-[#D93F21] text-white text-[10.5px] font-extrabold inline-flex items-center justify-center gap-1 shadow-xs transition">
+                            <i data-lucide="shopping-bag" class="w-3 h-3"></i> Shopee
+                        </a>
+                    `);
+                }
+
+                if (v.tokopediaUrl) {
+                    quickLinks.push(`
+                        <a href="${v.tokopediaUrl}" target="_blank" rel="noopener noreferrer"
+                            onclick="trackVendorClick('${item.id}', 'tokopedia')"
+                            class="py-1.5 px-2 rounded-lg bg-[#03AC0E] hover:bg-[#028E0B] text-white text-[10.5px] font-extrabold inline-flex items-center justify-center gap-1 shadow-xs transition">
+                            <i data-lucide="shopping-cart" class="w-3 h-3"></i> Tokopedia
+                        </a>
+                    `);
+                }
+
+                if (v.instagramUrl) {
+                    quickLinks.push(`
+                        <a href="${v.instagramUrl}" target="_blank" rel="noopener noreferrer"
+                            onclick="trackVendorClick('${item.id}', 'instagram')"
+                            class="py-1.5 px-2 rounded-lg bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F56040] hover:opacity-90 text-white text-[10.5px] font-extrabold inline-flex items-center justify-center gap-1 shadow-xs transition">
+                            ${IG_SVG_SM} Instagram
+                        </a>
+                    `);
+                }
+                if (v.tiktokUrl) {
+                    quickLinks.push(`
+                        <a href="${v.tiktokUrl}" target="_blank" rel="noopener noreferrer"
+                            onclick="trackVendorClick('${item.id}', 'tiktok')"
+                            class="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-black text-white text-[10.5px] font-extrabold inline-flex items-center justify-center gap-1 shadow-xs transition">
+                            <i data-lucide="music-2" class="w-3 h-3"></i> TikTok
+                        </a>
+                    `);
+                }
+
+                if (v.mapsUrl && (!waUrl || !v.shopeeUrl)) {
+                    quickLinks.push(`
+                        <a href="${v.mapsUrl}" target="_blank" rel="noopener noreferrer"
+                            onclick="trackVendorClick('${item.id}', 'maps')"
+                            class="py-1.5 px-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[10.5px] font-extrabold inline-flex items-center justify-center gap-1 shadow-xs transition">
+                            <i data-lucide="map-pin" class="w-3 h-3"></i> Google Maps
+                        </a>
+                    `);
+                }
+                if (waUrl) {
+                    quickLinks.push(`
+                        <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                            onclick="trackVendorClick('${item.id}', 'whatsapp')"
+                            class="col-span-2 py-1.5 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10.5px] font-extrabold inline-flex items-center justify-center gap-1 shadow-xs transition">
+                            <i data-lucide="message-circle" class="w-3 h-3"></i> WhatsApp (${v.phoneDisplay || "Hubungi Toko"})
+                        </a>
+                    `);
+                }
+
+                return `
+                    <article class="group rounded-xl sm:rounded-2xl bg-white border border-[#DFCFAE] hover:border-emeraldNav/70 shadow-xs hover:shadow-xl transition overflow-hidden flex flex-col">
+                        <!-- Foto Produk / Brand (Rasio Rapi Kiri-Kanan ala Shopee) -->
+                        <div onclick="openVendorModal('${item.id}')" class="cursor-pointer relative aspect-square sm:aspect-[4/5] w-full bg-[#052320] overflow-hidden">
+                            <img src="${item.coverImage}" alt="${v.name}"
+                                onerror="handleImgFallback(this, '${backupImg}')"
+                                class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-300" />
+
+                            <!-- Badge Kiri Atas -->
+                            <span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-md bg-emeraldNav/90 text-goldTitle text-[8.5px] sm:text-[9.5px] font-extrabold uppercase tracking-wide max-w-[75%] truncate shadow">
+                                ${item.badge}
+                            </span>
+
+                            <!-- Tombol Favorit Kanan Atas -->
+                            <button type="button" onclick="toggleFavoriteVendor('${item.id}', event)"
+                                title="${isFav ? 'Hapus dari Favorit' : 'Simpan ke Favorit'}"
+                                class="absolute top-2 right-2 z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shadow transition ${isFav ? 'bg-rose-600 text-white' : 'bg-black/60 hover:bg-rose-600 text-creamSurface backdrop-blur-xs'}">
+                                <i data-lucide="heart" class="w-3.5 h-3.5 ${isFav ? 'fill-current' : ''}"></i>
+                            </button>
+
+                            <!-- Badge Bawah Gambar (Jumlah Foto & Official) -->
+                            <div class="absolute bottom-1.5 inset-x-1.5 z-10 flex items-center justify-between gap-1 pointer-events-none">
+                                ${v.verified ? `<span class="px-1.5 py-0.5 rounded bg-amber-500 text-emeraldDeep text-[8.5px] font-extrabold shadow">★ Official</span>` : `<span></span>`}
+                                ${item.gallery && item.gallery.length > 1 ? `
+                                    <span class="px-1.5 py-0.5 rounded bg-black/75 text-goldTitle text-[8.5px] font-bold inline-flex items-center gap-0.5">
+                                        <i data-lucide="images" class="w-2.5 h-2.5"></i> ${item.gallery.length}
+                                    </span>
+                                ` : ""}
+                            </div>
+                        </div>
+
+                        <!-- Konten Kartu Ringkas -->
+                        <div class="p-2.5 sm:p-3.5 flex-1 flex flex-col justify-between space-y-2">
+                            <div class="space-y-1">
+                                <!-- Nama Toko + Logo -->
+                                <div onclick="openVendorModal('${item.id}')" class="cursor-pointer flex items-center gap-1.5 min-w-0">
+                                    ${v.logoUrl ? `<img src="${v.logoUrl}" alt="${v.name}" class="w-5 h-5 sm:w-7 sm:h-7 rounded-full object-contain bg-white border border-[#DFCFAE] shrink-0" />` : ""}
+                                    <h3 class="font-serif text-xs sm:text-sm font-extrabold text-emeraldNav hover:text-[#9E711E] line-clamp-1 transition">
+                                        ${v.name}
+                                    </h3>
+                                </div>
+
+                                <!-- Deskripsi 2 Baris -->
+                                <p class="text-[10.5px] sm:text-xs text-emeraldNav/80 leading-snug line-clamp-2">
+                                    ${item.aboutStore}
+                                </p>
+
+                                <!-- Tag Sorotan Unggulan (Maks 2 di HP agar rapi) -->
+                                <div class="flex flex-wrap gap-1 pt-0.5">
+                                    ${visibleFeatured.slice(0, 2).map((fp) =>
+                    `<span class="px-1.5 py-0.5 rounded bg-[#F5EBDC] border border-[#DFCFAE] text-[9px] font-bold text-emeraldNav truncate max-w-full">✦ ${fp.name}</span>`
+                ).join("")}
+                                </div>
+
+                                <!-- Lokasi Kota ala Shopee -->
+                                <p class="text-[9.5px] text-emeraldNav/60 font-semibold flex items-center gap-1 pt-0.5 truncate">
+                                    <i data-lucide="map-pin" class="w-2.5 h-2.5 text-[#9E711E] shrink-0"></i>
+                                    <span class="truncate">${v.origin || "Lampung"}</span>
+                                </p>
+                            </div>
+
+                            <!-- Tombol Aksi Bawah (Ringkas & Muat di 2 Kolom HP) -->
+                            <div class="pt-2 border-t border-[#EAE0C8] space-y-1.5">
+                                <button type="button" onclick="openVendorModal('${item.id}')"
+                                    class="w-full py-1.5 px-2 rounded-lg bg-emeraldNav hover:bg-emeraldDeep text-goldTitle text-[10px] sm:text-xs font-extrabold inline-flex items-center justify-center gap-1 transition">
+                                    <span>Lihat Toko & Katalog</span>
+                                    <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                                </button>
+
+                                <!-- Tombol Cepat Platform (Maks 2 kolom mini) -->
+                                <div class="grid grid-cols-2 gap-1">
+                                    ${v.shopeeUrl ? `
+                                        <a href="${v.shopeeUrl}" target="_blank" rel="noopener noreferrer"
+                                            onclick="trackVendorClick('${item.id}', 'shopee')"
+                                            class="py-1 px-1.5 rounded bg-[#EE4D2D] text-white text-[9.5px] font-extrabold text-center truncate">
+                                            Shopee
+                                        </a>
+                                    ` : ""}
+                                    ${v.instagramUrl ? `
+                                        <a href="${v.instagramUrl}" target="_blank" rel="noopener noreferrer"
+                                            onclick="trackVendorClick('${item.id}', 'instagram')"
+                                            class="py-1 px-1.5 rounded bg-gradient-to-r from-[#833AB4] to-[#F56040] text-white text-[9.5px] font-extrabold text-center truncate">
+                                            Instagram
+                                        </a>
+                                    ` : ""}
+                                    ${waUrl && (!v.shopeeUrl || !v.instagramUrl) ? `
+                                        <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                                            onclick="trackVendorClick('${item.id}', 'whatsapp')"
+                                            class="py-1 px-1.5 rounded bg-emerald-600 text-white text-[9.5px] font-extrabold text-center truncate">
+                                            WhatsApp
+                                        </a>
+                                    ` : ""}
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function setModalPreviewImage(imgUrl, fallbackUrl = "") {
+            const blurEl = document.getElementById("vmBlurBg");
+            const mainEl = document.getElementById("vmImage");
+            delete blurEl.dataset.triedJpeg;
+            delete blurEl.dataset.triedFallback;
+            delete mainEl.dataset.triedJpeg;
+            delete mainEl.dataset.triedFallback;
+            blurEl.onerror = () => handleImgFallback(blurEl, fallbackUrl);
+            mainEl.onerror = () => handleImgFallback(mainEl, fallbackUrl);
+            blurEl.src = imgUrl;
+            mainEl.src = imgUrl;
+        }
+
+        function syncModalFavoriteButton() {
+            if (!activeModalItem) return;
+            const btn = document.getElementById("vmFavToggleBtn");
+            const label = document.getElementById("vmFavToggleLabel");
+            const isFav = isVendorFavorite(activeModalItem.id);
+            if (isFav) {
+                btn.className = "px-3 py-1.5 rounded-full bg-rose-600 border border-rose-400 text-white text-xs font-extrabold inline-flex items-center gap-1 shadow transition";
+                label.textContent = "Tersimpan";
+            } else {
+                btn.className = "px-3 py-1.5 rounded-full bg-white/10 hover:bg-rose-600/80 border border-white/20 text-creamSurface text-xs font-extrabold inline-flex items-center gap-1 transition";
+                label.textContent = "Favoritkan";
+            }
+        }
+
+        function toggleCurrentModalFavorite() {
+            if (!activeModalItem) return;
+            toggleFavoriteVendor(activeModalItem.id);
+        }
+
+        function openVendorModal(vendorId) {
+            const item = VHelper.getVendorById(vendorId);
+            if (!item) return;
+            activeModalItem = item;
+            const v = item.vendor || {};
+            const featuredList = item.featuredProducts || [];
+            const firstFeatured = featuredList[0] || null;
+            const backupImg = (item.gallery && item.gallery[1]) || "";
+            selectedFeaturedId = firstFeatured ? firstFeatured.id : null;
+
+            setModalPreviewImage((firstFeatured && firstFeatured.imageUrl) || item.coverImage, backupImg);
+
+            const galleryBox = document.getElementById("vmGalleryThumbs");
+            if (item.gallery && item.gallery.length > 1) {
+                galleryBox.classList.remove("hidden");
+                galleryBox.classList.add("flex");
+                galleryBox.innerHTML = item.gallery.map((gUrl, i) => `
+                    <button type="button" onclick="setModalPreviewImage('${gUrl}', '${backupImg}')"
+                        class="w-12 h-12 rounded-lg overflow-hidden border border-goldTitle/40 hover:border-goldTitle focus:outline-none">
+                        <img src="${gUrl}" alt="Sorotan ${i + 1}" onerror="handleImgFallback(this, '${backupImg}')" class="w-full h-full object-cover" />
+                    </button>
+                `).join("");
+            } else {
+                galleryBox.classList.add("hidden");
+                galleryBox.classList.remove("flex");
+                galleryBox.innerHTML = "";
+            }
+
+            document.getElementById("vmBadgePill").textContent = item.badge;
+
+            const logoEl = document.getElementById("vmVendorLogo");
+            if (v.logoUrl) {
+                logoEl.src = v.logoUrl;
+                logoEl.classList.remove("hidden");
+            } else {
+                logoEl.classList.add("hidden");
+            }
+
+            document.getElementById("vmVendorName").textContent = v.name || "UMKM Lampung";
+            const verifiedBadge = document.getElementById("vmVendorVerified");
+            if (v.verified) verifiedBadge.classList.remove("hidden");
+            else verifiedBadge.classList.add("hidden");
+
+            document.getElementById("vmVendorTagline").textContent = v.tagline || "";
+            document.getElementById("vmVendorMeta").textContent =
+                `${v.origin || "Lampung"}${v.operatingHours ? ` • Jam Layanan: ${v.operatingHours}` : ""}${v.phoneDisplay ? ` • WA: ${v.phoneDisplay}` : ""}`;
+
+            document.getElementById("vmAboutStore").textContent = item.aboutStore || "";
+
+            const addrRow = document.getElementById("vmVendorAddressRow");
+            if (v.address) {
+                document.getElementById("vmVendorAddress").textContent = v.address;
+                const mapsBtn = document.getElementById("vmVendorMapsBtn");
+                if (v.mapsUrl) {
+                    mapsBtn.href = v.mapsUrl;
+                    mapsBtn.classList.remove("hidden");
+                } else {
+                    mapsBtn.classList.add("hidden");
+                }
+                addrRow.classList.remove("hidden");
+                addrRow.classList.add("flex");
+            } else {
+                addrRow.classList.add("hidden");
+                addrRow.classList.remove("flex");
+            }
+
+            renderModalFeaturedProducts();
+            document.getElementById("vmCatalogNote").textContent = item.catalogNote || "";
+
+            const noteBox = document.getElementById("vmConsultationNoteBox");
+            if (item.consultationNote) {
+                noteBox.innerHTML = `
+                    <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-[11px] font-semibold leading-relaxed">
+                        💡 ${item.consultationNote}
+                    </div>
+                `;
+            } else {
+                noteBox.innerHTML = "";
+            }
+
+            const waUrl = buildWaLink(item);
+            const platformButtons = [];
+            if (v.shopeeUrl) {
+                platformButtons.push(`
+                    <a href="${v.shopeeUrl}" target="_blank" rel="noopener noreferrer"
+                        onclick="trackVendorClick('${item.id}', 'shopee')"
+                        class="py-3 px-4 rounded-xl bg-[#EE4D2D] hover:bg-[#D93F21] text-white text-xs font-extrabold inline-flex items-center justify-center gap-2 shadow transition">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i> Kunjungi Shopee Toko
+                    </a>
+                `);
+            }
+
+            if (v.tokopediaUrl) {
+                platformButtons.push(`
+                    <a href="${item.vendor.tokopediaUrl}" target="_blank" rel="noopener noreferrer"
+                        onclick="trackVendorClick('${item.id}', 'tokopedia')"
+                        class="py-3 px-4 rounded-xl bg-[#03AC0E] hover:bg-[#028E0B] text-white text-xs font-extrabold inline-flex items-center justify-center gap-2 shadow transition">
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i> Kunjungi Tokopedia Toko
+                    </a>
+                `);
+            }
+
+            if (waUrl) {
+                platformButtons.push(`
+                    <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                        onclick="trackVendorClick('${item.id}', 'whatsapp')"
+                        class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold inline-flex items-center justify-center gap-2 shadow transition">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> Chat WhatsApp Admin
+                    </a>
+                `);
+            }
+            if (v.instagramUrl) {
+                platformButtons.push(`
+                    <a href="${v.instagramUrl}" target="_blank" rel="noopener noreferrer"
+                        onclick="trackVendorClick('${item.id}', 'instagram')"
+                        class="py-3 px-4 rounded-xl bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F56040] hover:opacity-90 text-white text-xs font-extrabold inline-flex items-center justify-center gap-2 shadow transition">
+                        ${IG_SVG_MD} Instagram ${v.handle || ""}
+                    </a>
+                `);
+            }
+            if (v.tiktokUrl) {
+                platformButtons.push(`
+                    <a href="${v.tiktokUrl}" target="_blank" rel="noopener noreferrer"
+                        onclick="trackVendorClick('${item.id}', 'tiktok')"
+                        class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-creamSurface text-xs font-extrabold inline-flex items-center justify-center gap-2 transition">
+                        <i data-lucide="music-2" class="w-4 h-4"></i> TikTok Resmi
+                    </a>
+                `);
+            }
+
+            if (v.mapsUrl && !v.websiteUrl) {
+                platformButtons.push(`
+                    <a href="${v.mapsUrl}" target="_blank" rel="noopener noreferrer"
+                        onclick="trackVendorClick('${item.id}', 'maps')"
+                        class="sm:col-span-2 py-3 px-4 rounded-xl bg-goldBtn hover:bg-goldTitle text-emeraldNav text-xs font-extrabold inline-flex items-center justify-center gap-2 shadow transition">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i> Lihat Lokasi di Google Maps
+                    </a>
+                `);
+            }
+
+            if (v.websiteUrl) {
+                const cleanHost = v.websiteUrl
+                    .replace(/^https?:\/\/(www\.)?/, "")
+                    .split("?")[0]
+                    .replace(/\/$/, "");
+                platformButtons.push(`
+                    <a href="${v.websiteUrl}" target="_blank" rel="noopener noreferrer"
+                        onclick="trackVendorClick('${item.id}', 'website')"
+                        class="sm:col-span-2 py-3 px-4 rounded-xl bg-goldBtn hover:bg-goldTitle text-emeraldNav text-xs font-extrabold inline-flex items-center justify-center gap-2 shadow transition min-w-0">
+                        <i data-lucide="globe" class="w-4 h-4 shrink-0"></i>
+                        <span class="truncate">Buka ${v.websiteLabel || "Website Resmi"} (${cleanHost})</span>
+                    </a>
+                `);
+            }
+
+            document.getElementById("vmPlatformLinks").innerHTML = platformButtons.join("");
+            syncModalFavoriteButton();
+
+            const modal = document.getElementById("vendorModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function renderModalFeaturedProducts() {
+            if (!activeModalItem) return;
+            const tabsEl = document.getElementById("vmFeaturedTabs");
+            const list = activeModalItem.featuredProducts || [];
+            if (!list.length) return;
+
+            tabsEl.innerHTML = list.map((fp) => {
+                const isSelected = fp.id === selectedFeaturedId;
+                return `
+                    <button type="button" onclick="selectFeaturedProduct('${fp.id}')"
+                        class="px-3 py-1.5 rounded-xl border text-[11px] font-bold transition ${isSelected ? 'bg-goldBtn text-emeraldNav border-goldTitle shadow' : 'bg-white/5 text-creamSurface border-white/20 hover:border-goldTitle/50'}">
+                        ${fp.name}
+                    </button>
+                `;
+            }).join("");
+
+            const current = list.find((fp) => fp.id === selectedFeaturedId) || list[0];
+            if (current) {
+                document.getElementById("vmFeaturedTitle").textContent = current.name;
+                document.getElementById("vmFeaturedSummary").textContent = current.summary;
+            }
+        }
+
+        function selectFeaturedProduct(featuredId) {
+            if (!activeModalItem) return;
+            selectedFeaturedId = featuredId;
+            const found = (activeModalItem.featuredProducts || []).find((fp) => fp.id === featuredId);
+            if (found && found.imageUrl) {
+                const backupImg = (activeModalItem.gallery && activeModalItem.gallery[1]) || "";
+                setModalPreviewImage(found.imageUrl, backupImg);
+            }
+            renderModalFeaturedProducts();
+        }
+
+        function closeVendorModal() {
+            const modal = document.getElementById("vendorModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function openFavoritesModal() {
+            renderFavoritesList();
+            const modal = document.getElementById("favoritesModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeFavoritesModal() {
+            const modal = document.getElementById("favoritesModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function renderFavoritesList() {
+            const container = document.getElementById("favoritesListContainer");
+            const favIds = getFavoriteIds();
+            const savedVendors = favIds.map((id) => VHelper.getVendorById(id)).filter(Boolean);
+
+            if (!savedVendors.length) {
+                container.innerHTML = `
+                    <div class="text-center py-10 space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-white/5 border border-goldTitle/30 mx-auto flex items-center justify-center text-goldTitle">
+                            <i data-lucide="heart" class="w-6 h-6"></i>
+                        </div>
+                        <p class="font-serif text-base font-extrabold text-goldTitle">Belum Ada Toko Favorit</p>
+                        <p class="text-xs text-creamSurface/75 max-w-md mx-auto leading-relaxed">
+                            Klik ikon hati (<span class="text-rose-400 font-bold">♥</span>) pada kartu brand atau tombol <strong class="text-goldTitle">Favoritkan</strong> di profil toko untuk menyimpan toko langgananmu di sini.
+                        </p>
+                    </div>
+                `;
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = savedVendors.map((item) => {
+                const v = item.vendor || {};
+                const waUrl = buildWaLink(item);
+                return `
+                    <div class="p-4 rounded-2xl bg-white/[0.05] border border-goldTitle/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            ${v.logoUrl ? `<img src="${v.logoUrl}" alt="${v.name}" class="w-12 h-12 rounded-full object-contain bg-white p-1 border border-goldTitle/50 shrink-0" />` : ""}
+                            <div class="min-w-0">
+                                <p class="font-serif text-sm font-extrabold text-goldTitle truncate">${v.name}</p>
+                                <p class="text-[11px] text-creamSurface/75 truncate">${item.category} • ${v.origin}</p>
+                                <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                                    <button type="button" onclick="closeFavoritesModal(); openVendorModal('${item.id}')"
+                                        class="px-2.5 py-1 rounded-lg bg-goldBtn text-emeraldNav text-[11px] font-extrabold">
+                                        Lihat Profil
+                                    </button>
+                                    ${v.shopeeUrl ? `<a href="${v.shopeeUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[#EE4D2D] text-white text-[11px] font-bold">Shopee</a>` : ""}
+                                    ${v.instagramUrl ? `<a href="${v.instagramUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-pink-600 text-white text-[11px] font-bold">Instagram</a>` : ""}
+                                    ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">WhatsApp</a>` : ""}
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="toggleFavoriteVendor('${item.id}'); renderFavoritesList();"
+                            class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-rose-600/80 text-creamSurface text-[11px] font-bold inline-flex items-center gap-1 self-end sm:self-center shrink-0 transition">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus
+                        </button>
+                    </div>
+                `;
+            }).join("");
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        document.querySelectorAll(".cat-tab").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                activeCategory = btn.dataset.cat;
+                document.querySelectorAll(".cat-tab").forEach((b) => {
+                    b.className = "cat-tab px-4 py-2 rounded-full bg-white text-emeraldNav border border-[#DFCFAE] hover:border-emeraldNav text-xs font-bold whitespace-nowrap transition";
+                });
+                btn.className = "cat-tab px-4 py-2 rounded-full bg-emeraldNav text-goldTitle text-xs font-extrabold whitespace-nowrap shadow";
+                renderVendorsGrid();
+            });
+        });
+
+        document.getElementById("searchInput").addEventListener("input", renderVendorsGrid);
+
+        updateFavoriteBadge();
+        renderVendorsGrid();
+        syncProductsFromSupabase();
+    </script>
+
+    <script>
+        (function initLampungGalleryNavbar() {
+            const navContainer = document.getElementById("lgMainNav");
+            const activePill = document.getElementById("lgNavActivePill");
+            const desktopLinks = document.querySelectorAll("#lgMainNav .lg-nav-link");
+            const mobileLinks = document.querySelectorAll("#lgMobileNav .lg-m-link");
+
+            function getCurrentPageKey() {
+                const hash = window.location.hash.toLowerCase();
+                const pathParts = window.location.pathname.split("/");
+                const fileName = (pathParts[pathParts.length - 1] || "index.html").toLowerCase();
+
+                if (fileName === "index.html" && hash === "#history") {
+                    return "#history";
+                }
+                return fileName === "" ? "index.html" : fileName;
+            }
+
+            function movePillTo(targetEl, instant = false) {
+                if (!navContainer || !activePill || !targetEl) return;
+                if (instant) activePill.style.transition = "none";
+
+                const navRect = navContainer.getBoundingClientRect();
+                const linkRect = targetEl.getBoundingClientRect();
+                const offsetLeft = linkRect.left - navRect.left;
+
+                activePill.style.width = `${linkRect.width}px`;
+                activePill.style.transform = `translateX(${offsetLeft}px)`;
+                activePill.style.opacity = "1";
+
+                if (instant) {
+                    activePill.offsetHeight;
+                    activePill.style.transition = "";
+                }
+            }
+
+            function applyActiveNav(instant = false) {
+                const currentKey = getCurrentPageKey();
+                let activeDesktopLink = null;
+
+                desktopLinks.forEach((link) => {
+                    const keys = (link.getAttribute("data-nav-key") || "").split(",");
+                    const isMatch = keys.includes(currentKey);
+                    link.classList.toggle("is-active", isMatch);
+                    if (isMatch) activeDesktopLink = link;
+                });
+
+                mobileLinks.forEach((mlink) => {
+                    const keys = (mlink.getAttribute("data-nav-key") || "").split(",");
+                    const isMatch = keys.includes(currentKey);
+                    if (isMatch) {
+                        mlink.classList.add("bg-goldTitle", "text-emeraldDeep", "font-extrabold", "shadow");
+                        mlink.classList.remove("text-creamSurface/85");
+                        mlink.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+                    } else {
+                        mlink.classList.remove("bg-goldTitle", "text-emeraldDeep", "font-extrabold", "shadow");
+                        mlink.classList.add("text-creamSurface/85");
+                    }
+                });
+
+                if (activeDesktopLink) {
+                    movePillTo(activeDesktopLink, instant);
+                } else if (activePill) {
+                    activePill.style.opacity = "0";
+                }
+
+                desktopLinks.forEach((link) => {
+                    link.onmouseenter = () => movePillTo(link, false);
+                });
+                if (navContainer) {
+                    navContainer.onmouseleave = () => {
+                        if (activeDesktopLink) movePillTo(activeDesktopLink, false);
+                    };
+                }
+            }
+
+            const prodMobileBtn = document.getElementById("prodMobileMenuBtn");
+            const prodMobileDrawer = document.getElementById("prodMobileDrawer");
+            if (prodMobileBtn && prodMobileDrawer) {
+                prodMobileBtn.addEventListener("click", () => {
+                    prodMobileDrawer.classList.toggle("hidden");
+                });
+            }
+
+            window.addEventListener("DOMContentLoaded", () => applyActiveNav(true));
+            window.addEventListener("load", () => applyActiveNav(true));
+            window.addEventListener("resize", () => applyActiveNav(true));
+            window.addEventListener("hashchange", () => applyActiveNav(false));
+        })();
+    </script>
+</body>
+
+</html>
