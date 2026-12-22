@@ -45,6 +45,33 @@
 
     <!-- Custom CSS Terpisah -->
     <link rel="stylesheet" href="style.css" />
+
+    <style>
+        /* Saat salah satu menu di-hover di dalam navbar */
+        #lgMainNav:hover .lg-nav-link.is-active {
+            color: #F5EFE2 !important;
+        }
+
+        #lgMainNav .lg-nav-link:hover,
+        #lgMainNav .lg-nav-link:focus-visible {
+            color: #08332F !important;
+        }
+
+        #lgMainNav .lg-nav-link.is-active:hover {
+            color: #08332F !important;
+        }
+
+        /* Pastikan teks menu selalu berada di atas kapsul kuning */
+        #lgMainNav .lg-nav-link {
+            position: relative;
+            z-index: 2;
+            transition: color 0.2s ease;
+        }
+
+        #lgNavActivePill {
+            z-index: 1;
+        }
+    </style>
 </head>
 
 <body class="bg-creamSurface text-emeraldNav font-sans antialiased overflow-x-clip">
@@ -190,7 +217,7 @@
         }
 
         .lgw-kicker {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: "Times New Roman", Times, Georgia, serif;
             font-size: clamp(10.5px, 1.2vw, 14px);
             font-weight: 600;
             letter-spacing: 0.24em;
@@ -202,7 +229,7 @@
         }
 
         .lgw-title {
-            font-family: 'Playfair Display', Georgia, serif;
+            font-family: "Times New Roman", Times, Georgia, serif;
             font-size: clamp(1.9rem, 4.1vw, 3.25rem);
             font-weight: 700;
             line-height: 1.12;
@@ -228,7 +255,7 @@
             border: 1px solid rgba(255, 244, 210, 0.72);
             background: linear-gradient(90deg, #F3D899 0%, #E9C985 55%, #D6AE5C 100%);
             color: #08332F;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: "Times New Roman", Times, Georgia, serif;
             font-size: clamp(13.5px, 1.2vw, 15.5px);
             font-weight: 700;
             cursor: pointer;
@@ -2658,6 +2685,438 @@
 
                 currentIdx = nextIdx;
             }, STEP_MS);
+        })();
+    </script>
+
+    <!-- ==================== CHATBOT AI KIRANA (LAMPUNG GALLERY) ==================== -->
+    <style>
+        /* Wrapper Floating Button di pojok kanan bawah */
+        #kiranaWidget {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 9990;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: "Times New Roman", Times, Georgia, serif;
+        }
+
+        /* Tooltip sapaan: TERSEMBUNYI secara default, hanya muncul saat hover */
+        .kirana-tooltip {
+            background: #FFFFFF;
+            color: #08332F;
+            padding: 10px 14px;
+            border-radius: 14px 14px 4px 14px;
+            box-shadow: 0 10px 28px rgba(4, 29, 26, 0.25);
+            border: 1px solid rgba(233, 201, 133, 0.85);
+            font-family: "Times New Roman", Times, Georgia, serif;
+            font-size: 13px;
+            line-height: 1.35;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(10px) scale(0.96);
+            transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+            pointer-events: none;
+        }
+
+        /* Muncul hanya saat kursor menyentuh area tombol chatbot */
+        #kiranaLauncherWrap:hover .kirana-tooltip,
+        #kiranaLauncherWrap:focus-within .kirana-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0) scale(1);
+        }
+
+        /* Jangan tampilkan tooltip saat pop-up chat sedang terbuka */
+        #kiranaWidget.is-open .kirana-tooltip {
+            opacity: 0 !important;
+            visibility: hidden !important;
+        }
+
+        #kiranaLauncherWrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Tombol avatar bulat */
+        #kiranaFab {
+            position: relative;
+            width: 64px;
+            height: 64px;
+            border-radius: 9999px;
+            padding: 0;
+            border: 2.5px solid #E9C985;
+            background: radial-gradient(circle at 50% 35%, #12564E 0%, #062926 100%);
+            box-shadow: 0 12px 30px rgba(4, 29, 26, 0.45), 0 0 0 4px rgba(233, 201, 133, 0.18);
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            flex-shrink: 0;
+        }
+
+        #kiranaFab:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 16px 36px rgba(4, 29, 26, 0.55), 0 0 0 6px rgba(233, 201, 133, 0.28);
+        }
+
+        #kiranaFab img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 14%;
+            display: block;
+        }
+
+        /* Titik hijau online */
+        .kirana-online-dot {
+            position: fixed;
+            right: 23px;
+            bottom: 24px;
+            width: 13px;
+            height: 13px;
+            border-radius: 9999px;
+            background: #22C55E;
+            border: 2px solid #FFFFFF;
+            z-index: 9991;
+            pointer-events: none;
+        }
+
+        /* Jendela Pop-up Chat */
+        #kiranaChatWindow {
+            box-sizing: border-box;
+            position: fixed;
+            right: 22px;
+            bottom: 98px;
+            width: min(390px, calc(100vw - 28px));
+            height: min(560px, calc(100vh - 126px));
+            max-height: calc(100vh - 120px);
+            z-index: 9995;
+            display: flex;
+            flex-direction: column;
+            border-radius: 22px;
+            overflow: hidden;
+            background: #FDFBF7;
+            border: 1.5px solid rgba(233, 201, 133, 0.85);
+            box-shadow: 0 24px 60px rgba(4, 29, 26, 0.42);
+            font-family: "Times New Roman", Times, Georgia, serif;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(18px) scale(0.96);
+            transform-origin: bottom right;
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+        }
+
+        #kiranaChatWindow.is-open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Header Chat */
+        .kirana-header {
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #08332F 0%, #0B433B 100%);
+            color: #FAF3E0;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(233, 201, 133, 0.35);
+        }
+
+        .kirana-header-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .kirana-header-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 9999px;
+            border: 1.5px solid #E9C985;
+            overflow: hidden;
+            background: #062926;
+            flex-shrink: 0;
+        }
+
+        .kirana-header-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 14%;
+        }
+
+        .kirana-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 9999px;
+            border: 1px solid rgba(242, 215, 160, 0.35);
+            background: rgba(255, 255, 255, 0.08);
+            color: #F2D7A0;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+        }
+
+        .kirana-close:hover {
+            background: rgba(233, 201, 133, 0.22);
+        }
+
+        /* Area Pesan */
+        #kiranaMessages {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-gutter: stable;
+            padding: 14px 16px 14px 14px;
+            font-family: "Times New Roman", Times, Georgia, serif;
+        }
+
+        .kirana-msg {
+            flex-shrink: 0;
+            box-sizing: border-box;
+            max-width: 82%;
+            padding: 10px 13px;
+            border-radius: 14px;
+            font-family: "Times New Roman", Times, Georgia, serif;
+            font-size: 14px;
+            line-height: 1.5;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        .kirana-msg.bot {
+            align-self: flex-start;
+            background: #FFFFFF;
+            color: #08332F;
+            border: 1px solid rgba(8, 51, 47, 0.12);
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 3px 10px rgba(8, 51, 47, 0.06);
+        }
+
+        .kirana-msg.user {
+            align-self: flex-end;
+            background: #08332F;
+            color: #FAF3E0;
+            border-bottom-right-radius: 4px;
+        }
+
+        /* Form Input */
+        #kiranaForm {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 12px;
+            background: #FFFFFF;
+            border-top: 1px solid rgba(8, 51, 47, 0.1);
+        }
+
+        #kiranaInput {
+            flex: 1;
+            border: 1px solid rgba(8, 51, 47, 0.18);
+            border-radius: 9999px;
+            padding: 9px 14px;
+            font-family: "Times New Roman", Times, Georgia, serif;
+            font-size: 14px;
+            color: #08332F;
+            background: #FDFBF7;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        #kiranaInput:focus {
+            border-color: #08332F;
+        }
+
+        #kiranaSendBtn {
+            width: 38px;
+            height: 38px;
+            border-radius: 9999px;
+            border: none;
+            background: linear-gradient(135deg, #F3D899 0%, #E9C985 100%);
+            color: #08332F;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        #kiranaSendBtn:hover:not(:disabled) {
+            transform: scale(1.06);
+        }
+
+        #kiranaSendBtn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 640px) {
+            #kiranaWidget {
+                right: 14px;
+                bottom: 16px;
+            }
+
+            .kirana-online-dot {
+                right: 15px;
+                bottom: 18px;
+            }
+
+            #kiranaFab {
+                width: 58px;
+                height: 58px;
+            }
+
+            #kiranaChatWindow {
+                right: 14px;
+                bottom: 84px;
+                width: calc(100vw - 28px);
+                max-height: calc(100vh - 110px);
+            }
+        }
+    </style>
+
+    <!-- Jendela Pop-up Chat -->
+    <div id="kiranaChatWindow" role="dialog" aria-label="Obrolan dengan Kirana AI">
+        <div class="kirana-header">
+            <div class="kirana-header-left">
+                <div class="kirana-header-avatar">
+                    <img src="images/welcome.png" alt="Kirana" />
+                </div>
+                <div>
+                    <p
+                        style="font-family:'Times New Roman',Times,Georgia,serif;font-weight:700;font-size:16px;line-height:1.1;color:#F2D7A0;margin:0;">
+                        Kirana
+                    </p>
+                    <p style="font-size:11.5px;color:#CFE2DD;margin:2px 0 0;">
+                        Asisten AI Lampung Gallery
+                    </p>
+                </div>
+            </div>
+            <button type="button" id="kiranaCloseBtn" class="kirana-close" aria-label="Tutup chat">×</button>
+        </div>
+
+        <div id="kiranaMessages">
+            <div class="kirana-msg bot">Tabik Pun! Halo, saya Kirana. Ada yang bisa saya bantu seputar budaya, wisata,
+                kuliner, event, atau UMKM Lampung?</div>
+        </div>
+
+        <form id="kiranaForm" autocomplete="off">
+            <input id="kiranaInput" type="text" autocomplete="off" autocorrect="off" spellcheck="false"
+                placeholder="Tulis pesan untuk Kirana..." />
+            <button id="kiranaSendBtn" type="submit" aria-label="Kirim pesan">
+                ➤
+            </button>
+        </form>
+    </div>
+
+
+
+    <!-- Floating Button Kirana -->
+    <!-- Floating Button Kirana -->
+    <div id="kiranaWidget">
+        <div id="kiranaLauncherWrap">
+            <div class="kirana-tooltip">
+                Halo, saya Kirana!<br />
+                Ada yang bisa dibantu? ✨
+            </div>
+            <button id="kiranaFab" type="button" aria-label="Buka chat Kirana">
+                <img src="images/welcome.png" alt="Kirana Chatbot" />
+            </button>
+        </div>
+    </div>
+
+    <span class="kirana-online-dot" aria-hidden="true"></span>
+    <script>
+        (function initKiranaChatbot() {
+            const widget = document.getElementById("kiranaWidget");
+            const fab = document.getElementById("kiranaFab");
+            const chatWindow = document.getElementById("kiranaChatWindow");
+            const closeBtn = document.getElementById("kiranaCloseBtn");
+            const form = document.getElementById("kiranaForm");
+            const input = document.getElementById("kiranaInput");
+            const sendBtn = document.getElementById("kiranaSendBtn");
+            const messagesEl = document.getElementById("kiranaMessages");
+
+            if (!fab || !chatWindow || !form) return;
+
+            const history = [];
+            let isSending = false;
+
+            function toggleChat(open) {
+                const shouldOpen = typeof open === "boolean" ? open : !chatWindow.classList.contains("is-open");
+                chatWindow.classList.toggle("is-open", shouldOpen);
+                widget.classList.toggle("is-open", shouldOpen);
+                if (shouldOpen) {
+                    setTimeout(() => input.focus(), 180);
+                }
+            }
+
+            fab.addEventListener("click", () => toggleChat());
+            closeBtn.addEventListener("click", () => toggleChat(false));
+
+            function appendMessage(role, text) {
+                const div = document.createElement("div");
+                div.className = `kirana-msg ${role}`;
+                div.textContent = text;
+                messagesEl.appendChild(div);
+                messagesEl.scrollTop = messagesEl.scrollHeight;
+                return div;
+            }
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                if (isSending) return;
+
+                const text = input.value.trim();
+                if (!text) return;
+
+                appendMessage("user", text);
+                input.value = "";
+                isSending = true;
+                sendBtn.disabled = true;
+
+                const loadingBubble = appendMessage("bot", "Kirana sedang mengetik...");
+
+                try {
+                    const res = await fetch("/.netlify/functions/kirana-chat", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ message: text, history })
+                    });
+
+                    const data = await res.json();
+                    if (!res.ok) {
+                        throw new Error(data.error || "Gagal terhubung ke server AI.");
+                    }
+
+                    const reply = data.reply || "Maaf, saya belum bisa menjawab saat ini.";
+                    loadingBubble.textContent = reply;
+
+                    history.push({ role: "user", text });
+                    history.push({ role: "model", text: reply });
+                } catch (err) {
+                    loadingBubble.innerHTML = "Mohon maaf, Kirana sedang mengalami sedikit kendala. Silakan coba kembali beberapa saat lagi, ya.<br><br>Terima kasih atas pengertian Anda. 💚";
+                } finally {
+                    isSending = false;
+                    sendBtn.disabled = false;
+                    input.focus();
+                }
+            });
         })();
     </script>
 
